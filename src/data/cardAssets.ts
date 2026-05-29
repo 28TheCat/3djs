@@ -10,8 +10,9 @@ export type CardAssets = {
 /**
  * Resolves a public asset path against Vite's configured base URL so textures
  * load correctly whether served from "/" (dev) or "/card-renderer/" (Pages).
+ * Exported so the pack-opening data files can resolve their assets the same way.
  */
-const asset = (path: string): string =>
+export const asset = (path: string): string =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 export const COMMON_CARD: CardAssets = {
