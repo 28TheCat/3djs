@@ -1,0 +1,25 @@
+{
+  "card_name": "打击",
+  "energy_cost": "1",
+  "card_type": "攻击",
+  "description": "造成6点伤害。",
+  "required_assets": [
+    "front/backgrounds",
+    "front/frames",
+    "front/type-plaques",
+    "front/banners",
+    "front/energy-orbs",
+    "back/default.png"
+  ],
+  "optional_assets": [
+    "front/arts",
+    "effects/overlays",
+    "effects/highlights",
+    "effects/shadows",
+    "effects/edges",
+    "effects/glows",
+    "effects/particles",
+    "icons",
+    "fonts"
+  ]
+}
