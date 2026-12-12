@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useObjectUrl } from '../hooks/useObjectUrl';
+import { useLocale } from '../i18n';
+import { useState, type FormEvent } from 'react';
 import {
   CARD_LAYERS, DEFAULT_LAYER,
   type CardLayer, type CardLayerId, type LayerPlacement, type TemplateSettings,
@@ -19,20 +21,15 @@ type Props = {
 };
 
 function LayerThumbnail({ file, fallback }: { file?: File; fallback?: string }) {
-  const [preview, setPreview] = useState('');
-  useEffect(() => {
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+  const preview = useObjectUrl(file);
   if (!file && !fallback) return null;
-  return <img src={file ? preview || undefined : fallback} alt="" />;
+  return <img src={file ? preview : fallback} alt="" />;
 }
 
 export default function CardTemplateControls({ applied, settings, onChange, onApply, onReset }: Props) {
+  const { t } = useLocale();
   const [busy, setBusy] = useState(false);
-  const [validationError, setValidationError] = useState('');
+  const [missingLabels, setMissingLabels] = useState<string[]>([]);
   const { card_name, energy_cost, card_type, description, frame, layered, layers } = settings;
 
   function updateLayer(id: CardLayerId, layer: CardLayer) {
@@ -47,10 +44,10 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
       return layer.hidden || (layer.source === 'default' && !source);
     }) : [];
     if (missing.length) {
-      setValidationError(`请先设置必需素材：${missing.map(({ label }) => label).join('、')}`);
+      setMissingLabels(missing.map(({ label }) => label));
       return;
     }
-    setValidationError('');
+    setMissingLabels([]);
     setBusy(true);
     try {
       await onApply(settings);
@@ -62,24 +59,24 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
   return (
     <form className="card-template" onSubmit={apply}>
       <label>
-        卡牌名称（可选）
+        {t('卡牌名称（可选）')}
         <input value={card_name} onChange={(event) => onChange({ ...settings, card_name: event.currentTarget.value })} maxLength={30} />
       </label>
       <label>
-        能量费用（可选）
+        {t('能量费用（可选）')}
         <input value={energy_cost} onChange={(event) => onChange({ ...settings, energy_cost: event.currentTarget.value })} maxLength={3} />
       </label>
       <label>
-        卡牌类型（可选）
+        {t('卡牌类型（可选）')}
         <input value={card_type} onChange={(event) => onChange({ ...settings, card_type: event.currentTarget.value })} maxLength={16} />
       </label>
       <label>
-        效果描述（可选）
+        {t('效果描述（可选）')}
         <input value={description} onChange={(event) => onChange({ ...settings, description: event.currentTarget.value })} maxLength={64} />
       </label>
       <button type="button" className="controls__btn controls__btn--ghost" aria-expanded={layered}
         onClick={() => onChange({ ...settings, layered: !layered })}>
-        {layered ? '切回单卡框' : '多图层素材'}
+        {layered ? t('切回单卡框') : t('多图层素材')}
       </button>
       {layered ? (
         <div className="card-template__layers">
@@ -90,14 +87,14 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
               <details className="card-template__layer" key={id}>
                 <summary>
                   {!layer.hidden && <LayerThumbnail file={file} fallback={source} />}
-                  <strong>{label}</strong>
-                  <small>{required ? '必需' : '可选'} · {target === 'front' ? '正面' : '背面'}</small>
-                  <span title={file?.name}>{layer.hidden ? '已隐藏' : file?.name ?? (source ? '默认素材' : '待设置')}</span>
+                  <strong>{t(label)}</strong>
+                  <small>{required ? t('必需') : t('可选')} · {target === 'front' ? t('正面') : t('背面')}</small>
+                  <span title={file?.name}>{layer.hidden ? t('已隐藏') : file?.name ?? (source ? t('默认素材') : t('待设置'))}</span>
                 </summary>
                 <div className="card-template__layer-actions">
                   <label className="controls__btn controls__btn--ghost card-controls__upload">
-                    上传{label}
-                    <input type="file" accept="image/png,image/webp" aria-label={`上传${label}`}
+                    {t('上传')}{t(label)}
+                    <input type="file" accept="image/png,image/webp" aria-label={t('上传') + t(label)}
                       onChange={(event) => {
                         const selected = event.currentTarget.files?.[0];
                         if (selected) updateLayer(id, { ...layer, hidden: false, source: selected });
@@ -105,19 +102,19 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
                       }} />
                   </label>
                   <button type="button" className="controls__btn controls__btn--ghost"
-                    onClick={() => updateLayer(id, DEFAULT_LAYER)}>恢复默认</button>
+                    onClick={() => updateLayer(id, DEFAULT_LAYER)}>{t('恢复默认')}</button>
                   <button type="button" className="controls__btn controls__btn--ghost"
                     disabled={required}
                     onClick={() => updateLayer(id, { ...layer, hidden: !layer.hidden })}>
-                    {layer.hidden ? '显示' : '隐藏'}
+                    {layer.hidden ? t('显示') : t('隐藏')}
                   </button>
                 </div>
                 {!layer.hidden && (
                   <div className="card-template__placements">
                     {placements.map(({ key, label: axis, min, max }) => (
                       <label key={key}>
-                        <span>{axis} {layer[key]}%</span>
-                        <input type="range" min={min} max={max} value={layer[key]} aria-label={`${label}${axis}`}
+                        <span>{t(axis)} {layer[key]}%</span>
+                        <input type="range" min={min} max={max} value={layer[key]} aria-label={`${t(label)} ${t(axis)}`}
                           onChange={(event) => updateLayer(id, { ...layer, [key]: Number(event.currentTarget.value) })} />
                       </label>
                     ))}
@@ -129,8 +126,8 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
         </div>
       ) : <>
         <label className="controls__btn controls__btn--ghost card-controls__upload">
-          {frame ? '更换卡框' : '上传透明卡框'}
-          <input type="file" accept="image/png,image/webp" aria-label="上传透明卡框"
+          {frame ? t('更换卡框') : t('上传透明卡框')}
+          <input type="file" accept="image/png,image/webp" aria-label={t('上传透明卡框')}
             onChange={(event) => {
               const file = event.currentTarget.files?.[0];
               if (file) onChange({ ...settings, frame: file });
@@ -139,19 +136,19 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
         </label>
         {frame && (
           <button type="button" className="controls__btn controls__btn--ghost" onClick={() => onChange({ ...settings, frame: undefined })}>
-            使用默认卡框
+            {t('使用默认卡框')}
           </button>
         )}
       </>}
       <button type="submit" className="controls__btn controls__btn--primary" disabled={busy}>
-        {busy ? '正在合成…' : '应用卡片模板'}
+        {busy ? t('正在合成…') : t('应用卡片模板')}
       </button>
-      {validationError && <p className="controls__hint controls__hint--warning" role="alert">{validationError}</p>}
+      {missingLabels.length > 0 && <p className="controls__hint controls__hint--warning" role="alert">{t('请先设置必需素材：')}{missingLabels.map(t).join(t('、'))}</p>}
       {applied && (
-        <button type="button" className="controls__btn controls__btn--ghost" onClick={onReset}>恢复原图</button>
+        <button type="button" className="controls__btn controls__btn--ghost" onClick={onReset}>{t('恢复原图')}</button>
       )}
       {!layered && <p className="controls__hint" title={frame?.name}>
-        {frame ? `卡框：${frame.name}` : '默认卡框：上方放图，下方放标题和说明。'}
+        {frame ? t('卡框：') + frame.name : t('默认卡框：上方放图，下方放标题和说明。')}
       </p>}
     </form>
   );

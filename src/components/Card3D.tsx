@@ -1,23 +1,15 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import CardMesh from './CardMesh';
-import { COMMON_CARD } from '../data/cardAssets';
+import { COMMON_CARD, DEFAULT_CARD_BACK } from '../data/cardAssets';
 import type { Preset } from '../data/cardPresets';
 import type { DragRotationHandle } from '../hooks/useDragRotation';
 import type { IntensitySettings } from './ControlsPanel';
-import type { CardSize } from '../data/cardSize';
+import { CARD_DEPTH, type CardSize } from '../data/cardSize';
 
-const DRAG_LERP_RATE = 10;
-const REST_LERP_RATE = 3.6;
-const TARGET_DECAY_RATE = 2.0;
-const FLIP_LERP_RATE = 6.5;
-
-const IDLE_AMPLITUDE_X = 0.028;
-const IDLE_AMPLITUDE_Y = 0.042;
-const IDLE_SPEED_X = 0.5;
-const IDLE_SPEED_Y = 0.4;
+import { CardMotion } from '../utils/cardMotion';
 
 type Card3DProps = {
   flipped: boolean;
@@ -25,8 +17,9 @@ type Card3DProps = {
   drag: DragRotationHandle;
   preset: Preset;
   intensity: IntensitySettings;
-  frontUrl: string;
+  frontUrl: string | THREE.CanvasTexture;
   backUrl: string;
+  backWidthScale?: number;
   cardSize: CardSize;
   cornerRadius: number;
   wallpaperIdleMotion?: boolean;
@@ -40,63 +33,64 @@ export default function Card3D({
   intensity,
   frontUrl,
   backUrl,
+  backWidthScale,
   cardSize,
   cornerRadius,
   wallpaperIdleMotion,
 }: Card3DProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const flipPhase = useRef(0);
-  const currentX = useRef(0);
-  const currentY = useRef(0);
+  const [motion] = useState(() => new CardMotion(flipped));
+  const [bounds] = useState(() => ({
+    clip: new THREE.Matrix4(),
+    frustum: new THREE.Frustum(),
+  }));
+  const [hit] = useState(() => ({
+    ray: new THREE.Raycaster(),
+    plane: new THREE.Plane(new THREE.Vector3(0, 0, 1)),
+    point: new THREE.Vector3(),
+  }));
 
-  const [front, back, foilMask] = useTexture([frontUrl, backUrl, COMMON_CARD.foilMask]);
+  const [back, foilMask, loadedFront] = useTexture(
+    typeof frontUrl === 'string' ? [backUrl, COMMON_CARD.foilMask, frontUrl] : [backUrl, COMMON_CARD.foilMask],
+  );
+  const front = typeof frontUrl === 'string' ? loadedFront : frontUrl;
 
   useFrame((state, dt) => {
     const group = groupRef.current;
     if (!group) return;
 
-    const t = state.clock.elapsedTime;
-    const followingPointer = drag.isDragging.current || drag.isHovering.current;
-
-    if (!followingPointer) {
-      const idleX = wallpaperIdleMotion === false ? 0 : Math.sin(t * IDLE_SPEED_X) * IDLE_AMPLITUDE_X;
-      const idleY = wallpaperIdleMotion === false ? 0 : Math.sin(t * IDLE_SPEED_Y + 0.7) * IDLE_AMPLITUDE_Y;
-      const decay = 1 - Math.exp(-dt * TARGET_DECAY_RATE);
-      drag.targetX.current = THREE.MathUtils.lerp(
-        drag.targetX.current,
-        idleX,
-        decay,
-      );
-      drag.targetY.current = THREE.MathUtils.lerp(
-        drag.targetY.current,
-        idleY,
-        decay,
-      );
+    let active = drag.isDragging.current;
+    let pitch = drag.targetX.current;
+    let yaw = drag.targetY.current;
+    if (drag.isHovering.current) {
+      // Project onto the resting card so a tilting edge cannot toggle hover.
+      hit.ray.setFromCamera(drag.pointer, state.camera);
+      if (hit.ray.ray.intersectPlane(hit.plane, hit.point)) {
+        const x = hit.point.x * 2 / cardSize.width;
+        const y = hit.point.y * 2 / cardSize.height;
+        active = Math.abs(x) <= 1 && Math.abs(y) <= 1;
+        pitch = -y * .29;
+        yaw = x * .39;
+      }
     }
+    motion.update(group, cardSize.height, dt, state.clock.elapsedTime, flipped,
+      active, pitch, yaw, wallpaperIdleMotion !== false);
 
-    const followRate = followingPointer ? DRAG_LERP_RATE : REST_LERP_RATE;
-    const k = 1 - Math.exp(-dt * followRate);
-    currentX.current = THREE.MathUtils.lerp(
-      currentX.current,
-      drag.targetX.current,
-      k,
-    );
-    currentY.current = THREE.MathUtils.lerp(
-      currentY.current,
-      drag.targetY.current,
-      k,
-    );
-
-    flipPhase.current = THREE.MathUtils.lerp(
-      flipPhase.current,
-      flipped ? 1 : 0,
-      1 - Math.exp(-dt * FLIP_LERP_RATE),
-    );
-
-    group.rotation.x = currentX.current;
-    group.rotation.y = currentY.current + flipPhase.current * Math.PI;
-    const idleHeight = wallpaperIdleMotion && !followingPointer ? Math.sin(t * 0.9) * 0.035 : 0;
-    group.position.y = THREE.MathUtils.lerp(group.position.y, idleHeight, k);
+    // Test the rotated card against the canvas in local space. Only shrink
+    // when a corner would cross an edge, keeping the pivot fixed.
+    group.scale.setScalar(1);
+    group.updateMatrix();
+    bounds.clip.multiplyMatrices(state.camera.projectionMatrix, state.camera.matrixWorldInverse)
+      .multiply(group.matrix);
+    bounds.frustum.setFromProjectionMatrix(bounds.clip);
+    let scale = 1;
+    for (const plane of bounds.frustum.planes) {
+      const n = plane.normal;
+      const extent = (Math.abs(n.x) * cardSize.width + Math.abs(n.y) * cardSize.height
+        + Math.abs(n.z) * CARD_DEPTH) / 2;
+      scale = Math.min(scale, (plane.constant - 0.012) / extent);
+    }
+    group.scale.setScalar(scale);
   });
 
   return (
@@ -110,12 +104,15 @@ export default function Card3D({
       <CardMesh
         frontTex={front}
         backTex={back}
+        stretchBack={backUrl === DEFAULT_CARD_BACK}
+        backWidthScale={backWidthScale}
         cardSize={cardSize}
         cornerRadius={cornerRadius}
-        customFront={frontUrl.startsWith('data:')}
+        customFront={typeof frontUrl !== 'string' || frontUrl.startsWith('data:')}
         customBack={backUrl.startsWith('data:')}
         foilMask={foilMask}
         uniforms={preset.uniforms}
+        exposure={intensity.exposure}
         foilScale={intensity.foilScale}
         speedScale={intensity.speedScale}
         sparkles={preset.sparkles}

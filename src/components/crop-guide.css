@@ -1,0 +1,9 @@
+.studio-stage:has(> .crop-guide) > div { visibility: hidden; }
+.studio-stage > .crop-guide {
+  position: absolute;
+  width: 94cqw;
+  height: 82cqh;
+  object-fit: contain;
+  pointer-events: none;
+}
+.shikishi-placement { display: grid; gap: 12px; }

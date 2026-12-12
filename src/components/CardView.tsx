@@ -1,14 +1,26 @@
-import { useCallback, useRef, useState } from 'react';
+import type { StandStyle } from '../data/standStyles';
+import { loadImage, readDataUrl } from '../utils/imageIO';
+import { LightingPicker, useLighting } from './Lighting';
+import { GifButton } from './CardGif';
+import { Layers, Pencil, Download } from 'lucide-react';
+import StudioStage from './StudioStage';
+import { useLocale } from '../i18n';
+import { starter, W, H, type Design } from '../designer/design';
+import { lazy, Suspense, useCallback, useRef, useState } from 'react';
 import CardViewer from './CardViewer';
+import SceneLoader from './SceneLoader';
+import { createPortal } from 'react-dom';
 import ControlsPanel, { type IntensitySettings } from './ControlsPanel';
 import WallpaperExportPanel from './WallpaperExportPanel';
 import { useDragRotation } from '../hooks/useDragRotation';
 import { PRESETS, type PresetId } from '../data/cardPresets';
-import { asset, COMMON_CARD, ULTRARARE_CARD } from '../data/cardAssets';
+import { asset, COMMON_CARD, DEFAULT_CARD_BACK, ULTRARARE_CARD } from '../data/cardAssets';
 import { CARD_W, CARD_H, getCardSize } from '../data/cardSize';
 import { composeCardFront } from '../data/composeCardFront';
 import { DEFAULT_TEMPLATE, type TemplateSettings } from '../data/cardTemplate';
 import CardCropControls from './CardCropControls';
+
+const Designer = lazy(() => import('../designer/Designer'));
 
 const DEFAULT_INTENSITY: IntensitySettings = {
   foilScale: 1,
@@ -21,6 +33,9 @@ const DEFAULT_INTENSITY: IntensitySettings = {
  * and re-initialises cleanly every time you switch modes.
  */
 export default function CardView() {
+  const { rig } = useLighting();
+  const { t, locale } = useLocale();
+  const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [presetId, setPresetId] = useState<PresetId>('normal');
   const [intensity, setIntensity] =
@@ -40,8 +55,13 @@ export default function CardView() {
   const [backAspectOverride, setBackAspectOverride] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [page, setPage] = useState<'preview' | 'edit' | 'export'>('preview');
+  const [stage, setStage] = useState<HTMLDivElement | null>(null);
+  const [editing, setEditing] = useState(() => new URLSearchParams(location.search).get('view') === 'design');
+  const [draft, setDraft] = useState<Design>();
+  const [session, setSession] = useState<Design>();
   const [cropSide, setCropSide] = useState<'front' | 'back' | null>(null);
   const [exterior, setExterior] = useState(false);
+  const [stand, setStand] = useState<StandStyle>('shadow');
   const [idleMotion, setIdleMotion] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
   const [status, setStatus] = useState('');
@@ -51,20 +71,65 @@ export default function CardView() {
   const drag = useDragRotation({ hostRef: sceneHostRef, mouseHover: true, onTouchTap: toggleFlip });
 
   const preset = PRESETS[presetId];
+  const builtInCard = cardChoice === 'rare' ? ULTRARARE_CARD : COMMON_CARD;
   const rawFront = cardChoice === 'custom' && customCardUrl
     ? customCardUrl
     : cardChoice === 'ember' ? asset('cards/front/arts/ember-echo.png')
-    : cardChoice === 'isaac' ? asset('cards/front/isaac-rebirth-steam-cards/09-IX-the-hermit.png')
-    : cardChoice === 'rare' ? ULTRARARE_CARD.front : COMMON_CARD.front;
+    : builtInCard.front;
   const front = template?.url ?? rawFront;
-  const back = template?.back ?? customBack ?? COMMON_CARD.back;
+  const back = template?.back ?? customBack ?? DEFAULT_CARD_BACK;
   const frontAspect = template?.aspect ?? (cardChoice === 'custom' ? customAspect
-    : cardChoice === 'ember' ? 750 / 960 : CARD_W / CARD_H);
+    : cardChoice === 'ember' ? 750 / 960 : builtInCard.frontAspect);
   const backAspect = customBack && backAspectOverride ? customBackAspect : frontAspect;
   const cardSize = getCardSize(frontAspect, cardScale);
   const aspectWarning = Math.abs(Math.log(frontAspect / backAspect)) > 0.001
-    ? `正面与背面的宽高比不同（正面 ${frontAspect.toFixed(3)}，背面 ${backAspect.toFixed(3)}）。背面会居中裁切以贴合卡片。`
+    ? t('正面与背面的宽高比不同（正面 {front}，背面 {back}）。背面会居中裁切以贴合卡片。')
+      .replace('{front}', frontAspect.toFixed(3)).replace('{back}', backAspect.toFixed(3))
     : '';
+
+  function openLayers() {
+    const current = cardChoice === 'custom' && !template ? draft : undefined;
+    const base = current ?? starter(2);
+    const useArtwork = !current && (cardChoice === 'custom' || !!template);
+    setSession({
+      ...base,
+      layers: useArtwork ? base.layers.map(l => l.label === '插画' ? { ...l, value: rawFront } : l) : base.layers,
+      foil: presetId,
+      strength: intensity.foilScale,
+      exposure: intensity.exposure,
+      back: template?.back ?? customBack,
+    });
+    setCropSide(null);
+    setEditing(true);
+  }
+
+  function closeLayers() {
+    setEditing(false);
+    const url = new URL(location.href);
+    if (url.searchParams.get('view') === 'design') {
+      url.searchParams.delete('view');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function finishLayers(next: Design, url: string) {
+    resetTemplate();
+    setDraft(next);
+    setCustomCardUrl(url);
+    setFrontSource(url);
+    setCardChoice('custom');
+    setCustomAspect(W / H);
+    if (next.back !== customBack) {
+      setCustomBack(next.back);
+      setBackSource(next.back);
+      setBackAspectOverride(false);
+    }
+    setPresetId(next.foil);
+    setIntensity({ ...intensity, foilScale: next.strength, exposure: next.exposure });
+    setFlipped(false);
+    setPage('preview');
+    closeLayers();
+  }
 
   function resetTemplate() {
     templateRequest.current++;
@@ -84,35 +149,35 @@ export default function CardView() {
     }
   }
 
-  function uploadCard(file: File, side: 'front' | 'back') {
-    const reader = new FileReader();
-    reader.onerror = () => setStatus('无法读取图片，请选择其他文件。');
-    reader.onload = async () => {
-      const url = String(reader.result);
-      const image = new Image();
-      image.src = url;
-      try {
-        await image.decode();
-        if (side === 'front') {
-          resetTemplate();
-          setFrontSource(url);
-          setCustomCardUrl(url);
-          setCustomAspect(image.naturalWidth / image.naturalHeight);
-          setCardChoice('custom');
-        } else {
-          setBackSource(url);
-          setCustomBack(url);
-          setCustomBackAspect(image.naturalWidth / image.naturalHeight);
-          setBackAspectOverride(false);
-        }
-        setFlipped(side === 'back');
-        if (page === 'edit') setCropSide(side);
-        setStatus('');
-      } catch {
-        setStatus('无法打开图片，请换一张 PNG、JPEG 或 WebP 图片。');
+  async function uploadCard(file: File, side: 'front' | 'back') {
+    let url: string;
+    try {
+      url = await readDataUrl(file);
+    } catch {
+      setStatus('无法读取图片，请选择其他文件。');
+      return;
+    }
+    try {
+      const image = await loadImage(url);
+      if (side === 'front') {
+        resetTemplate();
+        setDraft(undefined);
+        setFrontSource(url);
+        setCustomCardUrl(url);
+        setCustomAspect(image.naturalWidth / image.naturalHeight);
+        setCardChoice('custom');
+      } else {
+        setBackSource(url);
+        setCustomBack(url);
+        setCustomBackAspect(image.naturalWidth / image.naturalHeight);
+        setBackAspectOverride(false);
       }
-    };
-    reader.readAsDataURL(file);
+      setFlipped(side === 'back');
+      if (page === 'edit') setCropSide(side);
+      setStatus('');
+    } catch {
+      setStatus('无法打开图片，请换一张 PNG、JPEG 或 WebP 图片。');
+    }
   }
 
   async function downloadWallpaper() {
@@ -130,10 +195,12 @@ export default function CardView() {
         cornerRadius,
         customFront: !!template || cardChoice === 'custom' || cardChoice === 'ember',
         customBack: !!customBack,
+        stretchBack: back === DEFAULT_CARD_BACK,
         uniforms: preset.uniforms,
         sparkles: preset.sparkles,
+        lighting: rig,
         ...intensity,
-      });
+      }, locale, t);
       setExportStatus('已导出。解压后导入 index.html。');
     } catch (error) {
       console.error(error);
@@ -145,9 +212,11 @@ export default function CardView() {
 
   return (
     <div className={`studio-layout card-workspace--${page}`}>
-      <div className="scene-host studio-stage">
+      <StudioStage sidebar={sidebar} title="卡牌预览" stand={editing ? 'none' : stand} onStandChange={editing ? undefined : setStand}
+        flipped={flipped} onFlip={editing ? undefined : toggleFlip}>
+      <div className="scene-host studio-stage" ref={setStage}>
         <div className="card-render-surface" ref={sceneHostRef}>
-          <CardViewer
+          {!editing && <CardViewer
             flipped={flipped}
             onRequestFlip={toggleFlip}
             drag={drag}
@@ -158,8 +227,9 @@ export default function CardView() {
             cardSize={cardSize}
             cornerRadius={cornerRadius}
             exterior={page === 'preview' && exterior}
+            stand={stand}
             wallpaperIdleMotion={page === 'export' ? idleMotion : undefined}
-          />
+          />}
         </div>
         {page === 'edit' && cropSide && (cropSide === 'front' ? frontSource : backSource) && (
           <div className="card-crop-overlay">
@@ -172,6 +242,7 @@ export default function CardView() {
               onApply={(url, aspect, side) => {
                 if (side === 'front') {
                   resetTemplate();
+                  setDraft(undefined);
                   setCustomCardUrl(url);
                   setCustomAspect(aspect);
                   setCardChoice('custom');
@@ -187,33 +258,42 @@ export default function CardView() {
           </div>
         )}
       </div>
-      {page === 'preview' && (
-        <nav className="card-preview-actions studio-panel" aria-label="卡牌操作">
-          <div className="card-preview-scenes" role="group" aria-label="展示场景">
+      </StudioStage>
+      {editing && stage && (
+        <Suspense fallback={<>
+          <div className="studio-panel" aria-busy="true" />
+          {createPortal(<SceneLoader active label={t('正在加载卡牌图层…')} />, stage)}
+        </>}>
+          <Designer toolsRef={setSidebar} stage={stage} draft={session} onCancel={closeLayers} onDone={finishLayers} />
+        </Suspense>
+      )}
+      {!editing && page === 'preview' && (
+        <nav className="card-preview-actions studio-panel" aria-label={t('卡牌操作')}>
+          <h1>{t('卡牌展示')}</h1>
+          <h2>{t('展示场景')}</h2>
+          <div className="card-preview-scenes" role="group" aria-label={t('展示场景')}>
             <button type="button" className="controls__btn controls__btn--ghost" aria-pressed={!exterior} onClick={() => setExterior(false)}>
-              默认
+              {t('默认')}
             </button>
             <button type="button" className="controls__btn controls__btn--ghost" aria-pressed={exterior} onClick={() => setExterior(true)}>
-              外景
+              {t('外景')}
             </button>
           </div>
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={toggleFlip}>
-            {flipped ? '显示正面' : '翻转卡片'}
-          </button>
+          <LightingPicker />
+          <div className="stage-controls" ref={setSidebar} />
           <button type="button" className="controls__btn controls__btn--primary" onClick={() => setPage('edit')}>
-            卡片编辑
+            <Pencil />{t('卡片编辑')}
           </button>
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={() => {
-            setTemplateSettings(current => ({ ...current, layered: true }));
-            setPage('edit');
-          }}>多图层制卡</button>
+          <button type="button" className="controls__btn controls__btn--ghost" onClick={openLayers}><Layers />{t('多图层制卡')}</button>
           <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('export')}>
-            导出壁纸 →
+            <Download />{t('导出壁纸 →')}
           </button>
+          <GifButton />
         </nav>
       )}
-      {page === 'export' ? (
+      {!editing && (page === 'export' ? (
         <WallpaperExportPanel
+          toolsRef={setSidebar}
           cardScale={cardScale}
           onScaleChange={setCardScale}
           cornerRadius={cornerRadius}
@@ -233,8 +313,7 @@ export default function CardView() {
           status={exportStatus}
         />
       ) : page === 'edit' && <ControlsPanel
-        flipped={flipped}
-        onFlip={toggleFlip}
+        toolsRef={setSidebar}
         presetId={presetId}
         onPresetChange={setPresetId}
         intensity={intensity}
@@ -268,7 +347,8 @@ export default function CardView() {
         onTemplateChange={setTemplateSettings}
         onApplyTemplate={applyTemplate}
         onResetTemplate={resetTemplate}
-      />}
+        onOpenLayers={openLayers}
+      />)}
     </div>
   );
 }

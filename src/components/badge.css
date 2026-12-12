@@ -1,4 +1,5 @@
 .badge-panel { display: grid; gap: 16px; }
+.badge-placement { display: grid; gap: 16px; }
 .badge-panel h1,
 .badge-panel p { margin: 0; }
 .badge-panel p { font-size: 13px; }

@@ -53,15 +53,21 @@
   outline-offset: 4px;
 }
 
-.shikishi-stage {
-  display: grid;
-  place-items: center;
-  perspective: 1150px;
-}
-
 .shikishi-board {
   position: relative;
   width: min(100%, 530px, max(290px, 100dvh - 145px));
+  perspective: 1150px;
+  touch-action: none;
+  user-select: none;
+}
+
+.shikishi-surface {
+  --shikishi-x: 0deg;
+  --shikishi-y: 0deg;
+  --shikishi-shine: 50%;
+  pointer-events: none;
+  position: relative;
+  width: 100%;
   aspect-ratio: 1;
   padding: clamp(10px, 2.15vw, 23px);
   border: 1px solid #fbebc5;
@@ -75,15 +81,6 @@
     1px 5px 0 #574536,
     0 23px 55px #010812cf;
   transform: rotateX(var(--shikishi-x)) rotateY(var(--shikishi-y));
-  transition: transform 190ms ease-out;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
-}
-
-.shikishi-board:active {
-  transition: none;
-  cursor: grabbing;
 }
 
 .shikishi-window {
@@ -117,8 +114,3 @@
   box-shadow: inset 0 0 13px #020918c7, inset 0 0 0 2px #b6edff2c;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .shikishi-board {
-    transition: none;
-  }
-}

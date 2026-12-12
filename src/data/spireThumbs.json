@@ -1,0 +1,7170 @@
+{
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-Bite-Art.png": [
+  "507213c99b321bd2",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-DramaticEntrance-Art.png": [
+  "507213c99b321bd2",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-Expunger-Art.png": [
+  "507213c99b321bd2",
+  2
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-FlashofSteel-Art.png": [
+  "507213c99b321bd2",
+  3
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-HandofGreed-Art.png": [
+  "507213c99b321bd2",
+  4
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-MindBlast-Art.png": [
+  "507213c99b321bd2",
+  5
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-RitualDagger-Art.png": [
+  "507213c99b321bd2",
+  6
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-Shiv-Art.png": [
+  "507213c99b321bd2",
+  7
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-Smite-Art.png": [
+  "507213c99b321bd2",
+  8
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-SwiftStrike-Art.png": [
+  "507213c99b321bd2",
+  9
+ ],
+ "sts1/artworks/beta/colorless/Attack/Beta-Colorless-ThroughViolence-Art.png": [
+  "507213c99b321bd2",
+  10
+ ],
+ "sts1/artworks/beta/colorless/Other/Beta-Colorless-Causality-Art.png": [
+  "432ada21d90d80b3",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Other/Beta-Colorless-FameandFortune-Art.png": [
+  "432ada21d90d80b3",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-BecomeAlmighty-Art.png": [
+  "c71b12645b6cacbf",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-LiveForever-Art.png": [
+  "c71b12645b6cacbf",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-Magnetism-Art.png": [
+  "c71b12645b6cacbf",
+  2
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-Mayhem-Art.png": [
+  "c71b12645b6cacbf",
+  3
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-Omega-Art.png": [
+  "c71b12645b6cacbf",
+  4
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-Panache-Art.png": [
+  "c71b12645b6cacbf",
+  5
+ ],
+ "sts1/artworks/beta/colorless/Power/Beta-Colorless-SadisticNature-Art.png": [
+  "c71b12645b6cacbf",
+  6
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Apotheosis-Art.png": [
+  "1619924f58ebe96a",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Apparition-Art.png": [
+  "1619924f58ebe96a",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-BandageUp-Art.png": [
+  "1619924f58ebe96a",
+  2
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Beta-Art.png": [
+  "1619924f58ebe96a",
+  3
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Blind-Art.png": [
+  "1619924f58ebe96a",
+  4
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Chrysalis-Art.png": [
+  "1619924f58ebe96a",
+  5
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-DarkShackles-Art.png": [
+  "1619924f58ebe96a",
+  6
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-DeepBreath-Art.png": [
+  "1619924f58ebe96a",
+  7
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Discovery-Art.png": [
+  "1619924f58ebe96a",
+  8
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Enlightenment-Art.png": [
+  "1619924f58ebe96a",
+  9
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Finesse-Art.png": [
+  "1619924f58ebe96a",
+  10
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Forethought-Art.png": [
+  "1619924f58ebe96a",
+  11
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-GoodInstincts-Art.png": [
+  "1619924f58ebe96a",
+  12
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Impatience-Art.png": [
+  "1619924f58ebe96a",
+  13
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Insight-Art.png": [
+  "1619924f58ebe96a",
+  14
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-J.A.X.-Art.png": [
+  "1619924f58ebe96a",
+  15
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-JackofAllTrades-Art.png": [
+  "1619924f58ebe96a",
+  16
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Madness-Art.png": [
+  "1619924f58ebe96a",
+  17
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-MasterofStrategy-Art.png": [
+  "1619924f58ebe96a",
+  18
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Metamorphosis-Art.png": [
+  "1619924f58ebe96a",
+  19
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Miracle-Art.png": [
+  "1619924f58ebe96a",
+  20
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Panacea-Art.png": [
+  "1619924f58ebe96a",
+  21
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-PanicButton-Art.png": [
+  "1619924f58ebe96a",
+  22
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Purity-Art.png": [
+  "1619924f58ebe96a",
+  23
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Safety-Art.png": [
+  "7524528b07ace777",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-SecretTechnique-Art.png": [
+  "7524528b07ace777",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-SecretWeapon-Art.png": [
+  "7524528b07ace777",
+  2
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-TheBomb-Art.png": [
+  "7524528b07ace777",
+  3
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-ThinkingAhead-Art.png": [
+  "7524528b07ace777",
+  4
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Transmutation-Art.png": [
+  "7524528b07ace777",
+  5
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Trip-Art.png": [
+  "7524528b07ace777",
+  6
+ ],
+ "sts1/artworks/beta/colorless/Skill/Beta-Colorless-Violence-Art.png": [
+  "7524528b07ace777",
+  7
+ ],
+ "sts1/artworks/beta/colorless/Stance/Beta-Colorless-Calm-Art.png": [
+  "edb86221a6490a58",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Stance/Beta-Colorless-Wrath-Art.png": [
+  "edb86221a6490a58",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Status/Beta-Colorless-Burn-Art.png": [
+  "76c286f46d8c98f3",
+  0
+ ],
+ "sts1/artworks/beta/colorless/Status/Beta-Colorless-Dazed-Art.png": [
+  "76c286f46d8c98f3",
+  1
+ ],
+ "sts1/artworks/beta/colorless/Status/Beta-Colorless-Slimed-Art.png": [
+  "76c286f46d8c98f3",
+  2
+ ],
+ "sts1/artworks/beta/colorless/Status/Beta-Colorless-Void-Art.png": [
+  "76c286f46d8c98f3",
+  3
+ ],
+ "sts1/artworks/beta/colorless/Status/Beta-Colorless-Wound-Art.png": [
+  "76c286f46d8c98f3",
+  4
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-AscendersBane-Art.png": [
+  "6fe9f85f98f8babb",
+  0
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Clumsy-Art.png": [
+  "6fe9f85f98f8babb",
+  1
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-CurseoftheBell-Art.png": [
+  "6fe9f85f98f8babb",
+  2
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Decay-Art.png": [
+  "6fe9f85f98f8babb",
+  3
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Doubt-Art.png": [
+  "6fe9f85f98f8babb",
+  4
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Injury-Art.png": [
+  "6fe9f85f98f8babb",
+  5
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Necronomicurse-Art.png": [
+  "6fe9f85f98f8babb",
+  6
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Normality-Art.png": [
+  "6fe9f85f98f8babb",
+  7
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Pain-Art.png": [
+  "6fe9f85f98f8babb",
+  8
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Parasite-Art.png": [
+  "6fe9f85f98f8babb",
+  9
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Pride-Art.png": [
+  "6fe9f85f98f8babb",
+  10
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Regret-Art.png": [
+  "6fe9f85f98f8babb",
+  11
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Shame-Art.png": [
+  "6fe9f85f98f8babb",
+  12
+ ],
+ "sts1/artworks/beta/curse/Curse/Beta-Curse-Writhe-Art.png": [
+  "6fe9f85f98f8babb",
+  13
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-AllforOne-Art.png": [
+  "e50aa1b9dfeca595",
+  0
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-BallLightning-Art.png": [
+  "e50aa1b9dfeca595",
+  1
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Barrage-Art.png": [
+  "e50aa1b9dfeca595",
+  2
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-BeamCell-Art.png": [
+  "e50aa1b9dfeca595",
+  3
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Blizzard-Art.png": [
+  "e50aa1b9dfeca595",
+  4
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Bullseye-Art.png": [
+  "e50aa1b9dfeca595",
+  5
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Claw-Art.png": [
+  "e50aa1b9dfeca595",
+  6
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-ColdSnap-Art.png": [
+  "e50aa1b9dfeca595",
+  7
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-CompileDriver-Art.png": [
+  "e50aa1b9dfeca595",
+  8
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-CoreSurge-Art.png": [
+  "e50aa1b9dfeca595",
+  9
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-DoomandGloom-Art.png": [
+  "e50aa1b9dfeca595",
+  10
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-FTL-Art.png": [
+  "e50aa1b9dfeca595",
+  11
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-GofortheEyes-Art.png": [
+  "e50aa1b9dfeca595",
+  12
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Hyperbeam-Art.png": [
+  "e50aa1b9dfeca595",
+  13
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Melter-Art.png": [
+  "e50aa1b9dfeca595",
+  14
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-MeteorStrike-Art.png": [
+  "e50aa1b9dfeca595",
+  15
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Rebound-Art.png": [
+  "e50aa1b9dfeca595",
+  16
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-RipandTear-Art.png": [
+  "e50aa1b9dfeca595",
+  17
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Scrape-Art.png": [
+  "e50aa1b9dfeca595",
+  18
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Streamline-Art.png": [
+  "e50aa1b9dfeca595",
+  19
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Strike-Art.png": [
+  "e50aa1b9dfeca595",
+  20
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-Sunder-Art.png": [
+  "e50aa1b9dfeca595",
+  21
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-SweepingBeam-Art.png": [
+  "e50aa1b9dfeca595",
+  22
+ ],
+ "sts1/artworks/beta/defect/Attack/Beta-Blue-ThunderStrike-Art.png": [
+  "e50aa1b9dfeca595",
+  23
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-BiasedCognition-Art.png": [
+  "e273bd64c2d5e664",
+  0
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Buffer-Art.png": [
+  "e273bd64c2d5e664",
+  1
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Capacitor-Art.png": [
+  "e273bd64c2d5e664",
+  2
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-CreativeAI-Art.png": [
+  "e273bd64c2d5e664",
+  3
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Defragment-Art.png": [
+  "e273bd64c2d5e664",
+  4
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-EchoForm-Art.png": [
+  "e273bd64c2d5e664",
+  5
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Electrodynamics-Art.png": [
+  "e273bd64c2d5e664",
+  6
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Heatsinks-Art.png": [
+  "e273bd64c2d5e664",
+  7
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-HelloWorld-Art.png": [
+  "e273bd64c2d5e664",
+  8
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Loop-Art.png": [
+  "e273bd64c2d5e664",
+  9
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-MachineLearning-Art.png": [
+  "e273bd64c2d5e664",
+  10
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-SelfRepair-Art.png": [
+  "e273bd64c2d5e664",
+  11
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-StaticDischarge-Art.png": [
+  "e273bd64c2d5e664",
+  12
+ ],
+ "sts1/artworks/beta/defect/Power/Beta-Blue-Storm-Art.png": [
+  "e273bd64c2d5e664",
+  13
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Aggregate-Art.png": [
+  "05233bf3b2e581c2",
+  0
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Amplify-Art.png": [
+  "05233bf3b2e581c2",
+  1
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Auto-Shields-Art.png": [
+  "05233bf3b2e581c2",
+  2
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-BootSequence-Art.png": [
+  "05233bf3b2e581c2",
+  3
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Chaos-Art.png": [
+  "05233bf3b2e581c2",
+  4
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-ChargeBattery-Art.png": [
+  "05233bf3b2e581c2",
+  5
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Chill-Art.png": [
+  "05233bf3b2e581c2",
+  6
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Consume-Art.png": [
+  "05233bf3b2e581c2",
+  7
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Coolheaded-Art.png": [
+  "05233bf3b2e581c2",
+  8
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Darkness-Art.png": [
+  "05233bf3b2e581c2",
+  9
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Defend-Art.png": [
+  "05233bf3b2e581c2",
+  10
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-DoubleEnergy-Art.png": [
+  "05233bf3b2e581c2",
+  11
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Dualcast-Art.png": [
+  "05233bf3b2e581c2",
+  12
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Equilibrium-Art.png": [
+  "05233bf3b2e581c2",
+  13
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Fission-Art.png": [
+  "05233bf3b2e581c2",
+  14
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-ForceField-Art.png": [
+  "05233bf3b2e581c2",
+  15
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Fusion-Art.png": [
+  "05233bf3b2e581c2",
+  16
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-GeneticAlgorithm-Art.png": [
+  "05233bf3b2e581c2",
+  17
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Glacier-Art.png": [
+  "05233bf3b2e581c2",
+  18
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Hologram-Art.png": [
+  "05233bf3b2e581c2",
+  19
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Leap-Art.png": [
+  "05233bf3b2e581c2",
+  20
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Multi-Cast-Art.png": [
+  "05233bf3b2e581c2",
+  21
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Overclock-Art.png": [
+  "05233bf3b2e581c2",
+  22
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Rainbow-Art.png": [
+  "05233bf3b2e581c2",
+  23
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Reboot-Art.png": [
+  "7794908c77b2de01",
+  0
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Recursion-Art.png": [
+  "7794908c77b2de01",
+  1
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Recycle-Art.png": [
+  "7794908c77b2de01",
+  2
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-ReinforcedBody-Art.png": [
+  "7794908c77b2de01",
+  3
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Reprogram-Art.png": [
+  "7794908c77b2de01",
+  4
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Seek-Art.png": [
+  "7794908c77b2de01",
+  5
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Skim-Art.png": [
+  "7794908c77b2de01",
+  6
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Stack-Art.png": [
+  "7794908c77b2de01",
+  7
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-SteamBarrier-Art.png": [
+  "7794908c77b2de01",
+  8
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Tempest-Art.png": [
+  "7794908c77b2de01",
+  9
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-TURBO-Art.png": [
+  "7794908c77b2de01",
+  10
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-WhiteNoise-Art.png": [
+  "7794908c77b2de01",
+  11
+ ],
+ "sts1/artworks/beta/defect/Skill/Beta-Blue-Zap-Art.png": [
+  "7794908c77b2de01",
+  12
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Anger-Art.png": [
+  "0793a6879f82c0e4",
+  0
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Bash-Art.png": [
+  "0793a6879f82c0e4",
+  1
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-BloodforBlood-Art.png": [
+  "0793a6879f82c0e4",
+  2
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Bludgeon-Art.png": [
+  "0793a6879f82c0e4",
+  3
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-BodySlam-Art.png": [
+  "0793a6879f82c0e4",
+  4
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Carnage-Art.png": [
+  "0793a6879f82c0e4",
+  5
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Clash-Art.png": [
+  "0793a6879f82c0e4",
+  6
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Cleave-Art.png": [
+  "0793a6879f82c0e4",
+  7
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Clothesline-Art.png": [
+  "0793a6879f82c0e4",
+  8
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Dropkick-Art.png": [
+  "0793a6879f82c0e4",
+  9
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Feed-Art.png": [
+  "0793a6879f82c0e4",
+  10
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-FiendFire-Art.png": [
+  "0793a6879f82c0e4",
+  11
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Headbutt-Art.png": [
+  "0793a6879f82c0e4",
+  12
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-HeavyBlade-Art.png": [
+  "0793a6879f82c0e4",
+  13
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Hemokinesis-Art.png": [
+  "0793a6879f82c0e4",
+  14
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Immolate-Art.png": [
+  "0793a6879f82c0e4",
+  15
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-IronWave-Art.png": [
+  "0793a6879f82c0e4",
+  16
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-PerfectedStrike-Art.png": [
+  "0793a6879f82c0e4",
+  17
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-PommelStrike-Art.png": [
+  "0793a6879f82c0e4",
+  18
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Pummel-Art.png": [
+  "0793a6879f82c0e4",
+  19
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Rampage-Art.png": [
+  "0793a6879f82c0e4",
+  20
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Reaper-Art.png": [
+  "0793a6879f82c0e4",
+  21
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-RecklessCharge-Art.png": [
+  "0793a6879f82c0e4",
+  22
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-SearingBlow-Art.png": [
+  "0793a6879f82c0e4",
+  23
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-SeverSoul-Art.png": [
+  "aad30101e8c0cd5a",
+  0
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Strike-Art.png": [
+  "aad30101e8c0cd5a",
+  1
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-SwordBoomerang-Art.png": [
+  "aad30101e8c0cd5a",
+  2
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Thunderclap-Art.png": [
+  "aad30101e8c0cd5a",
+  3
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-TwinStrike-Art.png": [
+  "aad30101e8c0cd5a",
+  4
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Uppercut-Art.png": [
+  "aad30101e8c0cd5a",
+  5
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-Whirlwind-Art.png": [
+  "aad30101e8c0cd5a",
+  6
+ ],
+ "sts1/artworks/beta/ironclad/Attack/Beta-Red-WildStrike-Art.png": [
+  "aad30101e8c0cd5a",
+  7
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Barricade-Art.png": [
+  "46d9927cf72162ce",
+  0
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Berserk-Art.png": [
+  "46d9927cf72162ce",
+  1
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Brutality-Art.png": [
+  "46d9927cf72162ce",
+  2
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Combust-Art.png": [
+  "46d9927cf72162ce",
+  3
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Corruption-Art.png": [
+  "46d9927cf72162ce",
+  4
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-DarkEmbrace-Art.png": [
+  "46d9927cf72162ce",
+  5
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-DemonForm-Art.png": [
+  "46d9927cf72162ce",
+  6
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Evolve-Art.png": [
+  "46d9927cf72162ce",
+  7
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-FeelNoPain-Art.png": [
+  "46d9927cf72162ce",
+  8
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-FireBreathing-Art.png": [
+  "46d9927cf72162ce",
+  9
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Inflame-Art.png": [
+  "46d9927cf72162ce",
+  10
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Juggernaut-Art.png": [
+  "46d9927cf72162ce",
+  11
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Metallicize-Art.png": [
+  "46d9927cf72162ce",
+  12
+ ],
+ "sts1/artworks/beta/ironclad/Power/Beta-Red-Rupture-Art.png": [
+  "46d9927cf72162ce",
+  13
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Armaments-Art.png": [
+  "9c11ca2ca03cb20a",
+  0
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-BattleTrance-Art.png": [
+  "9c11ca2ca03cb20a",
+  1
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Bloodletting-Art.png": [
+  "9c11ca2ca03cb20a",
+  2
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-BurningPact-Art.png": [
+  "9c11ca2ca03cb20a",
+  3
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Defend-Art.png": [
+  "9c11ca2ca03cb20a",
+  4
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Disarm-Art.png": [
+  "9c11ca2ca03cb20a",
+  5
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-DoubleTap-Art.png": [
+  "9c11ca2ca03cb20a",
+  6
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-DualWield-Art.png": [
+  "9c11ca2ca03cb20a",
+  7
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Entrench-Art.png": [
+  "9c11ca2ca03cb20a",
+  8
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Exhume-Art.png": [
+  "9c11ca2ca03cb20a",
+  9
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-FlameBarrier-Art.png": [
+  "9c11ca2ca03cb20a",
+  10
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Flex-Art.png": [
+  "9c11ca2ca03cb20a",
+  11
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-GhostlyArmor-Art.png": [
+  "9c11ca2ca03cb20a",
+  12
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Havoc-Art.png": [
+  "9c11ca2ca03cb20a",
+  13
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Impervious-Art.png": [
+  "9c11ca2ca03cb20a",
+  14
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-InfernalBlade-Art.png": [
+  "9c11ca2ca03cb20a",
+  15
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Intimidate-Art.png": [
+  "9c11ca2ca03cb20a",
+  16
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-LimitBreak-Art.png": [
+  "9c11ca2ca03cb20a",
+  17
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Offering-Art.png": [
+  "9c11ca2ca03cb20a",
+  18
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-PowerThrough-Art.png": [
+  "9c11ca2ca03cb20a",
+  19
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Rage-Art.png": [
+  "9c11ca2ca03cb20a",
+  20
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-SecondWind-Art.png": [
+  "9c11ca2ca03cb20a",
+  21
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-SeeingRed-Art.png": [
+  "9c11ca2ca03cb20a",
+  22
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Sentinel-Art.png": [
+  "9c11ca2ca03cb20a",
+  23
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Shockwave-Art.png": [
+  "c40ca94ab5a43c7e",
+  0
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-ShrugItOff-Art.png": [
+  "c40ca94ab5a43c7e",
+  1
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-SpotWeakness-Art.png": [
+  "c40ca94ab5a43c7e",
+  2
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-TrueGrit-Art.png": [
+  "c40ca94ab5a43c7e",
+  3
+ ],
+ "sts1/artworks/beta/ironclad/Skill/Beta-Red-Warcry-Art.png": [
+  "c40ca94ab5a43c7e",
+  4
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-All-OutAttack-Art.png": [
+  "dcc9e3d7530d1ecc",
+  0
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Backstab-Art.png": [
+  "dcc9e3d7530d1ecc",
+  1
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Bane-Art.png": [
+  "dcc9e3d7530d1ecc",
+  2
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Choke-Art.png": [
+  "dcc9e3d7530d1ecc",
+  3
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-DaggerSpray-Art.png": [
+  "dcc9e3d7530d1ecc",
+  4
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-DaggerThrow-Art.png": [
+  "dcc9e3d7530d1ecc",
+  5
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Dash-Art.png": [
+  "dcc9e3d7530d1ecc",
+  6
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-DieDieDie-Art.png": [
+  "dcc9e3d7530d1ecc",
+  7
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-EndlessAgony-Art.png": [
+  "dcc9e3d7530d1ecc",
+  8
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Eviscerate-Art.png": [
+  "dcc9e3d7530d1ecc",
+  9
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Finisher-Art.png": [
+  "dcc9e3d7530d1ecc",
+  10
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Flechettes-Art.png": [
+  "dcc9e3d7530d1ecc",
+  11
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-FlyingKnee-Art.png": [
+  "dcc9e3d7530d1ecc",
+  12
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-GlassKnife-Art.png": [
+  "dcc9e3d7530d1ecc",
+  13
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-GrandFinale-Art.png": [
+  "dcc9e3d7530d1ecc",
+  14
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-HeelHook-Art.png": [
+  "dcc9e3d7530d1ecc",
+  15
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-MasterfulStab-Art.png": [
+  "dcc9e3d7530d1ecc",
+  16
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Neutralize-Art.png": [
+  "dcc9e3d7530d1ecc",
+  17
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-PoisonedStab-Art.png": [
+  "dcc9e3d7530d1ecc",
+  18
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Predator-Art.png": [
+  "dcc9e3d7530d1ecc",
+  19
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-QuickSlash-Art.png": [
+  "dcc9e3d7530d1ecc",
+  20
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-RiddlewithHoles-Art.png": [
+  "dcc9e3d7530d1ecc",
+  21
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Skewer-Art.png": [
+  "dcc9e3d7530d1ecc",
+  22
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Slice-Art.png": [
+  "dcc9e3d7530d1ecc",
+  23
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-SneakyStrike-Art.png": [
+  "375c523d394617ec",
+  0
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Strike-Art.png": [
+  "375c523d394617ec",
+  1
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-SuckerPunch-Art.png": [
+  "375c523d394617ec",
+  2
+ ],
+ "sts1/artworks/beta/silent/Attack/Beta-Green-Unload-Art.png": [
+  "375c523d394617ec",
+  3
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-Accuracy-Art.png": [
+  "5c8df082717e17e5",
+  0
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-AfterImage-Art.png": [
+  "5c8df082717e17e5",
+  1
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-AThousandCuts-Art.png": [
+  "5c8df082717e17e5",
+  2
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-Caltrops-Art.png": [
+  "5c8df082717e17e5",
+  3
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-Envenom-Art.png": [
+  "5c8df082717e17e5",
+  4
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-Footwork-Art.png": [
+  "5c8df082717e17e5",
+  5
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-InfiniteBlades-Art.png": [
+  "5c8df082717e17e5",
+  6
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-NoxiousFumes-Art.png": [
+  "5c8df082717e17e5",
+  7
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-ToolsoftheTrade-Art.png": [
+  "5c8df082717e17e5",
+  8
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-Well-LaidPlans-Art.png": [
+  "5c8df082717e17e5",
+  9
+ ],
+ "sts1/artworks/beta/silent/Power/Beta-Green-WraithForm-Art.png": [
+  "5c8df082717e17e5",
+  10
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Acrobatics-Art.png": [
+  "fe9ab9cd1c39d463",
+  0
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Adrenaline-Art.png": [
+  "fe9ab9cd1c39d463",
+  1
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Alchemize-Art.png": [
+  "fe9ab9cd1c39d463",
+  2
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Backflip-Art.png": [
+  "fe9ab9cd1c39d463",
+  3
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-BladeDance-Art.png": [
+  "fe9ab9cd1c39d463",
+  4
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Blur-Art.png": [
+  "fe9ab9cd1c39d463",
+  5
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-BouncingFlask-Art.png": [
+  "fe9ab9cd1c39d463",
+  6
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-BulletTime-Art.png": [
+  "fe9ab9cd1c39d463",
+  7
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Burst-Art.png": [
+  "fe9ab9cd1c39d463",
+  8
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-CalculatedGamble-Art.png": [
+  "fe9ab9cd1c39d463",
+  9
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Catalyst-Art.png": [
+  "fe9ab9cd1c39d463",
+  10
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-CloakandDagger-Art.png": [
+  "fe9ab9cd1c39d463",
+  11
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Concentrate-Art.png": [
+  "fe9ab9cd1c39d463",
+  12
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-CorpseExplosion-Art.png": [
+  "fe9ab9cd1c39d463",
+  13
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-CripplingCloud-Art.png": [
+  "fe9ab9cd1c39d463",
+  14
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-DeadlyPoison-Art.png": [
+  "fe9ab9cd1c39d463",
+  15
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Defend-Art.png": [
+  "fe9ab9cd1c39d463",
+  16
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Deflect-Art.png": [
+  "fe9ab9cd1c39d463",
+  17
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Distraction-Art.png": [
+  "fe9ab9cd1c39d463",
+  18
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-DodgeandRoll-Art.png": [
+  "fe9ab9cd1c39d463",
+  19
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Doppelganger-Art.png": [
+  "fe9ab9cd1c39d463",
+  20
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-EscapePlan-Art.png": [
+  "fe9ab9cd1c39d463",
+  21
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Expertise-Art.png": [
+  "fe9ab9cd1c39d463",
+  22
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-LegSweep-Art.png": [
+  "fe9ab9cd1c39d463",
+  23
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Malaise-Art.png": [
+  "0b939d7d5cc2c29b",
+  0
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Nightmare-Art.png": [
+  "0b939d7d5cc2c29b",
+  1
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Outmaneuver-Art.png": [
+  "0b939d7d5cc2c29b",
+  2
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-PhantasmalKiller-Art.png": [
+  "0b939d7d5cc2c29b",
+  3
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-PiercingWail-Art.png": [
+  "0b939d7d5cc2c29b",
+  4
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Prepared-Art.png": [
+  "0b939d7d5cc2c29b",
+  5
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Reflex-Art.png": [
+  "0b939d7d5cc2c29b",
+  6
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Setup-Art.png": [
+  "0b939d7d5cc2c29b",
+  7
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-StormofSteel-Art.png": [
+  "0b939d7d5cc2c29b",
+  8
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Survivor-Art.png": [
+  "0b939d7d5cc2c29b",
+  9
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Tactician-Art.png": [
+  "0b939d7d5cc2c29b",
+  10
+ ],
+ "sts1/artworks/beta/silent/Skill/Beta-Green-Terror-Art.png": [
+  "0b939d7d5cc2c29b",
+  11
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-BowlingBash-Art.png": [
+  "52c235e513a586f9",
+  0
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Brilliance-Art.png": [
+  "52c235e513a586f9",
+  1
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-CarveReality-Art.png": [
+  "52c235e513a586f9",
+  2
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Conclude-Art.png": [
+  "52c235e513a586f9",
+  3
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Consecrate-Art.png": [
+  "52c235e513a586f9",
+  4
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-CrushJoints-Art.png": [
+  "52c235e513a586f9",
+  5
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-CutThroughFate-Art.png": [
+  "52c235e513a586f9",
+  6
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-EmptyFist-Art.png": [
+  "52c235e513a586f9",
+  7
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Eruption-Art.png": [
+  "52c235e513a586f9",
+  8
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-FearNoEvil-Art.png": [
+  "52c235e513a586f9",
+  9
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-FlurryofBlows-Art.png": [
+  "52c235e513a586f9",
+  10
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-FlyingSleeves-Art.png": [
+  "52c235e513a586f9",
+  11
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Follow-Up-Art.png": [
+  "52c235e513a586f9",
+  12
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-JustLucky-Art.png": [
+  "52c235e513a586f9",
+  13
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-LessonLearned-Art.png": [
+  "52c235e513a586f9",
+  14
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Ragnarok-Art.png": [
+  "52c235e513a586f9",
+  15
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-ReachHeaven-Art.png": [
+  "52c235e513a586f9",
+  16
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-SandsofTime-Art.png": [
+  "52c235e513a586f9",
+  17
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-SashWhip-Art.png": [
+  "52c235e513a586f9",
+  18
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-SignatureMove-Art.png": [
+  "52c235e513a586f9",
+  19
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Strike-Art.png": [
+  "52c235e513a586f9",
+  20
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-TalktotheHand-Art.png": [
+  "52c235e513a586f9",
+  21
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Tantrum-Art.png": [
+  "52c235e513a586f9",
+  22
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Wallop-Art.png": [
+  "52c235e513a586f9",
+  23
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-Weave-Art.png": [
+  "7fdad4d696615ba2",
+  0
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-WheelKick-Art.png": [
+  "7fdad4d696615ba2",
+  1
+ ],
+ "sts1/artworks/beta/watcher/Attack/Beta-Purple-WindmillStrike-Art.png": [
+  "7fdad4d696615ba2",
+  2
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-BattleHymn-Art.png": [
+  "c574d38936096a32",
+  0
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-DevaForm-Art.png": [
+  "c574d38936096a32",
+  1
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Devotion-Art.png": [
+  "c574d38936096a32",
+  2
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Establishment-Art.png": [
+  "c574d38936096a32",
+  3
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Fasting-Art.png": [
+  "c574d38936096a32",
+  4
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Foresight-Art.png": [
+  "c574d38936096a32",
+  5
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-LikeWater-Art.png": [
+  "c574d38936096a32",
+  6
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-MasterReality-Art.png": [
+  "c574d38936096a32",
+  7
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-MentalFortress-Art.png": [
+  "c574d38936096a32",
+  8
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Nirvana-Art.png": [
+  "c574d38936096a32",
+  9
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Rushdown-Art.png": [
+  "c574d38936096a32",
+  10
+ ],
+ "sts1/artworks/beta/watcher/Power/Beta-Purple-Study-Art.png": [
+  "c574d38936096a32",
+  11
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Alpha-Art.png": [
+  "42318d4248dfc79f",
+  0
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Blasphemy-Art.png": [
+  "42318d4248dfc79f",
+  1
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Collect-Art.png": [
+  "42318d4248dfc79f",
+  2
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-ConjureBlade-Art.png": [
+  "42318d4248dfc79f",
+  3
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Crescendo-Art.png": [
+  "42318d4248dfc79f",
+  4
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-DeceiveReality-Art.png": [
+  "42318d4248dfc79f",
+  5
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Defend-Art.png": [
+  "42318d4248dfc79f",
+  6
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-DeusExMachina-Art.png": [
+  "42318d4248dfc79f",
+  7
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-EmptyBody-Art.png": [
+  "42318d4248dfc79f",
+  8
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-EmptyMind-Art.png": [
+  "42318d4248dfc79f",
+  9
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Evaluate-Art.png": [
+  "42318d4248dfc79f",
+  10
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-ForeignInfluence-Art.png": [
+  "42318d4248dfc79f",
+  11
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Halt-Art.png": [
+  "42318d4248dfc79f",
+  12
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Indignation-Art.png": [
+  "42318d4248dfc79f",
+  13
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-InnerPeace-Art.png": [
+  "42318d4248dfc79f",
+  14
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Judgment-Art.png": [
+  "42318d4248dfc79f",
+  15
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Meditate-Art.png": [
+  "42318d4248dfc79f",
+  16
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Omniscience-Art.png": [
+  "42318d4248dfc79f",
+  17
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Perseverance-Art.png": [
+  "42318d4248dfc79f",
+  18
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Pray-Art.png": [
+  "42318d4248dfc79f",
+  19
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-PressurePoints-Art.png": [
+  "42318d4248dfc79f",
+  20
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Prostrate-Art.png": [
+  "42318d4248dfc79f",
+  21
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Protect-Art.png": [
+  "42318d4248dfc79f",
+  22
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Sanctity-Art.png": [
+  "42318d4248dfc79f",
+  23
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Scrawl-Art.png": [
+  "25aa5255ff068f6b",
+  0
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-SimmeringFury-Art.png": [
+  "25aa5255ff068f6b",
+  1
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-SpiritShield-Art.png": [
+  "25aa5255ff068f6b",
+  2
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Swivel-Art.png": [
+  "25aa5255ff068f6b",
+  3
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-ThirdEye-Art.png": [
+  "25aa5255ff068f6b",
+  4
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Tranquility-Art.png": [
+  "25aa5255ff068f6b",
+  5
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Vault-Art.png": [
+  "25aa5255ff068f6b",
+  6
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Vigilance-Art.png": [
+  "25aa5255ff068f6b",
+  7
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-WaveoftheHand-Art.png": [
+  "25aa5255ff068f6b",
+  8
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Wish-Art.png": [
+  "25aa5255ff068f6b",
+  9
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-Worship-Art.png": [
+  "25aa5255ff068f6b",
+  10
+ ],
+ "sts1/artworks/beta/watcher/Skill/Beta-Purple-WreathofFlame-Art.png": [
+  "25aa5255ff068f6b",
+  11
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-Bite-Art.png": [
+  "8813a52f18eee18a",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-DramaticEntrance-Art.png": [
+  "8813a52f18eee18a",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-Expunger-Art.png": [
+  "8813a52f18eee18a",
+  2
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-FlashofSteel-Art.png": [
+  "8813a52f18eee18a",
+  3
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-HandofGreed-Art.png": [
+  "8813a52f18eee18a",
+  4
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-MindBlast-Art.png": [
+  "8813a52f18eee18a",
+  5
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-RitualDagger-Art.png": [
+  "8813a52f18eee18a",
+  6
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-Shiv-Art.png": [
+  "8813a52f18eee18a",
+  7
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-Smite-Art.png": [
+  "8813a52f18eee18a",
+  8
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-SwiftStrike-Art.png": [
+  "8813a52f18eee18a",
+  9
+ ],
+ "sts1/artworks/normal/colorless/Attack/Colorless-ThroughViolence-Art.png": [
+  "8813a52f18eee18a",
+  10
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-BecomeAlmighty-Art.png": [
+  "9540821494c6f5b8",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-LiveForever-Art.png": [
+  "9540821494c6f5b8",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-Magnetism-Art.png": [
+  "9540821494c6f5b8",
+  2
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-Mayhem-Art.png": [
+  "9540821494c6f5b8",
+  3
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-Omega-Art.png": [
+  "9540821494c6f5b8",
+  4
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-Panache-Art.png": [
+  "9540821494c6f5b8",
+  5
+ ],
+ "sts1/artworks/normal/colorless/Power/Colorless-SadisticNature-Art.png": [
+  "9540821494c6f5b8",
+  6
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Apotheosis-Art.png": [
+  "7a7122960a960ba8",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Apparition-Art.png": [
+  "7a7122960a960ba8",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-BandageUp-Art.png": [
+  "7a7122960a960ba8",
+  2
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Beta-Art.png": [
+  "7a7122960a960ba8",
+  3
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Blind-Art.png": [
+  "7a7122960a960ba8",
+  4
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Chrysalis-Art.png": [
+  "7a7122960a960ba8",
+  5
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-DarkShackles-Art.png": [
+  "7a7122960a960ba8",
+  6
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-DeepBreath-Art.png": [
+  "7a7122960a960ba8",
+  7
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Discovery-Art.png": [
+  "7a7122960a960ba8",
+  8
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Enlightenment-Art.png": [
+  "7a7122960a960ba8",
+  9
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-FameandFortune-Art.png": [
+  "7a7122960a960ba8",
+  10
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Finesse-Art.png": [
+  "7a7122960a960ba8",
+  11
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Forethought-Art.png": [
+  "7a7122960a960ba8",
+  12
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-GoodInstincts-Art.png": [
+  "7a7122960a960ba8",
+  13
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Impatience-Art.png": [
+  "7a7122960a960ba8",
+  14
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Insight-Art.png": [
+  "7a7122960a960ba8",
+  15
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-J.A.X.-Art.png": [
+  "7a7122960a960ba8",
+  16
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-JackofAllTrades-Art.png": [
+  "7a7122960a960ba8",
+  17
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Madness-Art.png": [
+  "7a7122960a960ba8",
+  18
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-MasterofStrategy-Art.png": [
+  "7a7122960a960ba8",
+  19
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Metamorphosis-Art.png": [
+  "7a7122960a960ba8",
+  20
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Miracle-Art.png": [
+  "7a7122960a960ba8",
+  21
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Panacea-Art.png": [
+  "7a7122960a960ba8",
+  22
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-PanicButton-Art.png": [
+  "7a7122960a960ba8",
+  23
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Purity-Art.png": [
+  "9ca88ca7ac69b8e2",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Safety-Art.png": [
+  "9ca88ca7ac69b8e2",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-SecretTechnique-Art.png": [
+  "9ca88ca7ac69b8e2",
+  2
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-SecretWeapon-Art.png": [
+  "9ca88ca7ac69b8e2",
+  3
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-TheBomb-Art.png": [
+  "9ca88ca7ac69b8e2",
+  4
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-ThinkingAhead-Art.png": [
+  "9ca88ca7ac69b8e2",
+  5
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Transmutation-Art.png": [
+  "9ca88ca7ac69b8e2",
+  6
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Trip-Art.png": [
+  "9ca88ca7ac69b8e2",
+  7
+ ],
+ "sts1/artworks/normal/colorless/Skill/Colorless-Violence-Art.png": [
+  "9ca88ca7ac69b8e2",
+  8
+ ],
+ "sts1/artworks/normal/colorless/Stance/Colorless-Calm-Art.png": [
+  "7a55b4aac933aa46",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Stance/Colorless-Wrath-Art.png": [
+  "7a55b4aac933aa46",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Status/Colorless-Burn-Art.png": [
+  "00021deb68925c59",
+  0
+ ],
+ "sts1/artworks/normal/colorless/Status/Colorless-Dazed-Art.png": [
+  "00021deb68925c59",
+  1
+ ],
+ "sts1/artworks/normal/colorless/Status/Colorless-Slimed-Art.png": [
+  "00021deb68925c59",
+  2
+ ],
+ "sts1/artworks/normal/colorless/Status/Colorless-Void-Art.png": [
+  "00021deb68925c59",
+  3
+ ],
+ "sts1/artworks/normal/colorless/Status/Colorless-Wound-Art.png": [
+  "00021deb68925c59",
+  4
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-AscendersBane-Art.png": [
+  "e5157728a3d0ce09",
+  0
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Clumsy-Art.png": [
+  "e5157728a3d0ce09",
+  1
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-CurseoftheBell-Art.png": [
+  "e5157728a3d0ce09",
+  2
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Decay-Art.png": [
+  "e5157728a3d0ce09",
+  3
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Doubt-Art.png": [
+  "e5157728a3d0ce09",
+  4
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Injury-Art.png": [
+  "e5157728a3d0ce09",
+  5
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Necronomicurse-Art.png": [
+  "e5157728a3d0ce09",
+  6
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Normality-Art.png": [
+  "e5157728a3d0ce09",
+  7
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Pain-Art.png": [
+  "e5157728a3d0ce09",
+  8
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Parasite-Art.png": [
+  "e5157728a3d0ce09",
+  9
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Pride-Art.png": [
+  "e5157728a3d0ce09",
+  10
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Regret-Art.png": [
+  "e5157728a3d0ce09",
+  11
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Shame-Art.png": [
+  "e5157728a3d0ce09",
+  12
+ ],
+ "sts1/artworks/normal/curse/Curse/Curse-Writhe-Art.png": [
+  "e5157728a3d0ce09",
+  13
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-AllforOne-Art.png": [
+  "c914bb82f1b90938",
+  0
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-BallLightning-Art.png": [
+  "c914bb82f1b90938",
+  1
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Barrage-Art.png": [
+  "c914bb82f1b90938",
+  2
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-BeamCell-Art.png": [
+  "c914bb82f1b90938",
+  3
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Blizzard-Art.png": [
+  "c914bb82f1b90938",
+  4
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Bullseye-Art.png": [
+  "c914bb82f1b90938",
+  5
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Claw-Art.png": [
+  "c914bb82f1b90938",
+  6
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-ColdSnap-Art.png": [
+  "c914bb82f1b90938",
+  7
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-CompileDriver-Art.png": [
+  "c914bb82f1b90938",
+  8
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-CoreSurge-Art.png": [
+  "c914bb82f1b90938",
+  9
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-DoomandGloom-Art.png": [
+  "c914bb82f1b90938",
+  10
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-FTL-Art.png": [
+  "c914bb82f1b90938",
+  11
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-GofortheEyes-Art.png": [
+  "c914bb82f1b90938",
+  12
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Hyperbeam-Art.png": [
+  "c914bb82f1b90938",
+  13
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Melter-Art.png": [
+  "c914bb82f1b90938",
+  14
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-MeteorStrike-Art.png": [
+  "c914bb82f1b90938",
+  15
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Rebound-Art.png": [
+  "c914bb82f1b90938",
+  16
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-RipandTear-Art.png": [
+  "c914bb82f1b90938",
+  17
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Scrape-Art.png": [
+  "c914bb82f1b90938",
+  18
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Streamline-Art.png": [
+  "c914bb82f1b90938",
+  19
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Strike-Art.png": [
+  "c914bb82f1b90938",
+  20
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-Sunder-Art.png": [
+  "c914bb82f1b90938",
+  21
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-SweepingBeam-Art.png": [
+  "c914bb82f1b90938",
+  22
+ ],
+ "sts1/artworks/normal/defect/Attack/Blue-ThunderStrike-Art.png": [
+  "c914bb82f1b90938",
+  23
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-BiasedCognition-Art.png": [
+  "44fae74939bf58be",
+  0
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Buffer-Art.png": [
+  "44fae74939bf58be",
+  1
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Capacitor-Art.png": [
+  "44fae74939bf58be",
+  2
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-CreativeAI-Art.png": [
+  "44fae74939bf58be",
+  3
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Defragment-Art.png": [
+  "44fae74939bf58be",
+  4
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-EchoForm-Art.png": [
+  "44fae74939bf58be",
+  5
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Electrodynamics-Art.png": [
+  "44fae74939bf58be",
+  6
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Heatsinks-Art.png": [
+  "44fae74939bf58be",
+  7
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-HelloWorld-Art.png": [
+  "44fae74939bf58be",
+  8
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Loop-Art.png": [
+  "44fae74939bf58be",
+  9
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-MachineLearning-Art.png": [
+  "44fae74939bf58be",
+  10
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-SelfRepair-Art.png": [
+  "44fae74939bf58be",
+  11
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-StaticDischarge-Art.png": [
+  "44fae74939bf58be",
+  12
+ ],
+ "sts1/artworks/normal/defect/Power/Blue-Storm-Art.png": [
+  "44fae74939bf58be",
+  13
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Aggregate-Art.png": [
+  "bd2291dcc31e83a8",
+  0
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Amplify-Art.png": [
+  "bd2291dcc31e83a8",
+  1
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Auto-Shields-Art.png": [
+  "bd2291dcc31e83a8",
+  2
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-BootSequence-Art.png": [
+  "bd2291dcc31e83a8",
+  3
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Chaos-Art.png": [
+  "bd2291dcc31e83a8",
+  4
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-ChargeBattery-Art.png": [
+  "bd2291dcc31e83a8",
+  5
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Chill-Art.png": [
+  "bd2291dcc31e83a8",
+  6
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Consume-Art.png": [
+  "bd2291dcc31e83a8",
+  7
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Coolheaded-Art.png": [
+  "bd2291dcc31e83a8",
+  8
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Darkness-Art.png": [
+  "bd2291dcc31e83a8",
+  9
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Defend-Art.png": [
+  "bd2291dcc31e83a8",
+  10
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-DoubleEnergy-Art.png": [
+  "bd2291dcc31e83a8",
+  11
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Dualcast-Art.png": [
+  "bd2291dcc31e83a8",
+  12
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Equilibrium-Art.png": [
+  "bd2291dcc31e83a8",
+  13
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Fission-Art.png": [
+  "bd2291dcc31e83a8",
+  14
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-ForceField-Art.png": [
+  "bd2291dcc31e83a8",
+  15
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Fusion-Art.png": [
+  "bd2291dcc31e83a8",
+  16
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-GeneticAlgorithm-Art.png": [
+  "bd2291dcc31e83a8",
+  17
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Glacier-Art.png": [
+  "bd2291dcc31e83a8",
+  18
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Hologram-Art.png": [
+  "bd2291dcc31e83a8",
+  19
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Leap-Art.png": [
+  "bd2291dcc31e83a8",
+  20
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Multi-Cast-Art.png": [
+  "bd2291dcc31e83a8",
+  21
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Overclock-Art.png": [
+  "bd2291dcc31e83a8",
+  22
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Rainbow-Art.png": [
+  "bd2291dcc31e83a8",
+  23
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Reboot-Art.png": [
+  "b5f35bf42104bc4d",
+  0
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Recursion-Art.png": [
+  "b5f35bf42104bc4d",
+  1
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Recycle-Art.png": [
+  "b5f35bf42104bc4d",
+  2
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-ReinforcedBody-Art.png": [
+  "b5f35bf42104bc4d",
+  3
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Reprogram-Art.png": [
+  "b5f35bf42104bc4d",
+  4
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Seek-Art.png": [
+  "b5f35bf42104bc4d",
+  5
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Skim-Art.png": [
+  "b5f35bf42104bc4d",
+  6
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Stack-Art.png": [
+  "b5f35bf42104bc4d",
+  7
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-SteamBarrier-Art.png": [
+  "b5f35bf42104bc4d",
+  8
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Tempest-Art.png": [
+  "b5f35bf42104bc4d",
+  9
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-TURBO-Art.png": [
+  "b5f35bf42104bc4d",
+  10
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-WhiteNoise-Art.png": [
+  "b5f35bf42104bc4d",
+  11
+ ],
+ "sts1/artworks/normal/defect/Skill/Blue-Zap-Art.png": [
+  "b5f35bf42104bc4d",
+  12
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Anger-Art.png": [
+  "e94bc4818351a1a7",
+  0
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Bash-Art.png": [
+  "e94bc4818351a1a7",
+  1
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-BloodforBlood-Art.png": [
+  "e94bc4818351a1a7",
+  2
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Bludgeon-Art.png": [
+  "e94bc4818351a1a7",
+  3
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-BodySlam-Art.png": [
+  "e94bc4818351a1a7",
+  4
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Carnage-Art.png": [
+  "e94bc4818351a1a7",
+  5
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Clash-Art.png": [
+  "e94bc4818351a1a7",
+  6
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Cleave-Art.png": [
+  "e94bc4818351a1a7",
+  7
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Clothesline-Art.png": [
+  "e94bc4818351a1a7",
+  8
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Dropkick-Art.png": [
+  "e94bc4818351a1a7",
+  9
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Feed-Art.png": [
+  "e94bc4818351a1a7",
+  10
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-FiendFire-Art.png": [
+  "e94bc4818351a1a7",
+  11
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Headbutt-Art.png": [
+  "e94bc4818351a1a7",
+  12
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-HeavyBlade-Art.png": [
+  "e94bc4818351a1a7",
+  13
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Hemokinesis-Art.png": [
+  "e94bc4818351a1a7",
+  14
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Immolate-Art.png": [
+  "e94bc4818351a1a7",
+  15
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-IronWave-Art.png": [
+  "e94bc4818351a1a7",
+  16
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-PerfectedStrike-Art.png": [
+  "e94bc4818351a1a7",
+  17
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-PommelStrike-Art.png": [
+  "e94bc4818351a1a7",
+  18
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Pummel-Art.png": [
+  "e94bc4818351a1a7",
+  19
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Rampage-Art.png": [
+  "e94bc4818351a1a7",
+  20
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Reaper-Art.png": [
+  "e94bc4818351a1a7",
+  21
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-RecklessCharge-Art.png": [
+  "e94bc4818351a1a7",
+  22
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-SearingBlow-Art.png": [
+  "e94bc4818351a1a7",
+  23
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-SeverSoul-Art.png": [
+  "601b43d267e4b7ea",
+  0
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Strike-Art.png": [
+  "601b43d267e4b7ea",
+  1
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-SwordBoomerang-Art.png": [
+  "601b43d267e4b7ea",
+  2
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Thunderclap-Art.png": [
+  "601b43d267e4b7ea",
+  3
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-TwinStrike-Art.png": [
+  "601b43d267e4b7ea",
+  4
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Uppercut-Art.png": [
+  "601b43d267e4b7ea",
+  5
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-Whirlwind-Art.png": [
+  "601b43d267e4b7ea",
+  6
+ ],
+ "sts1/artworks/normal/ironclad/Attack/Red-WildStrike-Art.png": [
+  "601b43d267e4b7ea",
+  7
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Barricade-Art.png": [
+  "6599d0cecbd407eb",
+  0
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Berserk-Art.png": [
+  "6599d0cecbd407eb",
+  1
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Brutality-Art.png": [
+  "6599d0cecbd407eb",
+  2
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Combust-Art.png": [
+  "6599d0cecbd407eb",
+  3
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Corruption-Art.png": [
+  "6599d0cecbd407eb",
+  4
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-DarkEmbrace-Art.png": [
+  "6599d0cecbd407eb",
+  5
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-DemonForm-Art.png": [
+  "6599d0cecbd407eb",
+  6
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Evolve-Art.png": [
+  "6599d0cecbd407eb",
+  7
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-FeelNoPain-Art.png": [
+  "6599d0cecbd407eb",
+  8
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-FireBreathing-Art.png": [
+  "6599d0cecbd407eb",
+  9
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Inflame-Art.png": [
+  "6599d0cecbd407eb",
+  10
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Juggernaut-Art.png": [
+  "6599d0cecbd407eb",
+  11
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Metallicize-Art.png": [
+  "6599d0cecbd407eb",
+  12
+ ],
+ "sts1/artworks/normal/ironclad/Power/Red-Rupture-Art.png": [
+  "6599d0cecbd407eb",
+  13
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Armaments-Art.png": [
+  "9eb117c19cc9cc81",
+  0
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-BattleTrance-Art.png": [
+  "9eb117c19cc9cc81",
+  1
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Bloodletting-Art.png": [
+  "9eb117c19cc9cc81",
+  2
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-BurningPact-Art.png": [
+  "9eb117c19cc9cc81",
+  3
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Defend-Art.png": [
+  "9eb117c19cc9cc81",
+  4
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Disarm-Art.png": [
+  "9eb117c19cc9cc81",
+  5
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-DoubleTap-Art.png": [
+  "9eb117c19cc9cc81",
+  6
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-DualWield-Art.png": [
+  "9eb117c19cc9cc81",
+  7
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Entrench-Art.png": [
+  "9eb117c19cc9cc81",
+  8
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Exhume-Art.png": [
+  "9eb117c19cc9cc81",
+  9
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-FlameBarrier-Art.png": [
+  "9eb117c19cc9cc81",
+  10
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Flex-Art.png": [
+  "9eb117c19cc9cc81",
+  11
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-GhostlyArmor-Art.png": [
+  "9eb117c19cc9cc81",
+  12
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Havoc-Art.png": [
+  "9eb117c19cc9cc81",
+  13
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Impervious-Art.png": [
+  "9eb117c19cc9cc81",
+  14
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-InfernalBlade-Art.png": [
+  "9eb117c19cc9cc81",
+  15
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Intimidate-Art.png": [
+  "9eb117c19cc9cc81",
+  16
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-LimitBreak-Art.png": [
+  "9eb117c19cc9cc81",
+  17
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Offering-Art.png": [
+  "9eb117c19cc9cc81",
+  18
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-PowerThrough-Art.png": [
+  "9eb117c19cc9cc81",
+  19
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Rage-Art.png": [
+  "9eb117c19cc9cc81",
+  20
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-SecondWind-Art.png": [
+  "9eb117c19cc9cc81",
+  21
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-SeeingRed-Art.png": [
+  "9eb117c19cc9cc81",
+  22
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Sentinel-Art.png": [
+  "9eb117c19cc9cc81",
+  23
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Shockwave-Art.png": [
+  "f1084d321c80a327",
+  0
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-ShrugItOff-Art.png": [
+  "f1084d321c80a327",
+  1
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-SpotWeakness-Art.png": [
+  "f1084d321c80a327",
+  2
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-TrueGrit-Art.png": [
+  "f1084d321c80a327",
+  3
+ ],
+ "sts1/artworks/normal/ironclad/Skill/Red-Warcry-Art.png": [
+  "f1084d321c80a327",
+  4
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-All-OutAttack-Art.png": [
+  "e05c9cfe9ac10ea4",
+  0
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Backstab-Art.png": [
+  "e05c9cfe9ac10ea4",
+  1
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Bane-Art.png": [
+  "e05c9cfe9ac10ea4",
+  2
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Choke-Art.png": [
+  "e05c9cfe9ac10ea4",
+  3
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-DaggerSpray-Art.png": [
+  "e05c9cfe9ac10ea4",
+  4
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-DaggerThrow-Art.png": [
+  "e05c9cfe9ac10ea4",
+  5
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Dash-Art.png": [
+  "e05c9cfe9ac10ea4",
+  6
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-DieDieDie-Art.png": [
+  "e05c9cfe9ac10ea4",
+  7
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-EndlessAgony-Art.png": [
+  "e05c9cfe9ac10ea4",
+  8
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Eviscerate-Art.png": [
+  "e05c9cfe9ac10ea4",
+  9
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Finisher-Art.png": [
+  "e05c9cfe9ac10ea4",
+  10
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Flechettes-Art.png": [
+  "e05c9cfe9ac10ea4",
+  11
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-FlyingKnee-Art.png": [
+  "e05c9cfe9ac10ea4",
+  12
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-GlassKnife-Art.png": [
+  "e05c9cfe9ac10ea4",
+  13
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-GrandFinale-Art.png": [
+  "e05c9cfe9ac10ea4",
+  14
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-HeelHook-Art.png": [
+  "e05c9cfe9ac10ea4",
+  15
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-MasterfulStab-Art.png": [
+  "e05c9cfe9ac10ea4",
+  16
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Neutralize-Art.png": [
+  "e05c9cfe9ac10ea4",
+  17
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-PoisonedStab-Art.png": [
+  "e05c9cfe9ac10ea4",
+  18
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Predator-Art.png": [
+  "e05c9cfe9ac10ea4",
+  19
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-QuickSlash-Art.png": [
+  "e05c9cfe9ac10ea4",
+  20
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-RiddlewithHoles-Art.png": [
+  "e05c9cfe9ac10ea4",
+  21
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Skewer-Art.png": [
+  "e05c9cfe9ac10ea4",
+  22
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Slice-Art.png": [
+  "e05c9cfe9ac10ea4",
+  23
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-SneakyStrike-Art.png": [
+  "6f97584e2d1f7f33",
+  0
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Strike-Art.png": [
+  "6f97584e2d1f7f33",
+  1
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-SuckerPunch-Art.png": [
+  "6f97584e2d1f7f33",
+  2
+ ],
+ "sts1/artworks/normal/silent/Attack/Green-Unload-Art.png": [
+  "6f97584e2d1f7f33",
+  3
+ ],
+ "sts1/artworks/normal/silent/Power/Green-Accuracy-Art.png": [
+  "922d5d7e57820c98",
+  0
+ ],
+ "sts1/artworks/normal/silent/Power/Green-AfterImage-Art.png": [
+  "922d5d7e57820c98",
+  1
+ ],
+ "sts1/artworks/normal/silent/Power/Green-AThousandCuts-Art.png": [
+  "922d5d7e57820c98",
+  2
+ ],
+ "sts1/artworks/normal/silent/Power/Green-Caltrops-Art.png": [
+  "922d5d7e57820c98",
+  3
+ ],
+ "sts1/artworks/normal/silent/Power/Green-Envenom-Art.png": [
+  "922d5d7e57820c98",
+  4
+ ],
+ "sts1/artworks/normal/silent/Power/Green-Footwork-Art.png": [
+  "922d5d7e57820c98",
+  5
+ ],
+ "sts1/artworks/normal/silent/Power/Green-InfiniteBlades-Art.png": [
+  "922d5d7e57820c98",
+  6
+ ],
+ "sts1/artworks/normal/silent/Power/Green-NoxiousFumes-Art.png": [
+  "922d5d7e57820c98",
+  7
+ ],
+ "sts1/artworks/normal/silent/Power/Green-ToolsoftheTrade-Art.png": [
+  "922d5d7e57820c98",
+  8
+ ],
+ "sts1/artworks/normal/silent/Power/Green-Well-LaidPlans-Art.png": [
+  "922d5d7e57820c98",
+  9
+ ],
+ "sts1/artworks/normal/silent/Power/Green-WraithForm-Art.png": [
+  "922d5d7e57820c98",
+  10
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Acrobatics-Art.png": [
+  "5ccd61b2a7e79aba",
+  0
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Adrenaline-Art.png": [
+  "5ccd61b2a7e79aba",
+  1
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Alchemize-Art.png": [
+  "5ccd61b2a7e79aba",
+  2
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Backflip-Art.png": [
+  "5ccd61b2a7e79aba",
+  3
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-BladeDance-Art.png": [
+  "5ccd61b2a7e79aba",
+  4
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Blur-Art.png": [
+  "5ccd61b2a7e79aba",
+  5
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-BouncingFlask-Art.png": [
+  "5ccd61b2a7e79aba",
+  6
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-BulletTime-Art.png": [
+  "5ccd61b2a7e79aba",
+  7
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Burst-Art.png": [
+  "5ccd61b2a7e79aba",
+  8
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-CalculatedGamble-Art.png": [
+  "5ccd61b2a7e79aba",
+  9
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Catalyst-Art.png": [
+  "5ccd61b2a7e79aba",
+  10
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-CloakandDagger-Art.png": [
+  "5ccd61b2a7e79aba",
+  11
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Concentrate-Art.png": [
+  "5ccd61b2a7e79aba",
+  12
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-CorpseExplosion-Art.png": [
+  "5ccd61b2a7e79aba",
+  13
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-CripplingCloud-Art.png": [
+  "5ccd61b2a7e79aba",
+  14
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-DeadlyPoison-Art.png": [
+  "5ccd61b2a7e79aba",
+  15
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Defend-Art.png": [
+  "5ccd61b2a7e79aba",
+  16
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Deflect-Art.png": [
+  "5ccd61b2a7e79aba",
+  17
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Distraction-Art.png": [
+  "5ccd61b2a7e79aba",
+  18
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-DodgeandRoll-Art.png": [
+  "5ccd61b2a7e79aba",
+  19
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Doppelganger-Art.png": [
+  "5ccd61b2a7e79aba",
+  20
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-EscapePlan-Art.png": [
+  "5ccd61b2a7e79aba",
+  21
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Expertise-Art.png": [
+  "5ccd61b2a7e79aba",
+  22
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-LegSweep-Art.png": [
+  "5ccd61b2a7e79aba",
+  23
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Malaise-Art.png": [
+  "2e994c77346afa0e",
+  0
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Nightmare-Art.png": [
+  "2e994c77346afa0e",
+  1
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Outmaneuver-Art.png": [
+  "2e994c77346afa0e",
+  2
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-PhantasmalKiller-Art.png": [
+  "2e994c77346afa0e",
+  3
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-PiercingWail-Art.png": [
+  "2e994c77346afa0e",
+  4
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Prepared-Art.png": [
+  "2e994c77346afa0e",
+  5
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Reflex-Art.png": [
+  "2e994c77346afa0e",
+  6
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Setup-Art.png": [
+  "2e994c77346afa0e",
+  7
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-StormofSteel-Art.png": [
+  "2e994c77346afa0e",
+  8
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Survivor-Art.png": [
+  "2e994c77346afa0e",
+  9
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Tactician-Art.png": [
+  "2e994c77346afa0e",
+  10
+ ],
+ "sts1/artworks/normal/silent/Skill/Green-Terror-Art.png": [
+  "2e994c77346afa0e",
+  11
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-BowlingBash-Art.png": [
+  "1728c8099840bdb9",
+  0
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Brilliance-Art.png": [
+  "1728c8099840bdb9",
+  1
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-CarveReality-Art.png": [
+  "1728c8099840bdb9",
+  2
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Conclude-Art.png": [
+  "1728c8099840bdb9",
+  3
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Consecrate-Art.png": [
+  "1728c8099840bdb9",
+  4
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-CrushJoints-Art.png": [
+  "1728c8099840bdb9",
+  5
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-CutThroughFate-Art.png": [
+  "1728c8099840bdb9",
+  6
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-EmptyFist-Art.png": [
+  "1728c8099840bdb9",
+  7
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Eruption-Art.png": [
+  "1728c8099840bdb9",
+  8
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-FearNoEvil-Art.png": [
+  "1728c8099840bdb9",
+  9
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-FlurryofBlows-Art.png": [
+  "1728c8099840bdb9",
+  10
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-FlyingSleeves-Art.png": [
+  "1728c8099840bdb9",
+  11
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Follow-Up-Art.png": [
+  "1728c8099840bdb9",
+  12
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-JustLucky-Art.png": [
+  "1728c8099840bdb9",
+  13
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-LessonLearned-Art.png": [
+  "1728c8099840bdb9",
+  14
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Ragnarok-Art.png": [
+  "1728c8099840bdb9",
+  15
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-ReachHeaven-Art.png": [
+  "1728c8099840bdb9",
+  16
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-SandsofTime-Art.png": [
+  "1728c8099840bdb9",
+  17
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-SashWhip-Art.png": [
+  "1728c8099840bdb9",
+  18
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-SignatureMove-Art.png": [
+  "1728c8099840bdb9",
+  19
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Strike-Art.png": [
+  "1728c8099840bdb9",
+  20
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-TalktotheHand-Art.png": [
+  "1728c8099840bdb9",
+  21
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Tantrum-Art.png": [
+  "1728c8099840bdb9",
+  22
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Wallop-Art.png": [
+  "1728c8099840bdb9",
+  23
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-Weave-Art.png": [
+  "736e295cfee8cfb5",
+  0
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-WheelKick-Art.png": [
+  "736e295cfee8cfb5",
+  1
+ ],
+ "sts1/artworks/normal/watcher/Attack/Purple-WindmillStrike-Art.png": [
+  "736e295cfee8cfb5",
+  2
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-BattleHymn-Art.png": [
+  "738aae3991571a4e",
+  0
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-DevaForm-Art.png": [
+  "738aae3991571a4e",
+  1
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Devotion-Art.png": [
+  "738aae3991571a4e",
+  2
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Establishment-Art.png": [
+  "738aae3991571a4e",
+  3
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Fasting-Art.png": [
+  "738aae3991571a4e",
+  4
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Foresight-Art.png": [
+  "738aae3991571a4e",
+  5
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-LikeWater-Art.png": [
+  "738aae3991571a4e",
+  6
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-MasterReality-Art.png": [
+  "738aae3991571a4e",
+  7
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-MentalFortress-Art.png": [
+  "738aae3991571a4e",
+  8
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Nirvana-Art.png": [
+  "738aae3991571a4e",
+  9
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Rushdown-Art.png": [
+  "738aae3991571a4e",
+  10
+ ],
+ "sts1/artworks/normal/watcher/Power/Purple-Study-Art.png": [
+  "738aae3991571a4e",
+  11
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Alpha-Art.png": [
+  "e9bb66b70fd467c6",
+  0
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Blasphemy-Art.png": [
+  "e9bb66b70fd467c6",
+  1
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Collect-Art.png": [
+  "e9bb66b70fd467c6",
+  2
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-ConjureBlade-Art.png": [
+  "e9bb66b70fd467c6",
+  3
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Crescendo-Art.png": [
+  "e9bb66b70fd467c6",
+  4
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-DeceiveReality-Art.png": [
+  "e9bb66b70fd467c6",
+  5
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Defend-Art.png": [
+  "e9bb66b70fd467c6",
+  6
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-DeusExMachina-Art.png": [
+  "e9bb66b70fd467c6",
+  7
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-EmptyBody-Art.png": [
+  "e9bb66b70fd467c6",
+  8
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-EmptyMind-Art.png": [
+  "e9bb66b70fd467c6",
+  9
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Evaluate-Art.png": [
+  "e9bb66b70fd467c6",
+  10
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-ForeignInfluence-Art.png": [
+  "e9bb66b70fd467c6",
+  11
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Halt-Art.png": [
+  "e9bb66b70fd467c6",
+  12
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Indignation-Art.png": [
+  "e9bb66b70fd467c6",
+  13
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-InnerPeace-Art.png": [
+  "e9bb66b70fd467c6",
+  14
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Judgment-Art.png": [
+  "e9bb66b70fd467c6",
+  15
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Meditate-Art.png": [
+  "e9bb66b70fd467c6",
+  16
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Omniscience-Art.png": [
+  "e9bb66b70fd467c6",
+  17
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Perseverance-Art.png": [
+  "e9bb66b70fd467c6",
+  18
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Pray-Art.png": [
+  "e9bb66b70fd467c6",
+  19
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-PressurePoints-Art.png": [
+  "e9bb66b70fd467c6",
+  20
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Prostrate-Art.png": [
+  "e9bb66b70fd467c6",
+  21
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Protect-Art.png": [
+  "e9bb66b70fd467c6",
+  22
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Sanctity-Art.png": [
+  "e9bb66b70fd467c6",
+  23
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Scrawl-Art.png": [
+  "ddfb920cd133fcd9",
+  0
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-SimmeringFury-Art.png": [
+  "ddfb920cd133fcd9",
+  1
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-SpiritShield-Art.png": [
+  "ddfb920cd133fcd9",
+  2
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Swivel-Art.png": [
+  "ddfb920cd133fcd9",
+  3
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-ThirdEye-Art.png": [
+  "ddfb920cd133fcd9",
+  4
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Tranquility-Art.png": [
+  "ddfb920cd133fcd9",
+  5
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Unraveling-Art.png": [
+  "ddfb920cd133fcd9",
+  6
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Vault-Art.png": [
+  "ddfb920cd133fcd9",
+  7
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Vigilance-Art.png": [
+  "ddfb920cd133fcd9",
+  8
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-WaveoftheHand-Art.png": [
+  "ddfb920cd133fcd9",
+  9
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Wish-Art.png": [
+  "ddfb920cd133fcd9",
+  10
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-Worship-Art.png": [
+  "ddfb920cd133fcd9",
+  11
+ ],
+ "sts1/artworks/normal/watcher/Skill/Purple-WreathofFlame-Art.png": [
+  "ddfb920cd133fcd9",
+  12
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Fisticuffs-Art.png": [
+  "f4cde5d4f2a0074a",
+  0
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-GangUp-Art.png": [
+  "f4cde5d4f2a0074a",
+  1
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-GiantRock-Art.png": [
+  "f4cde5d4f2a0074a",
+  2
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Jackpot-Art.png": [
+  "f4cde5d4f2a0074a",
+  3
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Knockdown-Art.png": [
+  "f4cde5d4f2a0074a",
+  4
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Maul-Art.png": [
+  "f4cde5d4f2a0074a",
+  5
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-MinionStrike-Art.png": [
+  "f4cde5d4f2a0074a",
+  6
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Omnislice-Art.png": [
+  "f4cde5d4f2a0074a",
+  7
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Rend-Art.png": [
+  "f4cde5d4f2a0074a",
+  8
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Salvo-Art.png": [
+  "f4cde5d4f2a0074a",
+  9
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-SeekerStrike-Art.png": [
+  "f4cde5d4f2a0074a",
+  10
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-SovereignBlade-Art.png": [
+  "f4cde5d4f2a0074a",
+  11
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-SweepingGaze-Art.png": [
+  "f4cde5d4f2a0074a",
+  12
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-UltimateStrike-Art.png": [
+  "f4cde5d4f2a0074a",
+  13
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Volley-Art.png": [
+  "f4cde5d4f2a0074a",
+  14
+ ],
+ "sts2/artworks/beta/colorless/Attack/StS2 Beta-Colorless-Whistle-Art.png": [
+  "f4cde5d4f2a0074a",
+  15
+ ],
+ "sts2/artworks/beta/colorless/Other/StS2 Beta-Colorless-Abundance-Art.png": [
+  "34cec00a7dbde681",
+  0
+ ],
+ "sts2/artworks/beta/colorless/Other/StS2 Beta-Colorless-Amnesia-Art.png": [
+  "34cec00a7dbde681",
+  1
+ ],
+ "sts2/artworks/beta/colorless/Other/StS2 Beta-Colorless-TheBall-Art.png": [
+  "34cec00a7dbde681",
+  2
+ ],
+ "sts2/artworks/beta/colorless/Other/StS2 Beta-Colorless-Wither-Art.png": [
+  "34cec00a7dbde681",
+  3
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Automation-Art.png": [
+  "83d0a07f710de7db",
+  0
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-BeaconOfHope-Art.png": [
+  "83d0a07f710de7db",
+  1
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Calamity-Art.png": [
+  "83d0a07f710de7db",
+  2
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Entropy-Art.png": [
+  "83d0a07f710de7db",
+  3
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Fasten-Art.png": [
+  "83d0a07f710de7db",
+  4
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Nostalgia-Art.png": [
+  "83d0a07f710de7db",
+  5
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-PrepTime-Art.png": [
+  "83d0a07f710de7db",
+  6
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Prowess-Art.png": [
+  "83d0a07f710de7db",
+  7
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-RollingBoulder-Art.png": [
+  "83d0a07f710de7db",
+  8
+ ],
+ "sts2/artworks/beta/colorless/Power/StS2 Beta-Colorless-Stratagem-Art.png": [
+  "83d0a07f710de7db",
+  9
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Apparition-Art.png": [
+  "4944f84017f8f77c",
+  0
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-BeatDown-Art.png": [
+  "4944f84017f8f77c",
+  1
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-BelieveInYou-Art.png": [
+  "4944f84017f8f77c",
+  2
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-BrightestFlame-Art.png": [
+  "4944f84017f8f77c",
+  3
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Catastrophe-Art.png": [
+  "4944f84017f8f77c",
+  4
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Coordinate-Art.png": [
+  "4944f84017f8f77c",
+  5
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Fuel-Art.png": [
+  "4944f84017f8f77c",
+  6
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-HiddenGem-Art.png": [
+  "4944f84017f8f77c",
+  7
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-HuddleUp-Art.png": [
+  "4944f84017f8f77c",
+  8
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Intercept-Art.png": [
+  "4944f84017f8f77c",
+  9
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Lift-Art.png": [
+  "4944f84017f8f77c",
+  10
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Luminesce-Art.png": [
+  "4944f84017f8f77c",
+  11
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Mimic-Art.png": [
+  "4944f84017f8f77c",
+  12
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-MinionSacrifice-Art.png": [
+  "4944f84017f8f77c",
+  13
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Production-Art.png": [
+  "4944f84017f8f77c",
+  14
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Rally-Art.png": [
+  "4944f84017f8f77c",
+  15
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Relax-Art.png": [
+  "4944f84017f8f77c",
+  16
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Scrawl-Art.png": [
+  "4944f84017f8f77c",
+  17
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Shockwave-Art.png": [
+  "4944f84017f8f77c",
+  18
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Soul-Art.png": [
+  "4944f84017f8f77c",
+  19
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-Splash-Art.png": [
+  "4944f84017f8f77c",
+  20
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-ToricToughness-Art.png": [
+  "4944f84017f8f77c",
+  21
+ ],
+ "sts2/artworks/beta/colorless/Skill/StS2 Beta-Colorless-UltimateDefend-Art.png": [
+  "4944f84017f8f77c",
+  22
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Beckon-Art.png": [
+  "5566d7f451fd8dc9",
+  0
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Debris-Art.png": [
+  "5566d7f451fd8dc9",
+  1
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Disintegration-Art.png": [
+  "5566d7f451fd8dc9",
+  2
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-FranticEscape-Art.png": [
+  "5566d7f451fd8dc9",
+  3
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Infection-Art.png": [
+  "5566d7f451fd8dc9",
+  4
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-MindRot-Art.png": [
+  "5566d7f451fd8dc9",
+  5
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Sloth-Art.png": [
+  "5566d7f451fd8dc9",
+  6
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-Soot-Art.png": [
+  "5566d7f451fd8dc9",
+  7
+ ],
+ "sts2/artworks/beta/colorless/Status/StS2 Beta-Colorless-WasteAway-Art.png": [
+  "5566d7f451fd8dc9",
+  8
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-AscendersBane-Art.png": [
+  "6e78e113b668b710",
+  0
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-BadLuck-Art.png": [
+  "6e78e113b668b710",
+  1
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-Enthralled-Art.png": [
+  "6e78e113b668b710",
+  2
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-Greed-Art.png": [
+  "6e78e113b668b710",
+  3
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-PoorSleep-Art.png": [
+  "6e78e113b668b710",
+  4
+ ],
+ "sts2/artworks/beta/curse/Curse/StS2 Beta-Curse-SporeMind-Art.png": [
+  "6e78e113b668b710",
+  5
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-AdaptiveStrike-Art.png": [
+  "26883d502551f6ff",
+  0
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-Barrage-Art.png": [
+  "26883d502551f6ff",
+  1
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-FlakCannon-Art.png": [
+  "26883d502551f6ff",
+  2
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-FocusedStrike-Art.png": [
+  "26883d502551f6ff",
+  3
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-GunkUp-Art.png": [
+  "26883d502551f6ff",
+  4
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-HelixDrill-Art.png": [
+  "26883d502551f6ff",
+  5
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-IceLance-Art.png": [
+  "26883d502551f6ff",
+  6
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-Refract-Art.png": [
+  "26883d502551f6ff",
+  7
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-RocketPunch-Art.png": [
+  "26883d502551f6ff",
+  8
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-Shatter-Art.png": [
+  "26883d502551f6ff",
+  9
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-Synthesis-Art.png": [
+  "26883d502551f6ff",
+  10
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-TeslaCoil-Art.png": [
+  "26883d502551f6ff",
+  11
+ ],
+ "sts2/artworks/beta/defect/Attack/StS2 Beta-Defect-Uproar-Art.png": [
+  "26883d502551f6ff",
+  12
+ ],
+ "sts2/artworks/beta/defect/Other/StS2 Beta-Defect-Hibernate-Art.png": [
+  "d8811295a78e9630",
+  0
+ ],
+ "sts2/artworks/beta/defect/Other/StS2 Beta-Defect-ImitationLearning-Art.png": [
+  "d8811295a78e9630",
+  1
+ ],
+ "sts2/artworks/beta/defect/Other/StS2 Beta-Defect-OneForAll-Art.png": [
+  "d8811295a78e9630",
+  2
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-BulkUp-Art.png": [
+  "946b625ff4718f4a",
+  0
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-ConsumingShadow-Art.png": [
+  "946b625ff4718f4a",
+  1
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Feral-Art.png": [
+  "946b625ff4718f4a",
+  2
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Hailstorm-Art.png": [
+  "946b625ff4718f4a",
+  3
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Iteration-Art.png": [
+  "946b625ff4718f4a",
+  4
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Smokestack-Art.png": [
+  "946b625ff4718f4a",
+  5
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Spinner-Art.png": [
+  "946b625ff4718f4a",
+  6
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Subroutine-Art.png": [
+  "946b625ff4718f4a",
+  7
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-Thunder-Art.png": [
+  "946b625ff4718f4a",
+  8
+ ],
+ "sts2/artworks/beta/defect/Power/StS2 Beta-Defect-TrashToTreasure-Art.png": [
+  "946b625ff4718f4a",
+  9
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-BoostAway-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  0
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Compact-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  1
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-EnergySurge-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  2
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-FightThrough-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  3
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Glasswork-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  4
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Hotfix-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  5
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Ignition-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  6
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-LightningRod-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  7
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Modded-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  8
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Quadcast-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  9
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-ShadowShield-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  10
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Synchronize-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  11
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-TURBO-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  12
+ ],
+ "sts2/artworks/beta/defect/Skill/StS2 Beta-Defect-Voltaic-Art.png": [
+  "5f8ed3e6ef3cb80b",
+  13
+ ],
+ "sts2/artworks/beta/fool/Attack/StS2 Beta-Fool-Strike-Art.png": [
+  "544015e4a0cfc7a2",
+  0
+ ],
+ "sts2/artworks/beta/fool/Skill/StS2 Beta-Fool-Defend-Art.png": [
+  "c9331a0e359bcc05",
+  0
+ ],
+ "sts2/artworks/beta/ironclad/Attack/StS2 Beta-Ironclad-Conflagration-Art.png": [
+  "63211709ba21c538",
+  0
+ ],
+ "sts2/artworks/beta/ironclad/Attack/StS2 Beta-Ironclad-FightMe-Art.png": [
+  "63211709ba21c538",
+  1
+ ],
+ "sts2/artworks/beta/ironclad/Attack/StS2 Beta-Ironclad-Pillage-Art.png": [
+  "63211709ba21c538",
+  2
+ ],
+ "sts2/artworks/beta/ironclad/Attack/StS2 Beta-Ironclad-Spite-Art.png": [
+  "63211709ba21c538",
+  3
+ ],
+ "sts2/artworks/beta/ironclad/Other/StS2 Beta-Ironclad-Blaze-Art.png": [
+  "1fdb567e8aef9137",
+  0
+ ],
+ "sts2/artworks/beta/ironclad/Other/StS2 Beta-Ironclad-Midnight-Art.png": [
+  "1fdb567e8aef9137",
+  1
+ ],
+ "sts2/artworks/beta/ironclad/Other/StS2 Beta-Ironclad-Outrage-Art.png": [
+  "1fdb567e8aef9137",
+  2
+ ],
+ "sts2/artworks/beta/ironclad/Power/StS2 Beta-Ironclad-CrimsonMantle-Art.png": [
+  "2c79bad068088ed3",
+  0
+ ],
+ "sts2/artworks/beta/ironclad/Power/StS2 Beta-Ironclad-Juggling-Art.png": [
+  "2c79bad068088ed3",
+  1
+ ],
+ "sts2/artworks/beta/ironclad/Power/StS2 Beta-Ironclad-Tank-Art.png": [
+  "2c79bad068088ed3",
+  2
+ ],
+ "sts2/artworks/beta/ironclad/Power/StS2 Beta-Ironclad-Unmovable-Art.png": [
+  "2c79bad068088ed3",
+  3
+ ],
+ "sts2/artworks/beta/ironclad/Power/StS2 Beta-Ironclad-Vicious-Art.png": [
+  "2c79bad068088ed3",
+  4
+ ],
+ "sts2/artworks/beta/ironclad/Skill/StS2 Beta-Ironclad-Cascade-Art.png": [
+  "6d6d04fde4ebe038",
+  0
+ ],
+ "sts2/artworks/beta/ironclad/Skill/StS2 Beta-Ironclad-Colossus-Art.png": [
+  "6d6d04fde4ebe038",
+  1
+ ],
+ "sts2/artworks/beta/ironclad/Skill/StS2 Beta-Ironclad-DemonicShield-Art.png": [
+  "6d6d04fde4ebe038",
+  2
+ ],
+ "sts2/artworks/beta/ironclad/Skill/StS2 Beta-Ironclad-DrumOfBattle-Art.png": [
+  "6d6d04fde4ebe038",
+  3
+ ],
+ "sts2/artworks/beta/ironclad/Skill/StS2 Beta-Ironclad-NotYet-Art.png": [
+  "6d6d04fde4ebe038",
+  4
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-BansheesCry-Art.png": [
+  "a511f0b1dc05a474",
+  0
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-BoneShards-Art.png": [
+  "a511f0b1dc05a474",
+  1
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Bury-Art.png": [
+  "a511f0b1dc05a474",
+  2
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Debilitate-Art.png": [
+  "a511f0b1dc05a474",
+  3
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Defile-Art.png": [
+  "a511f0b1dc05a474",
+  4
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Graveblast-Art.png": [
+  "a511f0b1dc05a474",
+  5
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Hang-Art.png": [
+  "a511f0b1dc05a474",
+  6
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Misery-Art.png": [
+  "a511f0b1dc05a474",
+  7
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-PullFromBelow-Art.png": [
+  "a511f0b1dc05a474",
+  8
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Rattle-Art.png": [
+  "a511f0b1dc05a474",
+  9
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Reap-Art.png": [
+  "a511f0b1dc05a474",
+  10
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-RightHandHand-Art.png": [
+  "a511f0b1dc05a474",
+  11
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-SculptingStrike-Art.png": [
+  "a511f0b1dc05a474",
+  12
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Severance-Art.png": [
+  "a511f0b1dc05a474",
+  13
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Snap-Art.png": [
+  "a511f0b1dc05a474",
+  14
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-SoulStorm-Art.png": [
+  "a511f0b1dc05a474",
+  15
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Sow-Art.png": [
+  "a511f0b1dc05a474",
+  16
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Squeeze-Art.png": [
+  "a511f0b1dc05a474",
+  17
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-TheScythe-Art.png": [
+  "a511f0b1dc05a474",
+  18
+ ],
+ "sts2/artworks/beta/necrobinder/Attack/StS2 Beta-Necrobinder-Veilpiercer-Art.png": [
+  "a511f0b1dc05a474",
+  19
+ ],
+ "sts2/artworks/beta/necrobinder/Other/StS2 Beta-Necrobinder-Cacophony-Art.png": [
+  "207c1d55a68e7636",
+  0
+ ],
+ "sts2/artworks/beta/necrobinder/Other/StS2 Beta-Necrobinder-Soulbound-Art.png": [
+  "207c1d55a68e7636",
+  1
+ ],
+ "sts2/artworks/beta/necrobinder/Other/StS2 Beta-Necrobinder-Underworld-Art.png": [
+  "207c1d55a68e7636",
+  2
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-CallOfTheVoid-Art.png": [
+  "1a6993171e7a659d",
+  0
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-DanseMacabre-Art.png": [
+  "1a6993171e7a659d",
+  1
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Demesne-Art.png": [
+  "1a6993171e7a659d",
+  2
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-DevourLife-Art.png": [
+  "1a6993171e7a659d",
+  3
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-ForbiddenGrimoire-Art.png": [
+  "1a6993171e7a659d",
+  4
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Haunt-Art.png": [
+  "1a6993171e7a659d",
+  5
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Lethality-Art.png": [
+  "1a6993171e7a659d",
+  6
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-NecroMastery-Art.png": [
+  "1a6993171e7a659d",
+  7
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Neurosurge-Art.png": [
+  "1a6993171e7a659d",
+  8
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Pagestorm-Art.png": [
+  "1a6993171e7a659d",
+  9
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-ReaperForm-Art.png": [
+  "1a6993171e7a659d",
+  10
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-Shroud-Art.png": [
+  "1a6993171e7a659d",
+  11
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-SleightOfFlesh-Art.png": [
+  "1a6993171e7a659d",
+  12
+ ],
+ "sts2/artworks/beta/necrobinder/Power/StS2 Beta-Necrobinder-SpiritOfAsh-Art.png": [
+  "1a6993171e7a659d",
+  13
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Afterlife-Art.png": [
+  "bdca92c0c0d791ca",
+  0
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Bodyguard-Art.png": [
+  "bdca92c0c0d791ca",
+  1
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-DeathsDoor-Art.png": [
+  "bdca92c0c0d791ca",
+  2
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Delay-Art.png": [
+  "bdca92c0c0d791ca",
+  3
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Dirge-Art.png": [
+  "bdca92c0c0d791ca",
+  4
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Dredge-Art.png": [
+  "bdca92c0c0d791ca",
+  5
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Eidolon-Art.png": [
+  "bdca92c0c0d791ca",
+  6
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-EnfeeblingTouch-Art.png": [
+  "bdca92c0c0d791ca",
+  7
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-GlimpseBeyond-Art.png": [
+  "bdca92c0c0d791ca",
+  8
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Invoke-Art.png": [
+  "bdca92c0c0d791ca",
+  9
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-LegionOfBone-Art.png": [
+  "bdca92c0c0d791ca",
+  10
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Seance-Art.png": [
+  "bdca92c0c0d791ca",
+  11
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Transfigure-Art.png": [
+  "bdca92c0c0d791ca",
+  12
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Undeath-Art.png": [
+  "bdca92c0c0d791ca",
+  13
+ ],
+ "sts2/artworks/beta/necrobinder/Skill/StS2 Beta-Necrobinder-Wisp-Art.png": [
+  "bdca92c0c0d791ca",
+  14
+ ],
+ "sts2/artworks/beta/quest/Quest/StS2 Beta-Quest-Dowsing-Art.png": [
+  "6dd0722a5154f24e",
+  0
+ ],
+ "sts2/artworks/beta/quest/Quest/StS2 Beta-Quest-LanternKey-Art.png": [
+  "6dd0722a5154f24e",
+  1
+ ],
+ "sts2/artworks/beta/quest/Quest/StS2 Beta-Quest-SpoilsMap-Art.png": [
+  "6dd0722a5154f24e",
+  2
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-AstralPulse-Art.png": [
+  "6a0753b6e06030e9",
+  0
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-BeatIntoShape-Art.png": [
+  "6a0753b6e06030e9",
+  1
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-Bombardment-Art.png": [
+  "6a0753b6e06030e9",
+  2
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-CollisionCourse-Art.png": [
+  "6a0753b6e06030e9",
+  3
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-Comet-Art.png": [
+  "6a0753b6e06030e9",
+  4
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-CrashLanding-Art.png": [
+  "6a0753b6e06030e9",
+  5
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-CrushUnder-Art.png": [
+  "6a0753b6e06030e9",
+  6
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-Devastate-Art.png": [
+  "6a0753b6e06030e9",
+  7
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-DyingStar-Art.png": [
+  "6a0753b6e06030e9",
+  8
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-FallingStar-Art.png": [
+  "6a0753b6e06030e9",
+  9
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-GammaBlast-Art.png": [
+  "6a0753b6e06030e9",
+  10
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-GuidingStar-Art.png": [
+  "6a0753b6e06030e9",
+  11
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-HeavenlyDrill-Art.png": [
+  "6a0753b6e06030e9",
+  12
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-Hegemony-Art.png": [
+  "6a0753b6e06030e9",
+  13
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-HeirloomHammer-Art.png": [
+  "6a0753b6e06030e9",
+  14
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-KinglyPunch-Art.png": [
+  "6a0753b6e06030e9",
+  15
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-KnockoutBlow-Art.png": [
+  "6a0753b6e06030e9",
+  16
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-LunarBlast-Art.png": [
+  "6a0753b6e06030e9",
+  17
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-MakeItSo-Art.png": [
+  "6a0753b6e06030e9",
+  18
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-PhotonCut-Art.png": [
+  "6a0753b6e06030e9",
+  19
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-SevenStars-Art.png": [
+  "6a0753b6e06030e9",
+  20
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-ShiningStrike-Art.png": [
+  "6a0753b6e06030e9",
+  21
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-Supermassive-Art.png": [
+  "6a0753b6e06030e9",
+  22
+ ],
+ "sts2/artworks/beta/regent/Attack/StS2 Beta-Regent-WroughtInWar-Art.png": [
+  "6a0753b6e06030e9",
+  23
+ ],
+ "sts2/artworks/beta/regent/Other/StS2 Beta-Regent-Constellation-Art.png": [
+  "f62ed63e6aed3181",
+  0
+ ],
+ "sts2/artworks/beta/regent/Other/StS2 Beta-Regent-Plot-Art.png": [
+  "f62ed63e6aed3181",
+  1
+ ],
+ "sts2/artworks/beta/regent/Other/StS2 Beta-Regent-Tutor-Art.png": [
+  "f62ed63e6aed3181",
+  2
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Arsenal-Art.png": [
+  "bb88490562bab9a8",
+  0
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-BlackHole-Art.png": [
+  "bb88490562bab9a8",
+  1
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-ChildOfTheStars-Art.png": [
+  "bb88490562bab9a8",
+  2
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Furnace-Art.png": [
+  "bb88490562bab9a8",
+  3
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Genesis-Art.png": [
+  "bb88490562bab9a8",
+  4
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-HammerTime-Art.png": [
+  "bb88490562bab9a8",
+  5
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-NeutronAegis-Art.png": [
+  "bb88490562bab9a8",
+  6
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-PaleBlueDot-Art.png": [
+  "bb88490562bab9a8",
+  7
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Parry-Art.png": [
+  "bb88490562bab9a8",
+  8
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-PillarOfCreation-Art.png": [
+  "bb88490562bab9a8",
+  9
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Royalties-Art.png": [
+  "bb88490562bab9a8",
+  10
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-SeekingEdge-Art.png": [
+  "bb88490562bab9a8",
+  11
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-SpectrumShift-Art.png": [
+  "bb88490562bab9a8",
+  12
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-SwordSage-Art.png": [
+  "bb88490562bab9a8",
+  13
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-TheSealedThrone-Art.png": [
+  "bb88490562bab9a8",
+  14
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-Tyranny-Art.png": [
+  "bb88490562bab9a8",
+  15
+ ],
+ "sts2/artworks/beta/regent/Power/StS2 Beta-Regent-VoidForm-Art.png": [
+  "bb88490562bab9a8",
+  16
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Alignment-Art.png": [
+  "fa08f7b77d9beb6e",
+  0
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-BEGONE-Art.png": [
+  "fa08f7b77d9beb6e",
+  1
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-BigBang-Art.png": [
+  "fa08f7b77d9beb6e",
+  2
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Bulwark-Art.png": [
+  "fa08f7b77d9beb6e",
+  3
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-BundleOfJoy-Art.png": [
+  "fa08f7b77d9beb6e",
+  4
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Conqueror-Art.png": [
+  "fa08f7b77d9beb6e",
+  5
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Convergence-Art.png": [
+  "fa08f7b77d9beb6e",
+  6
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-CosmicIndifference-Art.png": [
+  "fa08f7b77d9beb6e",
+  7
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-DecisionsDecisions-Art.png": [
+  "fa08f7b77d9beb6e",
+  8
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-ForegoneConclusion-Art.png": [
+  "fa08f7b77d9beb6e",
+  9
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-GatherLight-Art.png": [
+  "fa08f7b77d9beb6e",
+  10
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Glow-Art.png": [
+  "fa08f7b77d9beb6e",
+  11
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-HiddenCache-Art.png": [
+  "fa08f7b77d9beb6e",
+  12
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-IAmInvincible-Art.png": [
+  "fa08f7b77d9beb6e",
+  13
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-KnowThyPlace-Art.png": [
+  "fa08f7b77d9beb6e",
+  14
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Largesse-Art.png": [
+  "fa08f7b77d9beb6e",
+  15
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-ManifestAuthority-Art.png": [
+  "fa08f7b77d9beb6e",
+  16
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Monologue-Art.png": [
+  "fa08f7b77d9beb6e",
+  17
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Patter-Art.png": [
+  "fa08f7b77d9beb6e",
+  18
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Quasar-Art.png": [
+  "fa08f7b77d9beb6e",
+  19
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-RefineBlade-Art.png": [
+  "fa08f7b77d9beb6e",
+  20
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Reflect-Art.png": [
+  "fa08f7b77d9beb6e",
+  21
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Resonance-Art.png": [
+  "fa08f7b77d9beb6e",
+  22
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-RoyalGamble-Art.png": [
+  "fa08f7b77d9beb6e",
+  23
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-SpoilsOfBattle-Art.png": [
+  "d988a8b35b13b0ae",
+  0
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-SummonForth-Art.png": [
+  "d988a8b35b13b0ae",
+  1
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Terraforming-Art.png": [
+  "d988a8b35b13b0ae",
+  2
+ ],
+ "sts2/artworks/beta/regent/Skill/StS2 Beta-Regent-Venerate-Art.png": [
+  "d988a8b35b13b0ae",
+  3
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-LeadingStrike-Art.png": [
+  "5f860e00128cee2d",
+  0
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-Murder-Art.png": [
+  "5f860e00128cee2d",
+  1
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-PreciseCut-Art.png": [
+  "5f860e00128cee2d",
+  2
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-Ricochet-Art.png": [
+  "5f860e00128cee2d",
+  3
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-Strangle-Art.png": [
+  "5f860e00128cee2d",
+  4
+ ],
+ "sts2/artworks/beta/silent/Attack/StS2 Beta-Silent-TheHunt-Art.png": [
+  "5f860e00128cee2d",
+  5
+ ],
+ "sts2/artworks/beta/silent/Other/StS2 Beta-Silent-BladeSymphony-Art.png": [
+  "aa75bbc5067617c1",
+  0
+ ],
+ "sts2/artworks/beta/silent/Other/StS2 Beta-Silent-Concoct-Art.png": [
+  "aa75bbc5067617c1",
+  1
+ ],
+ "sts2/artworks/beta/silent/Other/StS2 Beta-Silent-Fade-Art.png": [
+  "aa75bbc5067617c1",
+  2
+ ],
+ "sts2/artworks/beta/silent/Other/StS2 Beta-Silent-Sidestep-Art.png": [
+  "aa75bbc5067617c1",
+  3
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-Abrasive-Art.png": [
+  "158266b5f9446887",
+  0
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-PhantomBlades-Art.png": [
+  "158266b5f9446887",
+  1
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-SerpentForm-Art.png": [
+  "158266b5f9446887",
+  2
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-Sneaky-Art.png": [
+  "158266b5f9446887",
+  3
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-Speedster-Art.png": [
+  "158266b5f9446887",
+  4
+ ],
+ "sts2/artworks/beta/silent/Power/StS2 Beta-Silent-Tracking-Art.png": [
+  "158266b5f9446887",
+  5
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-BladeOfInk-Art.png": [
+  "cbbff270abd3a3a4",
+  0
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-BubbleBubble-Art.png": [
+  "cbbff270abd3a3a4",
+  1
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-CorrosiveWave-Art.png": [
+  "cbbff270abd3a3a4",
+  2
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-Haze-Art.png": [
+  "cbbff270abd3a3a4",
+  3
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-HiddenDaggers-Art.png": [
+  "cbbff270abd3a3a4",
+  4
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-KnifeTrap-Art.png": [
+  "cbbff270abd3a3a4",
+  5
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-Outbreak-Art.png": [
+  "cbbff270abd3a3a4",
+  6
+ ],
+ "sts2/artworks/beta/silent/Skill/StS2 Beta-Silent-UpMySleeve-Art.png": [
+  "cbbff270abd3a3a4",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Bite-Art.png": [
+  "abcb12e04c8bcdd6",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Bolas-Art.png": [
+  "abcb12e04c8bcdd6",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-ByrdSwoop-Art.png": [
+  "abcb12e04c8bcdd6",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Clash-Art.png": [
+  "abcb12e04c8bcdd6",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-DramaticEntrance-Art.png": [
+  "abcb12e04c8bcdd6",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Expunger-Art.png": [
+  "abcb12e04c8bcdd6",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Exterminate-Art.png": [
+  "abcb12e04c8bcdd6",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Fisticuffs-Art.png": [
+  "abcb12e04c8bcdd6",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-FlashOfSteel-Art.png": [
+  "abcb12e04c8bcdd6",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-GangUp-Art.png": [
+  "abcb12e04c8bcdd6",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-GiantRock-Art.png": [
+  "abcb12e04c8bcdd6",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-GoldAxe-Art.png": [
+  "abcb12e04c8bcdd6",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-HandOfGreed-Art.png": [
+  "abcb12e04c8bcdd6",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Jackpot-Art.png": [
+  "abcb12e04c8bcdd6",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Knockdown-Art.png": [
+  "abcb12e04c8bcdd6",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-MadScience-Art.png": [
+  "abcb12e04c8bcdd6",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-MadScienceAttack-Art.png": [
+  "abcb12e04c8bcdd6",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Maul-Art.png": [
+  "abcb12e04c8bcdd6",
+  17
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-MindBlast-Art.png": [
+  "abcb12e04c8bcdd6",
+  18
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-MinionDiveBomb-Art.png": [
+  "abcb12e04c8bcdd6",
+  19
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-MinionStrike-Art.png": [
+  "abcb12e04c8bcdd6",
+  20
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-NeowsFury-Art.png": [
+  "abcb12e04c8bcdd6",
+  21
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Omnislice-Art.png": [
+  "abcb12e04c8bcdd6",
+  22
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Peck-Art.png": [
+  "abcb12e04c8bcdd6",
+  23
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Rebound-Art.png": [
+  "b07c2f83d2dce0f4",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Rend-Art.png": [
+  "b07c2f83d2dce0f4",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-RipAndTear-Art.png": [
+  "b07c2f83d2dce0f4",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-RitualDagger-Art.png": [
+  "b07c2f83d2dce0f4",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Salvo-Art.png": [
+  "b07c2f83d2dce0f4",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-SeekerStrike-Art.png": [
+  "b07c2f83d2dce0f4",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Shiv-Art.png": [
+  "b07c2f83d2dce0f4",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Smite-Art.png": [
+  "b07c2f83d2dce0f4",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-SovereignBlade-Art.png": [
+  "b07c2f83d2dce0f4",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Squash-Art.png": [
+  "b07c2f83d2dce0f4",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-SweepingGaze-Art.png": [
+  "b07c2f83d2dce0f4",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-TagTeam-Art.png": [
+  "b07c2f83d2dce0f4",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-ThroughViolence-Art.png": [
+  "b07c2f83d2dce0f4",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-ThrummingHatchet-Art.png": [
+  "b07c2f83d2dce0f4",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-UltimateStrike-Art.png": [
+  "b07c2f83d2dce0f4",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Volley-Art.png": [
+  "b07c2f83d2dce0f4",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Attack/StS2 Colorless-Whistle-Art.png": [
+  "b07c2f83d2dce0f4",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Abundance-Art.png": [
+  "b3750a68c128b5c6",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Amnesia-Art.png": [
+  "b3750a68c128b5c6",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Death-Art.png": [
+  "b3750a68c128b5c6",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-DingyDagger-Art.png": [
+  "b3750a68c128b5c6",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-FameAndFortune-Art.png": [
+  "b3750a68c128b5c6",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-FineDagger-Art.png": [
+  "b3750a68c128b5c6",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-GodByrd-Art.png": [
+  "b3750a68c128b5c6",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-GoldenAxe-Art.png": [
+  "b3750a68c128b5c6",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Joy-Art.png": [
+  "b3750a68c128b5c6",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Judgement-Art.png": [
+  "b3750a68c128b5c6",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Justice-Art.png": [
+  "b3750a68c128b5c6",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Chaos-Art.png": [
+  "b3750a68c128b5c6",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Choking-Art.png": [
+  "b3750a68c128b5c6",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Curious-Art.png": [
+  "b3750a68c128b5c6",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Energized-Art.png": [
+  "b3750a68c128b5c6",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Expertise-Art.png": [
+  "b3750a68c128b5c6",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Improvement-Art.png": [
+  "b3750a68c128b5c6",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Sapping-Art.png": [
+  "b3750a68c128b5c6",
+  17
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Violence-Art.png": [
+  "b3750a68c128b5c6",
+  18
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MadScience-Wisdom-Art.png": [
+  "b3750a68c128b5c6",
+  19
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MightyShield-Art.png": [
+  "b3750a68c128b5c6",
+  20
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MightyWeapon-Art.png": [
+  "b3750a68c128b5c6",
+  21
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-MyShinies-Art.png": [
+  "b3750a68c128b5c6",
+  22
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-PristineDagger-Art.png": [
+  "b3750a68c128b5c6",
+  23
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Sadness-Art.png": [
+  "376c329b7f801d2c",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-StarlightSword-Art.png": [
+  "376c329b7f801d2c",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Strength-Art.png": [
+  "376c329b7f801d2c",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Temperance-Art.png": [
+  "376c329b7f801d2c",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheBall-Art.png": [
+  "376c329b7f801d2c",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheChariot-Art.png": [
+  "376c329b7f801d2c",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheDevil-Art.png": [
+  "376c329b7f801d2c",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheEmperor-Art.png": [
+  "376c329b7f801d2c",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheEmpress-Art.png": [
+  "376c329b7f801d2c",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheFool-Art.png": [
+  "376c329b7f801d2c",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheHangedMan-Art.png": [
+  "376c329b7f801d2c",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheHermit-Art.png": [
+  "376c329b7f801d2c",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheHierophant-Art.png": [
+  "376c329b7f801d2c",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheHighPriestess-Art.png": [
+  "376c329b7f801d2c",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheLovers-Art.png": [
+  "376c329b7f801d2c",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheMagician-Art.png": [
+  "376c329b7f801d2c",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheMoon-Art.png": [
+  "376c329b7f801d2c",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheShot-Art.png": [
+  "376c329b7f801d2c",
+  17
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheStar-Art.png": [
+  "376c329b7f801d2c",
+  18
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheSun-Art.png": [
+  "376c329b7f801d2c",
+  19
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheTower-Art.png": [
+  "376c329b7f801d2c",
+  20
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-TheWorld-Art.png": [
+  "376c329b7f801d2c",
+  21
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-WheelOfFortune-Art.png": [
+  "376c329b7f801d2c",
+  22
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Wither-Plus-Art.png": [
+  "376c329b7f801d2c",
+  23
+ ],
+ "sts2/artworks/normal/colorless/Other/StS2 Colorless-Wither-Plus2-Art.png": [
+  "3a0e461ba734e5a6",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Automation-Art.png": [
+  "40b4d38a8fb804be",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-BeaconOfHope-Art.png": [
+  "40b4d38a8fb804be",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Calamity-Art.png": [
+  "40b4d38a8fb804be",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Caltrops-Art.png": [
+  "40b4d38a8fb804be",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Entropy-Art.png": [
+  "40b4d38a8fb804be",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-EternalArmor-Art.png": [
+  "40b4d38a8fb804be",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Fasten-Art.png": [
+  "40b4d38a8fb804be",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-HelloWorld-Art.png": [
+  "40b4d38a8fb804be",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-MadSciencePower-Art.png": [
+  "40b4d38a8fb804be",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Mayhem-Art.png": [
+  "40b4d38a8fb804be",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Nostalgia-Art.png": [
+  "40b4d38a8fb804be",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Panache-Art.png": [
+  "40b4d38a8fb804be",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-PrepTime-Art.png": [
+  "40b4d38a8fb804be",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Prowess-Art.png": [
+  "40b4d38a8fb804be",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-RollingBoulder-Art.png": [
+  "40b4d38a8fb804be",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Power/StS2 Colorless-Stratagem-Art.png": [
+  "40b4d38a8fb804be",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Alchemize-Art.png": [
+  "938cb945ae752ffe",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Anointed-Art.png": [
+  "938cb945ae752ffe",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Apotheosis-Art.png": [
+  "938cb945ae752ffe",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Apparition-Art.png": [
+  "938cb945ae752ffe",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-BandageUp-Art.png": [
+  "938cb945ae752ffe",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-BeatDown-Art.png": [
+  "938cb945ae752ffe",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-BelieveInYou-Art.png": [
+  "938cb945ae752ffe",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Beta-Art.png": [
+  "938cb945ae752ffe",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-BrightestFlame-Art.png": [
+  "938cb945ae752ffe",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Catastrophe-Art.png": [
+  "938cb945ae752ffe",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Coordinate-Art.png": [
+  "938cb945ae752ffe",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-DarkShackles-Art.png": [
+  "938cb945ae752ffe",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-DeepBreath-Art.png": [
+  "938cb945ae752ffe",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Discovery-Art.png": [
+  "938cb945ae752ffe",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Distraction-Art.png": [
+  "938cb945ae752ffe",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-DualWield-Art.png": [
+  "938cb945ae752ffe",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Enlightenment-Art.png": [
+  "938cb945ae752ffe",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Entrench-Art.png": [
+  "938cb945ae752ffe",
+  17
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Equilibrium-Art.png": [
+  "938cb945ae752ffe",
+  18
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-FeedingFrenzy-Art.png": [
+  "938cb945ae752ffe",
+  19
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Finesse-Art.png": [
+  "938cb945ae752ffe",
+  20
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Forethought-Art.png": [
+  "938cb945ae752ffe",
+  21
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Fuel-Art.png": [
+  "938cb945ae752ffe",
+  22
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-HiddenGem-Art.png": [
+  "938cb945ae752ffe",
+  23
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-HuddleUp-Art.png": [
+  "76ba41defe2f6223",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Impatience-Art.png": [
+  "76ba41defe2f6223",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Insight-Art.png": [
+  "76ba41defe2f6223",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Intercept-Art.png": [
+  "76ba41defe2f6223",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-JackOfAllTrades-Art.png": [
+  "76ba41defe2f6223",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Jax-Art.png": [
+  "76ba41defe2f6223",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Lift-Art.png": [
+  "76ba41defe2f6223",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Luminesce-Art.png": [
+  "76ba41defe2f6223",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-MadScienceSkill-Art.png": [
+  "76ba41defe2f6223",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-MasterOfStrategy-Art.png": [
+  "76ba41defe2f6223",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Metamorphosis-Art.png": [
+  "76ba41defe2f6223",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Mimic-Art.png": [
+  "76ba41defe2f6223",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-MinionSacrifice-Art.png": [
+  "76ba41defe2f6223",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Outmaneuver-Art.png": [
+  "76ba41defe2f6223",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-PanicButton-Art.png": [
+  "76ba41defe2f6223",
+  14
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Production-Art.png": [
+  "76ba41defe2f6223",
+  15
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Prolong-Art.png": [
+  "76ba41defe2f6223",
+  16
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Purity-Art.png": [
+  "76ba41defe2f6223",
+  17
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Rally-Art.png": [
+  "76ba41defe2f6223",
+  18
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Relax-Art.png": [
+  "76ba41defe2f6223",
+  19
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Restlessness-Art.png": [
+  "76ba41defe2f6223",
+  20
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Safety-Art.png": [
+  "76ba41defe2f6223",
+  21
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Scrawl-Art.png": [
+  "76ba41defe2f6223",
+  22
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-SecretTechnique-Art.png": [
+  "76ba41defe2f6223",
+  23
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-SecretWeapon-Art.png": [
+  "8c6c0ec499cb8b50",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Shockwave-Art.png": [
+  "8c6c0ec499cb8b50",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Soul-Art.png": [
+  "8c6c0ec499cb8b50",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Splash-Art.png": [
+  "8c6c0ec499cb8b50",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Stack-Art.png": [
+  "8c6c0ec499cb8b50",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-TheBomb-Art.png": [
+  "8c6c0ec499cb8b50",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-TheGambit-Art.png": [
+  "8c6c0ec499cb8b50",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-ThinkingAhead-Art.png": [
+  "8c6c0ec499cb8b50",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-ToricToughness-Art.png": [
+  "8c6c0ec499cb8b50",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Transmutation-Art.png": [
+  "8c6c0ec499cb8b50",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Trip-Art.png": [
+  "8c6c0ec499cb8b50",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-UltimateDefend-Art.png": [
+  "8c6c0ec499cb8b50",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Violence-Art.png": [
+  "8c6c0ec499cb8b50",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Skill/StS2 Colorless-Wish-Art.png": [
+  "8c6c0ec499cb8b50",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Stance/StS2 Colorless-Calm-Art.png": [
+  "0e9683417b3f9792",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Stance/StS2 Colorless-Wrath-Art.png": [
+  "0e9683417b3f9792",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Beckon-Art.png": [
+  "3416662f2db807de",
+  0
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Burn-Art.png": [
+  "3416662f2db807de",
+  1
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Dazed-Art.png": [
+  "3416662f2db807de",
+  2
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Debris-Art.png": [
+  "3416662f2db807de",
+  3
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Disintegration-Art.png": [
+  "3416662f2db807de",
+  4
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-FranticEscape-Art.png": [
+  "3416662f2db807de",
+  5
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Infection-Art.png": [
+  "3416662f2db807de",
+  6
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-MindRot-Art.png": [
+  "3416662f2db807de",
+  7
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Slimed-Art.png": [
+  "3416662f2db807de",
+  8
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Sloth-Art.png": [
+  "3416662f2db807de",
+  9
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Soot-Art.png": [
+  "3416662f2db807de",
+  10
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Toxic-Art.png": [
+  "3416662f2db807de",
+  11
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Void-Art.png": [
+  "3416662f2db807de",
+  12
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-WasteAway-Art.png": [
+  "3416662f2db807de",
+  13
+ ],
+ "sts2/artworks/normal/colorless/Status/StS2 Colorless-Wound-Art.png": [
+  "3416662f2db807de",
+  14
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-AscendersBane-Art.png": [
+  "a081e2f8caeffbe8",
+  0
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-BadLuck-Art.png": [
+  "a081e2f8caeffbe8",
+  1
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Clumsy-Art.png": [
+  "a081e2f8caeffbe8",
+  2
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-CurseOfTheBell-Art.png": [
+  "a081e2f8caeffbe8",
+  3
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Debt-Art.png": [
+  "a081e2f8caeffbe8",
+  4
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Decay-Art.png": [
+  "a081e2f8caeffbe8",
+  5
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Doubt-Art.png": [
+  "a081e2f8caeffbe8",
+  6
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Enthralled-Art.png": [
+  "a081e2f8caeffbe8",
+  7
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Folly-Art.png": [
+  "a081e2f8caeffbe8",
+  8
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Greed-Art.png": [
+  "a081e2f8caeffbe8",
+  9
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Guilty-Art.png": [
+  "a081e2f8caeffbe8",
+  10
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Injury-Art.png": [
+  "a081e2f8caeffbe8",
+  11
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Normality-Art.png": [
+  "a081e2f8caeffbe8",
+  12
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-PoorSleep-Art.png": [
+  "a081e2f8caeffbe8",
+  13
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Regret-Art.png": [
+  "a081e2f8caeffbe8",
+  14
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Shame-Art.png": [
+  "a081e2f8caeffbe8",
+  15
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-SporeMind-Art.png": [
+  "a081e2f8caeffbe8",
+  16
+ ],
+ "sts2/artworks/normal/curse/Curse/StS2 Curse-Writhe-Art.png": [
+  "a081e2f8caeffbe8",
+  17
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-AdaptiveStrike-Art.png": [
+  "2251e7fd988cb334",
+  0
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-AllForOne-Art.png": [
+  "2251e7fd988cb334",
+  1
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-BallLightning-Art.png": [
+  "2251e7fd988cb334",
+  2
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Barrage-Art.png": [
+  "2251e7fd988cb334",
+  3
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-BeamCell-Art.png": [
+  "2251e7fd988cb334",
+  4
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Claw-Art.png": [
+  "2251e7fd988cb334",
+  5
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-ColdSnap-Art.png": [
+  "2251e7fd988cb334",
+  6
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-CompileDriver-Art.png": [
+  "2251e7fd988cb334",
+  7
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-FlakCannon-Art.png": [
+  "2251e7fd988cb334",
+  8
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-FocusedStrike-Art.png": [
+  "2251e7fd988cb334",
+  9
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-FTL-Art.png": [
+  "2251e7fd988cb334",
+  10
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-GoForTheEyes-Art.png": [
+  "2251e7fd988cb334",
+  11
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-GunkUp-Art.png": [
+  "2251e7fd988cb334",
+  12
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-HelixDrill-Art.png": [
+  "2251e7fd988cb334",
+  13
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Hyperbeam-Art.png": [
+  "2251e7fd988cb334",
+  14
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-IceLance-Art.png": [
+  "2251e7fd988cb334",
+  15
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-MeteorStrike-Art.png": [
+  "2251e7fd988cb334",
+  16
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-MomentumStrike-Art.png": [
+  "2251e7fd988cb334",
+  17
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Null-Art.png": [
+  "2251e7fd988cb334",
+  18
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Refract-Art.png": [
+  "2251e7fd988cb334",
+  19
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-RocketPunch-Art.png": [
+  "2251e7fd988cb334",
+  20
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Scrape-Art.png": [
+  "2251e7fd988cb334",
+  21
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Shatter-Art.png": [
+  "2251e7fd988cb334",
+  22
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Strike-Art.png": [
+  "2251e7fd988cb334",
+  23
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Sunder-Art.png": [
+  "48006aa4f065b3b9",
+  0
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-SweepingBeam-Art.png": [
+  "48006aa4f065b3b9",
+  1
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Synthesis-Art.png": [
+  "48006aa4f065b3b9",
+  2
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-TeslaCoil-Art.png": [
+  "48006aa4f065b3b9",
+  3
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-ThunderStrike-Art.png": [
+  "48006aa4f065b3b9",
+  4
+ ],
+ "sts2/artworks/normal/defect/Attack/StS2 Defect-Uproar-Art.png": [
+  "48006aa4f065b3b9",
+  5
+ ],
+ "sts2/artworks/normal/defect/Other/StS2 Defect-Hibernate-Art.png": [
+  "08f094c7777895a5",
+  0
+ ],
+ "sts2/artworks/normal/defect/Other/StS2 Defect-ImitationLearning-Art.png": [
+  "08f094c7777895a5",
+  1
+ ],
+ "sts2/artworks/normal/defect/Other/StS2 Defect-LightningMastery-Art.png": [
+  "08f094c7777895a5",
+  2
+ ],
+ "sts2/artworks/normal/defect/Other/StS2 Defect-LockOn-Art.png": [
+  "08f094c7777895a5",
+  3
+ ],
+ "sts2/artworks/normal/defect/Other/StS2 Defect-OneForAll-Art.png": [
+  "08f094c7777895a5",
+  4
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-BiasedCognition-Art.png": [
+  "db29759e28f0361f",
+  0
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Buffer-Art.png": [
+  "db29759e28f0361f",
+  1
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-BulkUp-Art.png": [
+  "db29759e28f0361f",
+  2
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Capacitor-Art.png": [
+  "db29759e28f0361f",
+  3
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-ConsumingShadow-Art.png": [
+  "db29759e28f0361f",
+  4
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Coolant-Art.png": [
+  "db29759e28f0361f",
+  5
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-CreativeAI-Art.png": [
+  "db29759e28f0361f",
+  6
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Defragment-Art.png": [
+  "db29759e28f0361f",
+  7
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-EchoForm-Art.png": [
+  "db29759e28f0361f",
+  8
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Feral-Art.png": [
+  "db29759e28f0361f",
+  9
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Hailstorm-Art.png": [
+  "db29759e28f0361f",
+  10
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Iteration-Art.png": [
+  "db29759e28f0361f",
+  11
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Loop-Art.png": [
+  "db29759e28f0361f",
+  12
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-MachineLearning-Art.png": [
+  "db29759e28f0361f",
+  13
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-SelfRepair-Art.png": [
+  "db29759e28f0361f",
+  14
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Smokestack-Art.png": [
+  "db29759e28f0361f",
+  15
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Spinner-Art.png": [
+  "db29759e28f0361f",
+  16
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Storm-Art.png": [
+  "db29759e28f0361f",
+  17
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Subroutine-Art.png": [
+  "db29759e28f0361f",
+  18
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-Thunder-Art.png": [
+  "db29759e28f0361f",
+  19
+ ],
+ "sts2/artworks/normal/defect/Power/StS2 Defect-TrashToTreasure-Art.png": [
+  "db29759e28f0361f",
+  20
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-BoostAway-Art.png": [
+  "04474f13b7e368ee",
+  0
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-BootSequence-Art.png": [
+  "04474f13b7e368ee",
+  1
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Chaos-Art.png": [
+  "04474f13b7e368ee",
+  2
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-ChargeBattery-Art.png": [
+  "04474f13b7e368ee",
+  3
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Chill-Art.png": [
+  "04474f13b7e368ee",
+  4
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Compact-Art.png": [
+  "04474f13b7e368ee",
+  5
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Consume-Art.png": [
+  "04474f13b7e368ee",
+  6
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Coolheaded-Art.png": [
+  "04474f13b7e368ee",
+  7
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Darkness-Art.png": [
+  "04474f13b7e368ee",
+  8
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Defend-Art.png": [
+  "04474f13b7e368ee",
+  9
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-DoubleEnergy-Art.png": [
+  "04474f13b7e368ee",
+  10
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Dualcast-Art.png": [
+  "04474f13b7e368ee",
+  11
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-EnergySurge-Art.png": [
+  "04474f13b7e368ee",
+  12
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-FightThrough-Art.png": [
+  "04474f13b7e368ee",
+  13
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Fission-Art.png": [
+  "04474f13b7e368ee",
+  14
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Fusion-Art.png": [
+  "04474f13b7e368ee",
+  15
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-GeneticAlgorithm-Art.png": [
+  "04474f13b7e368ee",
+  16
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Glacier-Art.png": [
+  "04474f13b7e368ee",
+  17
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Glasswork-Art.png": [
+  "04474f13b7e368ee",
+  18
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Hologram-Art.png": [
+  "04474f13b7e368ee",
+  19
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Hotfix-Art.png": [
+  "04474f13b7e368ee",
+  20
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Ignition-Art.png": [
+  "04474f13b7e368ee",
+  21
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Leap-Art.png": [
+  "04474f13b7e368ee",
+  22
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-LightningRod-Art.png": [
+  "04474f13b7e368ee",
+  23
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Modded-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  0
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-MultiCast-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  1
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Overclock-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  2
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Quadcast-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  3
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Rainbow-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  4
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Reboot-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  5
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Scavenge-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  6
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Seek-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  7
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-ShadowShield-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  8
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-SignalBoost-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  9
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Skim-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  10
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Supercritical-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  11
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Synchronize-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  12
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Tempest-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  13
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-TURBO-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  14
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Voltaic-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  15
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-WhiteNoise-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  16
+ ],
+ "sts2/artworks/normal/defect/Skill/StS2 Defect-Zap-Art.png": [
+  "e70ad1d3ccbe7c9c",
+  17
+ ],
+ "sts2/artworks/normal/fool/Attack/StS2 Fool-Strike-Art.png": [
+  "f63e7eb84557ddc2",
+  0
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-AllIsWell-Art.png": [
+  "ca555b3ef6eddd2a",
+  0
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Anguish-Art.png": [
+  "ca555b3ef6eddd2a",
+  1
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Archery-Art.png": [
+  "ca555b3ef6eddd2a",
+  2
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ArrowStab-Art.png": [
+  "ca555b3ef6eddd2a",
+  3
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-BlossomShot-Art.png": [
+  "ca555b3ef6eddd2a",
+  4
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-BlotOutTheSky-Art.png": [
+  "ca555b3ef6eddd2a",
+  5
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Bounce-Art.png": [
+  "ca555b3ef6eddd2a",
+  6
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-BowSmack-Art.png": [
+  "ca555b3ef6eddd2a",
+  7
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Brace-Art.png": [
+  "ca555b3ef6eddd2a",
+  8
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-BrightenUp-Art.png": [
+  "ca555b3ef6eddd2a",
+  9
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoBarbs-Art.png": [
+  "ca555b3ef6eddd2a",
+  10
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoChorus-Art.png": [
+  "ca555b3ef6eddd2a",
+  11
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoFirm-Art.png": [
+  "ca555b3ef6eddd2a",
+  12
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoKi-Art.png": [
+  "ca555b3ef6eddd2a",
+  13
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoLimbs-Art.png": [
+  "ca555b3ef6eddd2a",
+  14
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ChoReady-Art.png": [
+  "ca555b3ef6eddd2a",
+  15
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Coda-Art.png": [
+  "ca555b3ef6eddd2a",
+  16
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Compost-Art.png": [
+  "ca555b3ef6eddd2a",
+  17
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-CoveringFire-Art.png": [
+  "ca555b3ef6eddd2a",
+  18
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-DeepStretch-Art.png": [
+  "ca555b3ef6eddd2a",
+  19
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-DislikeYou-Art.png": [
+  "ca555b3ef6eddd2a",
+  20
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-DivineShot-Art.png": [
+  "ca555b3ef6eddd2a",
+  21
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Ecstasy-Art.png": [
+  "ca555b3ef6eddd2a",
+  22
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Encore-Art.png": [
+  "ca555b3ef6eddd2a",
+  23
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Ennui-Art.png": [
+  "c05495329a2d3cb1",
+  0
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Enrapture-Art.png": [
+  "c05495329a2d3cb1",
+  1
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Ensemble-Art.png": [
+  "c05495329a2d3cb1",
+  2
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-EpicRetrieval-Art.png": [
+  "c05495329a2d3cb1",
+  3
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ExplosiveArrows-Art.png": [
+  "c05495329a2d3cb1",
+  4
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Florescence-Art.png": [
+  "c05495329a2d3cb1",
+  5
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-FoolishShot-Art.png": [
+  "c05495329a2d3cb1",
+  6
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Growth-Art.png": [
+  "c05495329a2d3cb1",
+  7
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-HarmonicShield-Art.png": [
+  "c05495329a2d3cb1",
+  8
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-HeavyShot-Art.png": [
+  "c05495329a2d3cb1",
+  9
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-HiddenRoots-Art.png": [
+  "c05495329a2d3cb1",
+  10
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-HobblingShot-Art.png": [
+  "c05495329a2d3cb1",
+  11
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Honing-Art.png": [
+  "c05495329a2d3cb1",
+  12
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Jest-Art.png": [
+  "c05495329a2d3cb1",
+  13
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-KiChant-Art.png": [
+  "c05495329a2d3cb1",
+  14
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-KiHop-Art.png": [
+  "c05495329a2d3cb1",
+  15
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-KiRest-Art.png": [
+  "c05495329a2d3cb1",
+  16
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-KiVerse-Art.png": [
+  "c05495329a2d3cb1",
+  17
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-KiWhip-Art.png": [
+  "c05495329a2d3cb1",
+  18
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-LockedIn-Art.png": [
+  "c05495329a2d3cb1",
+  19
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-LostLute-Art.png": [
+  "c05495329a2d3cb1",
+  20
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Lullaby-Art.png": [
+  "c05495329a2d3cb1",
+  21
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-MelodicShot-Art.png": [
+  "c05495329a2d3cb1",
+  22
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Motif-Art.png": [
+  "c05495329a2d3cb1",
+  23
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-MourningBlow-Art.png": [
+  "7205cbe41e26f6da",
+  0
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-MythicForm-Art.png": [
+  "7205cbe41e26f6da",
+  1
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Nail-Art.png": [
+  "7205cbe41e26f6da",
+  2
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Nock-Art.png": [
+  "7205cbe41e26f6da",
+  3
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-PunchOfJoy-Art.png": [
+  "7205cbe41e26f6da",
+  4
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-QuickShot-Art.png": [
+  "7205cbe41e26f6da",
+  5
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Quietus-Art.png": [
+  "7205cbe41e26f6da",
+  6
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Quiver-Art.png": [
+  "7205cbe41e26f6da",
+  7
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-RainShot-Art.png": [
+  "7205cbe41e26f6da",
+  8
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-RapidShot-Art.png": [
+  "7205cbe41e26f6da",
+  9
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Recall-Art.png": [
+  "7205cbe41e26f6da",
+  10
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-RepeatShot-Art.png": [
+  "7205cbe41e26f6da",
+  11
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-RhythmStrike-Art.png": [
+  "7205cbe41e26f6da",
+  12
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Rummage-Art.png": [
+  "7205cbe41e26f6da",
+  13
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SelfDeprecate-Art.png": [
+  "7205cbe41e26f6da",
+  14
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SerratedArrows-Art.png": [
+  "7205cbe41e26f6da",
+  15
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ShowOff-Art.png": [
+  "7205cbe41e26f6da",
+  16
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Simpleton-Art.png": [
+  "7205cbe41e26f6da",
+  17
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SkyShot-Art.png": [
+  "7205cbe41e26f6da",
+  18
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SongPath-Art.png": [
+  "7205cbe41e26f6da",
+  19
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SorrowfulStrike-Art.png": [
+  "7205cbe41e26f6da",
+  20
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-SteadyCadence-Art.png": [
+  "7205cbe41e26f6da",
+  21
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Timber-Art.png": [
+  "7205cbe41e26f6da",
+  22
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-TrickShot-Art.png": [
+  "7205cbe41e26f6da",
+  23
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Tune-Art.png": [
+  "3be81688d0dd78cd",
+  0
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Uproot-Art.png": [
+  "3be81688d0dd78cd",
+  1
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-ViolentChord-Art.png": [
+  "3be81688d0dd78cd",
+  2
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Vitriol-Art.png": [
+  "3be81688d0dd78cd",
+  3
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahBlast-Art.png": [
+  "3be81688d0dd78cd",
+  4
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahCho-Art.png": [
+  "3be81688d0dd78cd",
+  5
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahChoKi-Art.png": [
+  "3be81688d0dd78cd",
+  6
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahHammer-Art.png": [
+  "3be81688d0dd78cd",
+  7
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahKi-Art.png": [
+  "3be81688d0dd78cd",
+  8
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahSweep-Art.png": [
+  "3be81688d0dd78cd",
+  9
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahSymphony-Art.png": [
+  "3be81688d0dd78cd",
+  10
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WahTouch-Art.png": [
+  "3be81688d0dd78cd",
+  11
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-WhistlingArrows-Art.png": [
+  "3be81688d0dd78cd",
+  12
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Wrest-Art.png": [
+  "3be81688d0dd78cd",
+  13
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Yah-Art.png": [
+  "3be81688d0dd78cd",
+  14
+ ],
+ "sts2/artworks/normal/fool/Other/StS2 Fool-Yoga-Art.png": [
+  "3be81688d0dd78cd",
+  15
+ ],
+ "sts2/artworks/normal/fool/Skill/StS2 Fool-Defend-Art.png": [
+  "9c8ca114ef252708",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Anger-Art.png": [
+  "0b298b87836c1be7",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-AshenStrike-Art.png": [
+  "0b298b87836c1be7",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Bash-Art.png": [
+  "0b298b87836c1be7",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Bludgeon-Art.png": [
+  "0b298b87836c1be7",
+  3
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-BodySlam-Art.png": [
+  "0b298b87836c1be7",
+  4
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Break-Art.png": [
+  "0b298b87836c1be7",
+  5
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Breakthrough-Art.png": [
+  "0b298b87836c1be7",
+  6
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Bully-Art.png": [
+  "0b298b87836c1be7",
+  7
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Cinder-Art.png": [
+  "0b298b87836c1be7",
+  8
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Conflagration-Art.png": [
+  "0b298b87836c1be7",
+  9
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Dismantle-Art.png": [
+  "0b298b87836c1be7",
+  10
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Feed-Art.png": [
+  "0b298b87836c1be7",
+  11
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-FiendFire-Art.png": [
+  "0b298b87836c1be7",
+  12
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-FightMe-Art.png": [
+  "0b298b87836c1be7",
+  13
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Grapple-Art.png": [
+  "0b298b87836c1be7",
+  14
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Headbutt-Art.png": [
+  "0b298b87836c1be7",
+  15
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Hemokinesis-Art.png": [
+  "0b298b87836c1be7",
+  16
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-HowlFromBeyond-Art.png": [
+  "0b298b87836c1be7",
+  17
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-IronWave-Art.png": [
+  "0b298b87836c1be7",
+  18
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Mangle-Art.png": [
+  "0b298b87836c1be7",
+  19
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-MoltenFist-Art.png": [
+  "0b298b87836c1be7",
+  20
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-PactsEnd-Art.png": [
+  "0b298b87836c1be7",
+  21
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-PerfectedStrike-Art.png": [
+  "0b298b87836c1be7",
+  22
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Pillage-Art.png": [
+  "0b298b87836c1be7",
+  23
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-PommelStrike-Art.png": [
+  "21b8159c5c52bf03",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Rampage-Art.png": [
+  "21b8159c5c52bf03",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-SetupStrike-Art.png": [
+  "21b8159c5c52bf03",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Spite-Art.png": [
+  "21b8159c5c52bf03",
+  3
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Stomp-Art.png": [
+  "21b8159c5c52bf03",
+  4
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Strike-Art.png": [
+  "21b8159c5c52bf03",
+  5
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-SwordBoomerang-Art.png": [
+  "21b8159c5c52bf03",
+  6
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-TearAsunder-Art.png": [
+  "21b8159c5c52bf03",
+  7
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Thrash-Art.png": [
+  "21b8159c5c52bf03",
+  8
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Thunderclap-Art.png": [
+  "21b8159c5c52bf03",
+  9
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-TwinStrike-Art.png": [
+  "21b8159c5c52bf03",
+  10
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Unrelenting-Art.png": [
+  "21b8159c5c52bf03",
+  11
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Uppercut-Art.png": [
+  "21b8159c5c52bf03",
+  12
+ ],
+ "sts2/artworks/normal/ironclad/Attack/StS2 Ironclad-Whirlwind-Art.png": [
+  "21b8159c5c52bf03",
+  13
+ ],
+ "sts2/artworks/normal/ironclad/Other/StS2 Ironclad-Blaze-Art.png": [
+  "9136370b1be61841",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Other/StS2 Ironclad-Midnight-Art.png": [
+  "9136370b1be61841",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Other/StS2 Ironclad-Outrage-Art.png": [
+  "9136370b1be61841",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Aggression-Art.png": [
+  "afdf8e41cf3017d2",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Barricade-Art.png": [
+  "afdf8e41cf3017d2",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Corruption-Art.png": [
+  "afdf8e41cf3017d2",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-CrimsonMantle-Art.png": [
+  "afdf8e41cf3017d2",
+  3
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Cruelty-Art.png": [
+  "afdf8e41cf3017d2",
+  4
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-DarkEmbrace-Art.png": [
+  "afdf8e41cf3017d2",
+  5
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-DemonForm-Art.png": [
+  "afdf8e41cf3017d2",
+  6
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-DrumofBattle-Art.png": [
+  "afdf8e41cf3017d2",
+  7
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-FeelNoPain-Art.png": [
+  "afdf8e41cf3017d2",
+  8
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Hellraiser-Art.png": [
+  "afdf8e41cf3017d2",
+  9
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Inferno-Art.png": [
+  "afdf8e41cf3017d2",
+  10
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Inflame-Art.png": [
+  "afdf8e41cf3017d2",
+  11
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Juggernaut-Art.png": [
+  "afdf8e41cf3017d2",
+  12
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Juggling-Art.png": [
+  "afdf8e41cf3017d2",
+  13
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Pyre-Art.png": [
+  "afdf8e41cf3017d2",
+  14
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Rupture-Art.png": [
+  "afdf8e41cf3017d2",
+  15
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Stampede-Art.png": [
+  "afdf8e41cf3017d2",
+  16
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-StoneArmor-Art.png": [
+  "afdf8e41cf3017d2",
+  17
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Tank-Art.png": [
+  "afdf8e41cf3017d2",
+  18
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Unmovable-Art.png": [
+  "afdf8e41cf3017d2",
+  19
+ ],
+ "sts2/artworks/normal/ironclad/Power/StS2 Ironclad-Vicious-Art.png": [
+  "afdf8e41cf3017d2",
+  20
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Armaments-Art.png": [
+  "40a9b95a4daa2ccd",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-BattleTrance-Art.png": [
+  "40a9b95a4daa2ccd",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Bloodletting-Art.png": [
+  "40a9b95a4daa2ccd",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-BloodWall-Art.png": [
+  "40a9b95a4daa2ccd",
+  3
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Brand-Art.png": [
+  "40a9b95a4daa2ccd",
+  4
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-BurningPact-Art.png": [
+  "40a9b95a4daa2ccd",
+  5
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Cascade-Art.png": [
+  "40a9b95a4daa2ccd",
+  6
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Colossus-Art.png": [
+  "40a9b95a4daa2ccd",
+  7
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Defend-Art.png": [
+  "40a9b95a4daa2ccd",
+  8
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-DemonicShield-Art.png": [
+  "40a9b95a4daa2ccd",
+  9
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Dominate-Art.png": [
+  "40a9b95a4daa2ccd",
+  10
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-EvilEye-Art.png": [
+  "40a9b95a4daa2ccd",
+  11
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-ExpectAFight-Art.png": [
+  "40a9b95a4daa2ccd",
+  12
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-FlameBarrier-Art.png": [
+  "40a9b95a4daa2ccd",
+  13
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-ForgottenRitual-Art.png": [
+  "40a9b95a4daa2ccd",
+  14
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Havoc-Art.png": [
+  "40a9b95a4daa2ccd",
+  15
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Impervious-Art.png": [
+  "40a9b95a4daa2ccd",
+  16
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-InfernalBlade-Art.png": [
+  "40a9b95a4daa2ccd",
+  17
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-LimitBreak-Art.png": [
+  "40a9b95a4daa2ccd",
+  18
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-NotYet-Art.png": [
+  "40a9b95a4daa2ccd",
+  19
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Offering-Art.png": [
+  "40a9b95a4daa2ccd",
+  20
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-OneTwoPunch-Art.png": [
+  "40a9b95a4daa2ccd",
+  21
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-PrimalForce-Art.png": [
+  "40a9b95a4daa2ccd",
+  22
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Rage-Art.png": [
+  "40a9b95a4daa2ccd",
+  23
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-SecondWind-Art.png": [
+  "5822cf6ea84a4855",
+  0
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-ShrugItOff-Art.png": [
+  "5822cf6ea84a4855",
+  1
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Stoke-Art.png": [
+  "5822cf6ea84a4855",
+  2
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Taunt-Art.png": [
+  "5822cf6ea84a4855",
+  3
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-Tremble-Art.png": [
+  "5822cf6ea84a4855",
+  4
+ ],
+ "sts2/artworks/normal/ironclad/Skill/StS2 Ironclad-TrueGrit-Art.png": [
+  "5822cf6ea84a4855",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-BansheesCry-Art.png": [
+  "55ad4e40b0c5a163",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-BlightStrike-Art.png": [
+  "55ad4e40b0c5a163",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-BoneShards-Art.png": [
+  "55ad4e40b0c5a163",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Bury-Art.png": [
+  "55ad4e40b0c5a163",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-DeathMarch-Art.png": [
+  "55ad4e40b0c5a163",
+  4
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Debilitate-Art.png": [
+  "55ad4e40b0c5a163",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Defile-Art.png": [
+  "55ad4e40b0c5a163",
+  6
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-DrainPower-Art.png": [
+  "55ad4e40b0c5a163",
+  7
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Eradicate-Art.png": [
+  "55ad4e40b0c5a163",
+  8
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Fear-Art.png": [
+  "55ad4e40b0c5a163",
+  9
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Fetch-Art.png": [
+  "55ad4e40b0c5a163",
+  10
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Flatten-Art.png": [
+  "55ad4e40b0c5a163",
+  11
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Graveblast-Art.png": [
+  "55ad4e40b0c5a163",
+  12
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Hang-Art.png": [
+  "55ad4e40b0c5a163",
+  13
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-HighFive-Art.png": [
+  "55ad4e40b0c5a163",
+  14
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Misery-Art.png": [
+  "55ad4e40b0c5a163",
+  15
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Poke-Art.png": [
+  "55ad4e40b0c5a163",
+  16
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Protector-Art.png": [
+  "55ad4e40b0c5a163",
+  17
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-PullFromBelow-Art.png": [
+  "55ad4e40b0c5a163",
+  18
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Rattle-Art.png": [
+  "55ad4e40b0c5a163",
+  19
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Reap-Art.png": [
+  "55ad4e40b0c5a163",
+  20
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Reave-Art.png": [
+  "55ad4e40b0c5a163",
+  21
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-RightHandHand-Art.png": [
+  "55ad4e40b0c5a163",
+  22
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-SculptingStrike-Art.png": [
+  "55ad4e40b0c5a163",
+  23
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Severance-Art.png": [
+  "0c68fc772bf97595",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-SicEm-Art.png": [
+  "0c68fc772bf97595",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Snap-Art.png": [
+  "0c68fc772bf97595",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-SoulStorm-Art.png": [
+  "0c68fc772bf97595",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Sow-Art.png": [
+  "0c68fc772bf97595",
+  4
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Squeeze-Art.png": [
+  "0c68fc772bf97595",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Strike-Art.png": [
+  "0c68fc772bf97595",
+  6
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-TheScythe-Art.png": [
+  "0c68fc772bf97595",
+  7
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-TimesUp-Art.png": [
+  "0c68fc772bf97595",
+  8
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Unleash-Art.png": [
+  "0c68fc772bf97595",
+  9
+ ],
+ "sts2/artworks/normal/necrobinder/Attack/StS2 Necrobinder-Veilpiercer-Art.png": [
+  "0c68fc772bf97595",
+  10
+ ],
+ "sts2/artworks/normal/necrobinder/Other/StS2 Necrobinder-Cacophony-Art.png": [
+  "680b915c740dd6c0",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Other/StS2 Necrobinder-Rabid-Art.png": [
+  "680b915c740dd6c0",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Other/StS2 Necrobinder-Soulbound-Art.png": [
+  "680b915c740dd6c0",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Other/StS2 Necrobinder-Underworld-Art.png": [
+  "680b915c740dd6c0",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Calcify-Art.png": [
+  "0ca52998cc050efc",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-CallOfTheVoid-Art.png": [
+  "0ca52998cc050efc",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Countdown-Art.png": [
+  "0ca52998cc050efc",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-DanseMacabre-Art.png": [
+  "0ca52998cc050efc",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Demesne-Art.png": [
+  "0ca52998cc050efc",
+  4
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-DevourLife-Art.png": [
+  "0ca52998cc050efc",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-ForbiddenGrimoire-Art.png": [
+  "0ca52998cc050efc",
+  6
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Friendship-Art.png": [
+  "0ca52998cc050efc",
+  7
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Haunt-Art.png": [
+  "0ca52998cc050efc",
+  8
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Lethality-Art.png": [
+  "0ca52998cc050efc",
+  9
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-NecroMastery-Art.png": [
+  "0ca52998cc050efc",
+  10
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Neurosurge-Art.png": [
+  "0ca52998cc050efc",
+  11
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Pagestorm-Art.png": [
+  "0ca52998cc050efc",
+  12
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-ReaperForm-Art.png": [
+  "0ca52998cc050efc",
+  13
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-SentryMode-Art.png": [
+  "0ca52998cc050efc",
+  14
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-Shroud-Art.png": [
+  "0ca52998cc050efc",
+  15
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-SleightOfFlesh-Art.png": [
+  "0ca52998cc050efc",
+  16
+ ],
+ "sts2/artworks/normal/necrobinder/Power/StS2 Necrobinder-SpiritOfAsh-Art.png": [
+  "0ca52998cc050efc",
+  17
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Afterlife-Art.png": [
+  "ecbba004aab1f8ae",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Bodyguard-Art.png": [
+  "ecbba004aab1f8ae",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-BorrowedTime-Art.png": [
+  "ecbba004aab1f8ae",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-CaptureSpirit-Art.png": [
+  "ecbba004aab1f8ae",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Cleanse-Art.png": [
+  "ecbba004aab1f8ae",
+  4
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Deathbringer-Art.png": [
+  "ecbba004aab1f8ae",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-DeathsDoor-Art.png": [
+  "ecbba004aab1f8ae",
+  6
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Defend-Art.png": [
+  "ecbba004aab1f8ae",
+  7
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Defy-Art.png": [
+  "ecbba004aab1f8ae",
+  8
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Delay-Art.png": [
+  "ecbba004aab1f8ae",
+  9
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Dirge-Art.png": [
+  "ecbba004aab1f8ae",
+  10
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Dredge-Art.png": [
+  "ecbba004aab1f8ae",
+  11
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Eidolon-Art.png": [
+  "ecbba004aab1f8ae",
+  12
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-EndOfDays-Art.png": [
+  "ecbba004aab1f8ae",
+  13
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-EnfeeblingTouch-Art.png": [
+  "ecbba004aab1f8ae",
+  14
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-GlimpseBeyond-Art.png": [
+  "ecbba004aab1f8ae",
+  15
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-GraveWarden-Art.png": [
+  "ecbba004aab1f8ae",
+  16
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Invoke-Art.png": [
+  "ecbba004aab1f8ae",
+  17
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-LegionOfBone-Art.png": [
+  "ecbba004aab1f8ae",
+  18
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Melancholy-Art.png": [
+  "ecbba004aab1f8ae",
+  19
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-NegativePulse-Art.png": [
+  "ecbba004aab1f8ae",
+  20
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-NoEscape-Art.png": [
+  "ecbba004aab1f8ae",
+  21
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Oblivion-Art.png": [
+  "ecbba004aab1f8ae",
+  22
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Parse-Art.png": [
+  "ecbba004aab1f8ae",
+  23
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-PullAggro-Art.png": [
+  "b31b10b803f1e628",
+  0
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Putrefy-Art.png": [
+  "b31b10b803f1e628",
+  1
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Reanimate-Art.png": [
+  "b31b10b803f1e628",
+  2
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Sacrifice-Art.png": [
+  "b31b10b803f1e628",
+  3
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Scavenge-Art.png": [
+  "b31b10b803f1e628",
+  4
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Scourge-Art.png": [
+  "b31b10b803f1e628",
+  5
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Seance-Art.png": [
+  "b31b10b803f1e628",
+  6
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-SharedFate-Art.png": [
+  "b31b10b803f1e628",
+  7
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Spur-Art.png": [
+  "b31b10b803f1e628",
+  8
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Transfigure-Art.png": [
+  "b31b10b803f1e628",
+  9
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Undeath-Art.png": [
+  "b31b10b803f1e628",
+  10
+ ],
+ "sts2/artworks/normal/necrobinder/Skill/StS2 Necrobinder-Wisp-Art.png": [
+  "b31b10b803f1e628",
+  11
+ ],
+ "sts2/artworks/normal/other/Other/StS2 Beta-Art.png": [
+  "8a5de0a394276c44",
+  0
+ ],
+ "sts2/artworks/normal/quest/Quest/StS2 Quest-ByrdonisEgg-Art.png": [
+  "0ee1e10863c506d2",
+  0
+ ],
+ "sts2/artworks/normal/quest/Quest/StS2 Quest-Dowsing-Art.png": [
+  "0ee1e10863c506d2",
+  1
+ ],
+ "sts2/artworks/normal/quest/Quest/StS2 Quest-LanternKey-Art.png": [
+  "0ee1e10863c506d2",
+  2
+ ],
+ "sts2/artworks/normal/quest/Quest/StS2 Quest-SpoilsMap-Art.png": [
+  "0ee1e10863c506d2",
+  3
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-AstralPulse-Art.png": [
+  "00f3299bf8b87604",
+  0
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-BeatIntoShape-Art.png": [
+  "00f3299bf8b87604",
+  1
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-BEGONE-Art.png": [
+  "00f3299bf8b87604",
+  2
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Bombardment-Art.png": [
+  "00f3299bf8b87604",
+  3
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-CelestialMight-Art.png": [
+  "00f3299bf8b87604",
+  4
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-CollisionCourse-Art.png": [
+  "00f3299bf8b87604",
+  5
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Comet-Art.png": [
+  "00f3299bf8b87604",
+  6
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-CrashLanding-Art.png": [
+  "00f3299bf8b87604",
+  7
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-CrescentSpear-Art.png": [
+  "00f3299bf8b87604",
+  8
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-CrushUnder-Art.png": [
+  "00f3299bf8b87604",
+  9
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Devastate-Art.png": [
+  "00f3299bf8b87604",
+  10
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-DyingStar-Art.png": [
+  "00f3299bf8b87604",
+  11
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-FallingStar-Art.png": [
+  "00f3299bf8b87604",
+  12
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-GammaBlast-Art.png": [
+  "00f3299bf8b87604",
+  13
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-GuidingStar-Art.png": [
+  "00f3299bf8b87604",
+  14
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-HeavenlyDrill-Art.png": [
+  "00f3299bf8b87604",
+  15
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Hegemony-Art.png": [
+  "00f3299bf8b87604",
+  16
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-HeirloomHammer-Art.png": [
+  "00f3299bf8b87604",
+  17
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-KinglyKick-Art.png": [
+  "00f3299bf8b87604",
+  18
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-KinglyPunch-Art.png": [
+  "00f3299bf8b87604",
+  19
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-KnockoutBlow-Art.png": [
+  "00f3299bf8b87604",
+  20
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-LunarBlast-Art.png": [
+  "00f3299bf8b87604",
+  21
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-MakeItSo-Art.png": [
+  "00f3299bf8b87604",
+  22
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-MeteorShower-Art.png": [
+  "00f3299bf8b87604",
+  23
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-PhotonCut-Art.png": [
+  "349855bbb33ea32c",
+  0
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Radiate-Art.png": [
+  "349855bbb33ea32c",
+  1
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-SevenStars-Art.png": [
+  "349855bbb33ea32c",
+  2
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-ShiningStrike-Art.png": [
+  "349855bbb33ea32c",
+  3
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-SolarStrike-Art.png": [
+  "349855bbb33ea32c",
+  4
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Stardust-Art.png": [
+  "349855bbb33ea32c",
+  5
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Strike-Art.png": [
+  "349855bbb33ea32c",
+  6
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-Supermassive-Art.png": [
+  "349855bbb33ea32c",
+  7
+ ],
+ "sts2/artworks/normal/regent/Attack/StS2 Regent-WroughtInWar-Art.png": [
+  "349855bbb33ea32c",
+  8
+ ],
+ "sts2/artworks/normal/regent/Other/StS2 Regent-Constellation-Art.png": [
+  "e5539e3f9724d466",
+  0
+ ],
+ "sts2/artworks/normal/regent/Other/StS2 Regent-Plot-Art.png": [
+  "e5539e3f9724d466",
+  1
+ ],
+ "sts2/artworks/normal/regent/Other/StS2 Regent-Reserves-Art.png": [
+  "e5539e3f9724d466",
+  2
+ ],
+ "sts2/artworks/normal/regent/Other/StS2 Regent-RoyalCorona-Art.png": [
+  "e5539e3f9724d466",
+  3
+ ],
+ "sts2/artworks/normal/regent/Other/StS2 Regent-Tutor-Art.png": [
+  "e5539e3f9724d466",
+  4
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Arsenal-Art.png": [
+  "81bcfa7c8c5bb605",
+  0
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-BlackHole-Art.png": [
+  "81bcfa7c8c5bb605",
+  1
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-ChildOfTheStars-Art.png": [
+  "81bcfa7c8c5bb605",
+  2
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Furnace-Art.png": [
+  "81bcfa7c8c5bb605",
+  3
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Genesis-Art.png": [
+  "81bcfa7c8c5bb605",
+  4
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-HammerTime-Art.png": [
+  "81bcfa7c8c5bb605",
+  5
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-MonarchsGaze-Art.png": [
+  "81bcfa7c8c5bb605",
+  6
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-NeutronAegis-Art.png": [
+  "81bcfa7c8c5bb605",
+  7
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Orbit-Art.png": [
+  "81bcfa7c8c5bb605",
+  8
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-PaleBlueDot-Art.png": [
+  "81bcfa7c8c5bb605",
+  9
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Parry-Art.png": [
+  "81bcfa7c8c5bb605",
+  10
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-PillarOfCreation-Art.png": [
+  "81bcfa7c8c5bb605",
+  11
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Royalties-Art.png": [
+  "81bcfa7c8c5bb605",
+  12
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-SeekingEdge-Art.png": [
+  "81bcfa7c8c5bb605",
+  13
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-SpectrumShift-Art.png": [
+  "81bcfa7c8c5bb605",
+  14
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-SwordSage-Art.png": [
+  "81bcfa7c8c5bb605",
+  15
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-TheSealedThrone-Art.png": [
+  "81bcfa7c8c5bb605",
+  16
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-Tyranny-Art.png": [
+  "81bcfa7c8c5bb605",
+  17
+ ],
+ "sts2/artworks/normal/regent/Power/StS2 Regent-VoidForm-Art.png": [
+  "81bcfa7c8c5bb605",
+  18
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Alignment-Art.png": [
+  "3c6d62a3e208a665",
+  0
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-BigBang-Art.png": [
+  "3c6d62a3e208a665",
+  1
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Bulwark-Art.png": [
+  "3c6d62a3e208a665",
+  2
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-BundleOfJoy-Art.png": [
+  "3c6d62a3e208a665",
+  3
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-CHARGE-Art.png": [
+  "3c6d62a3e208a665",
+  4
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-CloakOfStars-Art.png": [
+  "3c6d62a3e208a665",
+  5
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Conqueror-Art.png": [
+  "3c6d62a3e208a665",
+  6
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Convergence-Art.png": [
+  "3c6d62a3e208a665",
+  7
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-CosmicIndifference-Art.png": [
+  "3c6d62a3e208a665",
+  8
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-DecisionsDecisions-Art.png": [
+  "3c6d62a3e208a665",
+  9
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Defend-Art.png": [
+  "3c6d62a3e208a665",
+  10
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-ForegoneConclusion-Art.png": [
+  "3c6d62a3e208a665",
+  11
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-GatherLight-Art.png": [
+  "3c6d62a3e208a665",
+  12
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Glimmer-Art.png": [
+  "3c6d62a3e208a665",
+  13
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Glitterstream-Art.png": [
+  "3c6d62a3e208a665",
+  14
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Glow-Art.png": [
+  "3c6d62a3e208a665",
+  15
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-GUARDS-Art.png": [
+  "3c6d62a3e208a665",
+  16
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-HiddenCache-Art.png": [
+  "3c6d62a3e208a665",
+  17
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-IAmInvincible-Art.png": [
+  "3c6d62a3e208a665",
+  18
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-KnowThyPlace-Art.png": [
+  "3c6d62a3e208a665",
+  19
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Largesse-Art.png": [
+  "3c6d62a3e208a665",
+  20
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-ManifestAuthority-Art.png": [
+  "3c6d62a3e208a665",
+  21
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Monologue-Art.png": [
+  "3c6d62a3e208a665",
+  22
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-ParticleWall-Art.png": [
+  "3c6d62a3e208a665",
+  23
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Patter-Art.png": [
+  "a04d241facfb428b",
+  0
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Prophesize-Art.png": [
+  "a04d241facfb428b",
+  1
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Quasar-Art.png": [
+  "a04d241facfb428b",
+  2
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-RefineBlade-Art.png": [
+  "a04d241facfb428b",
+  3
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Reflect-Art.png": [
+  "a04d241facfb428b",
+  4
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Resonance-Art.png": [
+  "a04d241facfb428b",
+  5
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-RoyalGamble-Art.png": [
+  "a04d241facfb428b",
+  6
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-SpoilsOfBattle-Art.png": [
+  "a04d241facfb428b",
+  7
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-SummonForth-Art.png": [
+  "a04d241facfb428b",
+  8
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Terraforming-Art.png": [
+  "a04d241facfb428b",
+  9
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-TheSmith-Art.png": [
+  "a04d241facfb428b",
+  10
+ ],
+ "sts2/artworks/normal/regent/Skill/StS2 Regent-Venerate-Art.png": [
+  "a04d241facfb428b",
+  11
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Assassinate-Art.png": [
+  "f6a99165e3c28a39",
+  0
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Backstab-Art.png": [
+  "f6a99165e3c28a39",
+  1
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-DaggerSpray-Art.png": [
+  "f6a99165e3c28a39",
+  2
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-DaggerThrow-Art.png": [
+  "f6a99165e3c28a39",
+  3
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Dash-Art.png": [
+  "f6a99165e3c28a39",
+  4
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-EchoingSlash-Art.png": [
+  "f6a99165e3c28a39",
+  5
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Finisher-Art.png": [
+  "f6a99165e3c28a39",
+  6
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Flechettes-Art.png": [
+  "f6a99165e3c28a39",
+  7
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-FlickFlack-Art.png": [
+  "f6a99165e3c28a39",
+  8
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-FollowThrough-Art.png": [
+  "f6a99165e3c28a39",
+  9
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-GrandFinale-Art.png": [
+  "f6a99165e3c28a39",
+  10
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-LeadingStrike-Art.png": [
+  "f6a99165e3c28a39",
+  11
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-MementoMori-Art.png": [
+  "f6a99165e3c28a39",
+  12
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Murder-Art.png": [
+  "f6a99165e3c28a39",
+  13
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Neutralize-Art.png": [
+  "f6a99165e3c28a39",
+  14
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Pinpoint-Art.png": [
+  "f6a99165e3c28a39",
+  15
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-PoisonedStab-Art.png": [
+  "f6a99165e3c28a39",
+  16
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Pounce-Art.png": [
+  "f6a99165e3c28a39",
+  17
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-PreciseCut-Art.png": [
+  "f6a99165e3c28a39",
+  18
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Predator-Art.png": [
+  "f6a99165e3c28a39",
+  19
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Ricochet-Art.png": [
+  "f6a99165e3c28a39",
+  20
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Skewer-Art.png": [
+  "f6a99165e3c28a39",
+  21
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Slice-Art.png": [
+  "f6a99165e3c28a39",
+  22
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Strangle-Art.png": [
+  "f6a99165e3c28a39",
+  23
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Strike-Art.png": [
+  "fb35a39cff6de0c0",
+  0
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-SuckerPunch-Art.png": [
+  "fb35a39cff6de0c0",
+  1
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-Suppress-Art.png": [
+  "fb35a39cff6de0c0",
+  2
+ ],
+ "sts2/artworks/normal/silent/Attack/StS2 Silent-TheHunt-Art.png": [
+  "fb35a39cff6de0c0",
+  3
+ ],
+ "sts2/artworks/normal/silent/Other/StS2 Silent-BladeSymphony-Art.png": [
+  "46ba8edece3f13d3",
+  0
+ ],
+ "sts2/artworks/normal/silent/Other/StS2 Silent-Concoct-Art.png": [
+  "46ba8edece3f13d3",
+  1
+ ],
+ "sts2/artworks/normal/silent/Other/StS2 Silent-Fade-Art.png": [
+  "46ba8edece3f13d3",
+  2
+ ],
+ "sts2/artworks/normal/silent/Other/StS2 Silent-Sidestep-Art.png": [
+  "46ba8edece3f13d3",
+  3
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Abrasive-Art.png": [
+  "536a869cd79a31fb",
+  0
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Accelerant-Art.png": [
+  "536a869cd79a31fb",
+  1
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Accuracy-Art.png": [
+  "536a869cd79a31fb",
+  2
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Afterimage-Art.png": [
+  "536a869cd79a31fb",
+  3
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Envenom-Art.png": [
+  "536a869cd79a31fb",
+  4
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-FanOfKnives-Art.png": [
+  "536a869cd79a31fb",
+  5
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Footwork-Art.png": [
+  "536a869cd79a31fb",
+  6
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-InfiniteBlades-Art.png": [
+  "536a869cd79a31fb",
+  7
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-MasterPlanner-Art.png": [
+  "536a869cd79a31fb",
+  8
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-NoxiousFumes-Art.png": [
+  "536a869cd79a31fb",
+  9
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Outbreak-Art.png": [
+  "536a869cd79a31fb",
+  10
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-PhantomBlades-Art.png": [
+  "536a869cd79a31fb",
+  11
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-SerpentForm-Art.png": [
+  "536a869cd79a31fb",
+  12
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Sneaky-Art.png": [
+  "536a869cd79a31fb",
+  13
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Speedster-Art.png": [
+  "536a869cd79a31fb",
+  14
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-ToolsOfTheTrade-Art.png": [
+  "536a869cd79a31fb",
+  15
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-Tracking-Art.png": [
+  "536a869cd79a31fb",
+  16
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-WellLaidPlans-Art.png": [
+  "536a869cd79a31fb",
+  17
+ ],
+ "sts2/artworks/normal/silent/Power/StS2 Silent-WraithForm-Art.png": [
+  "536a869cd79a31fb",
+  18
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Acrobatics-Art.png": [
+  "6369cc7b6d5b7b82",
+  0
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Adrenaline-Art.png": [
+  "6369cc7b6d5b7b82",
+  1
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Anticipate-Art.png": [
+  "6369cc7b6d5b7b82",
+  2
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Backflip-Art.png": [
+  "6369cc7b6d5b7b82",
+  3
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-BladeDance-Art.png": [
+  "6369cc7b6d5b7b82",
+  4
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-BladeOfInk-Art.png": [
+  "6369cc7b6d5b7b82",
+  5
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Blur-Art.png": [
+  "6369cc7b6d5b7b82",
+  6
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-BouncingFlask-Art.png": [
+  "6369cc7b6d5b7b82",
+  7
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-BubbleBubble-Art.png": [
+  "6369cc7b6d5b7b82",
+  8
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-BulletTime-Art.png": [
+  "6369cc7b6d5b7b82",
+  9
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Burst-Art.png": [
+  "6369cc7b6d5b7b82",
+  10
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-CalculatedGamble-Art.png": [
+  "6369cc7b6d5b7b82",
+  11
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-CloakAndDagger-Art.png": [
+  "6369cc7b6d5b7b82",
+  12
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-CorpseExplosion-Art.png": [
+  "6369cc7b6d5b7b82",
+  13
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-CorrosiveWave-Art.png": [
+  "6369cc7b6d5b7b82",
+  14
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-DeadlyPoison-Art.png": [
+  "6369cc7b6d5b7b82",
+  15
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Defend-Art.png": [
+  "6369cc7b6d5b7b82",
+  16
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Deflect-Art.png": [
+  "6369cc7b6d5b7b82",
+  17
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-DodgeandRoll-Art.png": [
+  "6369cc7b6d5b7b82",
+  18
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-EscapePlan-Art.png": [
+  "6369cc7b6d5b7b82",
+  19
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Expertise-Art.png": [
+  "6369cc7b6d5b7b82",
+  20
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Expose-Art.png": [
+  "6369cc7b6d5b7b82",
+  21
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Flanking-Art.png": [
+  "6369cc7b6d5b7b82",
+  22
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-HandTrick-Art.png": [
+  "6369cc7b6d5b7b82",
+  23
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Haze-Art.png": [
+  "995d9960c7f79f2c",
+  0
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-HiddenDaggers-Art.png": [
+  "995d9960c7f79f2c",
+  1
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-KnifeTrap-Art.png": [
+  "995d9960c7f79f2c",
+  2
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-LegSweep-Art.png": [
+  "995d9960c7f79f2c",
+  3
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Malaise-Art.png": [
+  "995d9960c7f79f2c",
+  4
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Mirage-Art.png": [
+  "995d9960c7f79f2c",
+  5
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Nightmare-Art.png": [
+  "995d9960c7f79f2c",
+  6
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-PiercingWail-Art.png": [
+  "995d9960c7f79f2c",
+  7
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Prepared-Art.png": [
+  "995d9960c7f79f2c",
+  8
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Reflex-Art.png": [
+  "995d9960c7f79f2c",
+  9
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Shadowmeld-Art.png": [
+  "995d9960c7f79f2c",
+  10
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-ShadowStep-Art.png": [
+  "995d9960c7f79f2c",
+  11
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Snakebite-Art.png": [
+  "995d9960c7f79f2c",
+  12
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-StormOfSteel-Art.png": [
+  "995d9960c7f79f2c",
+  13
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Survivor-Art.png": [
+  "995d9960c7f79f2c",
+  14
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Tactician-Art.png": [
+  "995d9960c7f79f2c",
+  15
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-TheGambit-Art.png": [
+  "995d9960c7f79f2c",
+  16
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-Untouchable-Art.png": [
+  "995d9960c7f79f2c",
+  17
+ ],
+ "sts2/artworks/normal/silent/Skill/StS2 Silent-UpMySleeve-Art.png": [
+  "995d9960c7f79f2c",
+  18
+ ]
+}

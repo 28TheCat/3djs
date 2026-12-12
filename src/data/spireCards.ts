@@ -1,3 +1,5 @@
+import glyphs from './spireGlyphs.json';
+import { spireLayouts, type SpireLayout } from './spireLayout';
 import { WIKI_PART_PATHS } from './spireWikiParts';
 
 const WIKI = 'https://slaythespire.wiki.gg';
@@ -53,38 +55,96 @@ export function partNames(card: SpireCard) {
   return parts;
 }
 
-export function readLocalImage(file: File) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const image = new Image();
-    image.src = url;
-    image.decode().then(() => resolve(image), reject).finally(() => URL.revokeObjectURL(url));
+const cardFonts = {
+  body: ['SpireBody', '400', 'SourceHanSansCN-Regular.otf'],
+  title: ['SpireTitle', '500', 'SourceHanSansCN-Medium.otf'],
+  type: ['SpireType', '700', 'SourceHanSerifCN-Bold.otf'],
+  digits: ['SpireDigits', '700', 'digits.woff2'],
+} as const;
+
+const fontRequests = new Map<string, Promise<void>>();
+
+function loadFont(role: keyof typeof cardFonts, full = false) {
+  const [family, weight, original] = cardFonts[role];
+  const file = full ? original : role + '.woff2';
+  const pending = fontRequests.get(file);
+  if (pending) return pending;
+  const url = import.meta.env.BASE_URL + 'fonts/spire/' + file;
+  const face = new FontFace(family + (full ? 'Full' : ''), 'url("' + url + '")', {
+    weight,
+    unicodeRange: role === 'digits' ? 'U+0030-0039' : 'U+0-10FFFF',
   });
+  const request = face.load().then(font => { document.fonts.add(font); }).catch(error => {
+    fontRequests.delete(file);
+    throw error;
+  });
+  fontRequests.set(file, request);
+  return request;
 }
 
-const FONT = '"Segoe UI", "Microsoft YaHei", sans-serif';
-const RARITY_COLORS = { Common: '#c3c2b1', Uncommon: '#a2c3d6', Rare: '#edc273' };
+export function needsFullFont(role: keyof typeof glyphs, text: string) {
+  return Array.from(text).some(char => !glyphs[role].includes(char) && !/\s/.test(char));
+}
+
+export function loadSpireFonts(fullTitle: boolean, fullBody: boolean) {
+  const requests = [loadFont('title'), loadFont('body'), loadFont('type'), loadFont('digits')];
+  if (fullTitle) requests.push(loadFont('title', true));
+  if (fullBody) requests.push(loadFont('body', true));
+  return Promise.all(requests);
+}
+
+function cardFont(role: keyof typeof cardFonts, size: number) {
+  const [family, weight] = cardFonts[role];
+  const fallback = role === 'type' || role === 'digits' ? 'serif' : 'sans-serif';
+  const stack = role === 'digits' ? 'SpireDigits, SpireTitle, SpireTitleFull' : 'SpireDigits, ' + family + ', ' + family + 'Full';
+  return weight + ' ' + size + 'px ' + stack + ', ' + fallback;
+}
+
+// Canvas middle uses the font metrics, which differ for Chinese glyphs and serif digits.
+function centeredBaseline(ctx: CanvasRenderingContext2D, value: string, center: number) {
+  const metrics = ctx.measureText(value);
+  return center + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+}
 
 function drawText(
   ctx: CanvasRenderingContext2D, value: string, x: number, y: number,
-  width: number, size: number, color: string, stroke = false,
+  width: number, size: number, color: string, role: keyof typeof cardFonts, first = false,
 ) {
-  ctx.font = '700 ' + size + 'px ' + FONT;
+  ctx.save();
+  ctx.font = cardFont(role, size);
+  y = centeredBaseline(ctx, value, y);
   ctx.fillStyle = color;
-  if (stroke) {
-    ctx.strokeStyle = '#1a1514';
-    ctx.lineWidth = 4;
-    ctx.lineJoin = 'round';
-    ctx.strokeText(value, x, y, width);
+  const cost = role === 'digits';
+  ctx.strokeStyle = first ? (cost ? '#302b24' : '#494640') : '#1a1514';
+  ctx.lineWidth = first ? (cost ? 6 : 4) : (cost ? 9 : 7);
+  ctx.lineJoin = 'round';
+  if (first) {
+    ctx.shadowColor = cost ? 'rgba(0,0,0,0.58)' : 'rgba(0,0,0,0.45)';
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = cost ? 2 : 2.5;
+    ctx.shadowBlur = 0;
   }
+  if (!first) {
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowOffsetY = 4;
+    ctx.shadowBlur = 4;
+  }
+  ctx.strokeText(value, x, y, width);
+  ctx.shadowColor = 'transparent';
   ctx.fillText(value, x, y, width);
+  ctx.restore();
 }
 
-function drawDescription(ctx: CanvasRenderingContext2D, value: string, x: number, y: number, width: number, height: number) {
-  let size = 29;
+function drawDescription(ctx: CanvasRenderingContext2D, value: string, body: SpireLayout['body'], first: boolean) {
+  const { scale, minSize, lineHeight } = body;
+  ctx.scale(scale, scale);
+  const x = body.x / scale;
+  const width = body.width / scale;
+  const height = body.height / scale;
+  let size = body.size;
   let lines: string[] = [];
-  for (; size >= 12; size--) {
-    ctx.font = size + 'px ' + FONT;
+  for (; size >= minSize; size--) {
+    ctx.font = cardFont('body', size);
     lines = value.split('\n').flatMap((paragraph) => {
       const wrapped: string[] = [];
       let line = '';
@@ -97,15 +157,32 @@ function drawDescription(ctx: CanvasRenderingContext2D, value: string, x: number
       }
       return [...wrapped, line.trimEnd()];
     });
-    if (lines.length * size * 1.35 <= height) break;
+    if (lines.length * size * lineHeight <= height || size === minSize) break;
   }
-  const step = Math.min(size * 1.35, height / Math.max(1, lines.length));
+  const y = centeredBaseline(ctx, '国Ag', body.y / scale);
+  const step = Math.min(size * lineHeight, height / Math.max(1, lines.length));
   ctx.fillStyle = '#fff4dd';
-  lines.forEach((line, index) => ctx.fillText(line, x, y + (index - (lines.length - 1) / 2) * step, width));
+  if (first) {
+    ctx.strokeStyle = '#392823';
+    ctx.lineWidth = 1.5;
+    ctx.lineJoin = 'round';
+    ctx.shadowOffsetX = 1;
+    ctx.shadowOffsetY = 1;
+    ctx.shadowBlur = 0;
+  }
+  lines.forEach((line, index) => {
+    const baseline = y + (index - (lines.length - 1) / 2) * step;
+    if (first) {
+      ctx.shadowColor = 'rgba(0,0,0,0.32)';
+      ctx.strokeText(line, x, baseline, width);
+      ctx.shadowColor = 'transparent';
+    }
+    ctx.fillText(line, x, baseline, width);
+  });
 }
 
-function drawArt(ctx: CanvasRenderingContext2D, image: HTMLImageElement | undefined, box: number[], color: string) {
-  const [x, y, width, height] = box;
+function drawArt(ctx: CanvasRenderingContext2D, image: HTMLImageElement | undefined, box: SpireLayout['art'], color: string) {
+  const { x, y, width, height } = box;
   if (image) {
     const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
     const sourceWidth = width / scale;
@@ -124,15 +201,14 @@ function drawArt(ctx: CanvasRenderingContext2D, image: HTMLImageElement | undefi
 export function paintSpireCard(
   canvas: HTMLCanvasElement, card: SpireCard, art: HTMLImageElement | undefined,
   images?: Partial<Record<PartRole, HTMLImageElement>>,
+  typeLabel = TYPES[card.type],
 ) {
-  const first = !!images && card.edition === '1';
-  const width = first ? 512 : 750;
-  const height = first ? 512 : 960;
+  const first = card.edition === '1';
+  const { width, height, art: artBox, title, cost, type, body } = spireLayouts[card.edition];
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d')!;
   const color = CLASSES[card.character].color;
-  const trim = RARITY_COLORS[card.rarity];
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -141,54 +217,28 @@ export function paintSpireCard(
       const image = images[role];
       if (image) ctx.drawImage(image, 0, offsetY, width, height);
     };
-    if (first) {
-      drawLayer('background');
-      drawArt(ctx, art, [133, 94, 244, 183], color);
-    } else {
-      drawArt(ctx, art, [132, 145, 488, 370], color);
-      drawLayer('background');
-    }
+    if (first) drawLayer('background');
+    drawArt(ctx, art, artBox, color);
+    if (!first) drawLayer('background');
     drawLayer('frame');
-    drawLayer('banner', first ? 7 : 0);
+    drawLayer('banner');
     drawLayer('type');
-    drawLayer('orb', first ? 4 : 0);
-    const positions = first
-      ? { title: 64, cost: [105, 60], type: 288, text: 364, width: 215, height: 94, scale: 0.57 }
-      : { title: 110, cost: [87, 93], type: 580, text: 730, width: 430, height: 220, scale: 1 };
-    const { title, cost, type, text, scale } = positions;
-    drawText(ctx, card.title, width / 2, title, positions.width, 43 * scale, '#fff4dd', true);
-    drawText(ctx, card.cost, cost[0], cost[1], 68 * scale, 52 * scale, '#fff4dd', true);
-    drawText(ctx, TYPES[card.type], width / 2, type, 175 * scale, 24 * scale, '#fff4dd', true);
+    drawLayer('orb');
+    drawText(ctx, card.title, title.x, title.y, title.width, title.size, '#fff4dd', 'title', first);
+    drawText(ctx, card.cost, cost.x, cost.y, cost.width, cost.size, '#fff4dd', 'digits', first);
+    ctx.font = cardFont('type', type.size);
+    ctx.fillStyle = type.color;
+    ctx.fillText(typeLabel, type.x, centeredBaseline(ctx, typeLabel, type.y), type.width);
     ctx.save();
-    if (first) ctx.scale(scale, scale);
-    drawDescription(ctx, card.description, width / 2 / scale, text / scale,
-      positions.width / scale, positions.height / scale);
+    drawDescription(ctx, card.description, body, first);
     ctx.restore();
     return;
   }
 
-  const body = ctx.createLinearGradient(0, 40, 0, 912);
-  body.addColorStop(0, color);
-  body.addColorStop(0.62, '#2b2429');
-  body.addColorStop(1, '#171319');
-  ctx.beginPath();
-  ctx.roundRect(38, 30, 674, 900, 48);
-  ctx.fillStyle = body;
-  ctx.fill();
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = trim;
-  ctx.stroke();
-  drawArt(ctx, art, [73, 170, 604, 413], color);
-  ctx.strokeStyle = trim;
-  ctx.lineWidth = 2;
-  ctx.strokeRect(73, 170, 604, 413);
-  ctx.fillStyle = '#19151a';
-  ctx.beginPath();
-  ctx.arc(123, 106, 41, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  drawText(ctx, card.cost, 123, 106, 58, 42, '#fff4dd');
-  drawText(ctx, card.title, 409, 106, 440, 52, '#fff4dd');
-  drawText(ctx, TYPES[card.type] + '  ·  ' + RARITIES[card.rarity], 375, 638, 500, 27, trim);
-  drawDescription(ctx, card.description, 375, 762, 506, 190);
+  // Keep the original artwork uncropped while layers load or are disabled.
+  if (art) {
+    canvas.width = art.naturalWidth;
+    canvas.height = art.naturalHeight;
+    ctx.drawImage(art, 0, 0);
+  }
 }

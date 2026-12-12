@@ -1,10 +1,10 @@
 import { DEFAULT_SURFACE_FINISH, type SurfaceFinishParameters } from '../shaders/surfaceFinish';
 import { COMMON_CARD, ULTRARARE_CARD, type CardAssets } from './cardAssets';
 
-export type PresetId = 'normal' | 'holo' | 'maskedHolo' | 'ultimate';
+export type PresetId = 'normal' | 'holo' | 'maskedHolo' | 'ultimate' | 'starlight' | 'gilded' | 'tide';
 
 export type PresetUniforms = {
-  /** Shader branch: 0=Normal, 1=Holo Foil (full), 2=Masked Holo, 3=Ultimate. */
+  /** Shader branch: 0=Normal, 1=Holo Foil (full), 2=Masked Holo, 3=Ultimate, 4–6=procedural finishes. */
   mode: number;
   /** Overall foil intensity (0..~1.4). */
   holoStrength: number;
@@ -88,6 +88,33 @@ export const PRESETS: Record<PresetId, Preset> = {
     },
     sparkles: true,
   },
+  starlight: {
+    id: 'starlight',
+    finish: { ...DEFAULT_SURFACE_FINISH },
+    label: '星河碎闪',
+    short: '蓝紫星尘间，四芒星随卡片倾斜依次亮起。',
+    card: COMMON_CARD,
+    uniforms: { mode: 4, holoStrength: 1, shimmerSpeed: 1, rainbowScale: 0, glintStrength: 0 },
+    sparkles: false,
+  },
+  gilded: {
+    id: 'gilded',
+    finish: { ...DEFAULT_SURFACE_FINISH },
+    label: '流金箔',
+    short: '细碎金箔在斜向扫光下逐片闪亮。',
+    card: COMMON_CARD,
+    uniforms: { mode: 5, holoStrength: 1, shimmerSpeed: 1, rainbowScale: 0, glintStrength: 0 },
+    sparkles: false,
+  },
+  tide: {
+    id: 'tide',
+    finish: { ...DEFAULT_SURFACE_FINISH },
+    label: '碧海波光',
+    short: '青蓝水纹缓缓交汇，泛起细亮的波光。',
+    card: COMMON_CARD,
+    uniforms: { mode: 6, holoStrength: 1, shimmerSpeed: 1, rainbowScale: 0, glintStrength: 0 },
+    sparkles: false,
+  },
 };
 
 export const PRESET_ORDER: PresetId[] = [
@@ -95,5 +122,8 @@ export const PRESET_ORDER: PresetId[] = [
   'holo',
   'maskedHolo',
   'ultimate',
+  'starlight',
+  'gilded',
+  'tide',
 ];
 

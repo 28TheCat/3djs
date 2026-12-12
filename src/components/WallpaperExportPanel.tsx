@@ -1,8 +1,12 @@
+import LightingControls from './LightingControls';
+import { GifButton } from './CardGif';
+import { useLocale } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { PRESET_ORDER, PRESETS, type PresetId } from '../data/cardPresets';
 import { Slider, type IntensitySettings } from './ControlsPanel';
 
 type WallpaperExportPanelProps = {
+  toolsRef: React.Ref<HTMLDivElement>;
   cardScale: number;
   onScaleChange: (scale: number) => void;
   cornerRadius: number;
@@ -23,6 +27,7 @@ type WallpaperExportPanelProps = {
 };
 
 export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
+  const { t } = useLocale();
   const [presetMenuOpen, setPresetMenuOpen] = useState(false);
   const [activePresetIndex, setActivePresetIndex] = useState(PRESET_ORDER.indexOf(props.presetId));
   const presetMenuRef = useRef<HTMLDivElement>(null);
@@ -64,11 +69,12 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
   return (
     <aside className="wallpaper-export studio-panel" aria-labelledby="wallpaper-export-title">
       <button type="button" className="controls__btn controls__btn--ghost" onClick={props.onBack}>
-        ← 返回编辑
+        {t('← 返回编辑')}
       </button>
-      <h1 id="wallpaper-export-title">导出 Windows 壁纸</h1>
+      <h1 id="wallpaper-export-title">{t('导出 Windows 壁纸')}</h1>
+      <div className="stage-controls" ref={props.toolsRef} />
       <Slider
-        label="卡片大小"
+        label={t('卡片大小')}
         min={0.4}
         max={1.2}
         step={0.05}
@@ -76,53 +82,55 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
         displayValue={Math.round(props.cardScale * 100) + '%'}
         onChange={props.onScaleChange}
       />
-      <Slider label="圆角" min={0} max={0.2} step={0.01}
+      <Slider label={t('圆角')} min={0} max={0.2} step={0.01}
         value={props.cornerRadius} displayValue={Math.round(props.cornerRadius * 100) + '%'}
         onChange={props.onCornerRadiusChange} />
       <div className="wallpaper-export__field wallpaper-export__select-field" ref={presetMenuRef}>
-        卡面效果
+        {t('卡面效果')}
         <button type="button" className="wallpaper-export__select-trigger" aria-haspopup="listbox"
           aria-expanded={presetMenuOpen} onClick={() => {
             setActivePresetIndex(selectedPresetIndex);
             setPresetMenuOpen((open) => !open);
           }} onKeyDown={handlePresetKeyDown}>
-          <span>{PRESETS[props.presetId].label}</span><span className="wallpaper-export__select-chevron" aria-hidden="true" />
+          <span>{t(PRESETS[props.presetId].label)}</span><span className="wallpaper-export__select-chevron" aria-hidden="true" />
         </button>
-        {presetMenuOpen && <div className="wallpaper-export__options" role="listbox" aria-label="卡面效果">
+        {presetMenuOpen && <div className="wallpaper-export__options" role="listbox" aria-label={t('卡面效果')}>
           {PRESET_ORDER.map((id, index) => <button type="button" role="option" aria-selected={id === props.presetId}
             className={'wallpaper-export__option' + (index === activePresetIndex ? ' is-active' : '')}
             key={id} onMouseEnter={() => setActivePresetIndex(index)} onClick={() => {
               props.onPresetChange(id);
               setActivePresetIndex(index);
               setPresetMenuOpen(false);
-            }}>{PRESETS[id].label}</button>)}
+            }}>{t(PRESETS[id].label)}</button>)}
         </div>}
       </div>
+      <LightingControls value={props.intensity} onChange={patch => props.onIntensityChange({ ...props.intensity, ...patch })} />
       {props.presetId !== 'normal' && (
         <>
-          <Slider label="镭射强度" min={0} max={2} step={0.05} value={props.intensity.foilScale}
+          <Slider label={t('镭射强度')} min={0} max={2} step={0.05} value={props.intensity.foilScale}
             onChange={(foilScale) => props.onIntensityChange({ ...props.intensity, foilScale })} />
-          <Slider label="流光速度" min={0} max={2} step={0.05} value={props.intensity.speedScale}
+          <Slider label={t('流光速度')} min={0} max={2} step={0.05} value={props.intensity.speedScale}
             onChange={(speedScale) => props.onIntensityChange({ ...props.intensity, speedScale })} />
         </>
       )}
       <label className="wallpaper-export__field">
-        初始卡面
+        {t('初始卡面')}
         <select value={props.flipped ? 'back' : 'front'} onChange={props.onFlip}>
-          <option value="front">正面</option>
-          <option value="back">背面</option>
+          <option value="front">{t('正面')}</option>
+          <option value="back">{t('背面')}</option>
         </select>
       </label>
       <label className="wallpaper-export__check">
         <input type="checkbox" checked={props.idleMotion}
           onChange={(event) => props.onIdleMotionChange(event.currentTarget.checked)} />
-        待机漂浮和摇晃
+        {t('待机漂浮和摇晃')}
       </label>
       {props.aspectWarning && <p className="controls__hint controls__hint--warning">{props.aspectWarning}</p>}
       <button type="button" className="controls__btn controls__btn--primary" onClick={props.onExport} disabled={props.exporting}>
-        {props.exporting ? '正在打包…' : '下载壁纸 ZIP'}
+        {props.exporting ? t('正在打包…') : t('下载壁纸 ZIP')}
       </button>
-      <p className="controls__hint" role="status">{props.status || '解压后，将 index.html 导入壁纸软件。'}</p>
+      <GifButton />
+      <p className="controls__hint" role="status">{t(props.status) || t('解压后，将 index.html 导入壁纸软件。')}</p>
     </aside>
   );
 }

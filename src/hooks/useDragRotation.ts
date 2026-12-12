@@ -23,6 +23,7 @@ export type DragRotationHandle = {
   /** True while a pointer is captured and dragging. */
   isDragging: { current: boolean };
   isHovering: { current: boolean };
+  pointer: THREE.Vector2;
 };
 
 /**
@@ -41,6 +42,7 @@ export function useDragRotation({
   const targetY = useRef(0);
   const isDragging = useRef(false);
   const isHovering = useRef(false);
+  const pointer = useRef(new THREE.Vector2());
 
   useEffect(() => {
     const host = hostRef.current;
@@ -85,8 +87,7 @@ export function useDragRotation({
         if (!rect.width || !rect.height) return;
         const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        targetX.current = THREE.MathUtils.clamp(y, -1, 1) * maxX;
-        targetY.current = THREE.MathUtils.clamp(x, -1, 1) * maxY;
+        pointer.current.set(x, -y);
         isHovering.current = true;
         return;
       }
@@ -132,6 +133,8 @@ export function useDragRotation({
     };
 
     host.style.cursor = mouseHover ? '' : 'grab';
+    const blur = () => { isHovering.current = false; };
+    window.addEventListener('blur', blur);
     host.addEventListener('pointerdown', handleDown);
     host.addEventListener('pointermove', handleMove);
     host.addEventListener('pointerleave', handleLeave);
@@ -141,6 +144,7 @@ export function useDragRotation({
     host.addEventListener('lostpointercapture', handleUp);
 
     return () => {
+      window.removeEventListener('blur', blur);
       host.removeEventListener('pointerdown', handleDown);
       host.removeEventListener('pointermove', handleMove);
       host.removeEventListener('pointerleave', handleLeave);
@@ -154,5 +158,5 @@ export function useDragRotation({
     };
   }, [hostRef, mouseHover, onTouchTap, sensitivity, maxX, maxY]);
 
-  return { targetX, targetY, isDragging, isHovering };
+  return { targetX, targetY, isDragging, isHovering, pointer: pointer.current };
 }

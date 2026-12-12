@@ -1,3 +1,4 @@
+import { spireFiles } from './spireFiles.mjs';
 import { build, defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -31,8 +32,9 @@ function wallpaperBundle(): Plugin {
 }
 
 export default defineConfig({
-  // Served from https://<user>.github.io/card-renderer/ on GitHub Pages.
-  base: '/card-renderer/',
+  // Served from https://28thecat.github.io/3djs/ on GitHub Pages.
+  base: '/3djs/',
+  define: { __SPIRE_FILES__: JSON.stringify(spireFiles) },
   plugins: [react(), wallpaperBundle()],
   server: {
     host: true,

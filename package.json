@@ -12,12 +12,16 @@
   "dependencies": {
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
+    "d3-contour": "^4.0.3",
     "fflate": "^0.8.3",
+    "gifenc": "^1.0.3",
+    "lucide-react": "^1.91.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "three": "^0.184.0"
   },
   "devDependencies": {
+    "@types/d3-contour": "^3.0.6",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.184.1",

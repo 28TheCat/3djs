@@ -1,6 +1,8 @@
 import { Suspense, useLayoutEffect } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
-import { ContactShadows, Environment, Sparkles } from '@react-three/drei';
+import PreviewCanvas from './PreviewCanvas';
+import { useThree } from '@react-three/fiber';
+import { ContactShadows, Environment, Sparkles, useProgress } from '@react-three/drei';
+import { useLocale } from '../i18n';
 import Card3D from './Card3D';
 import ExteriorBackdrop from './ExteriorBackdrop';
 import SceneLoader from './SceneLoader';
@@ -8,61 +10,36 @@ import type { DragRotationHandle } from '../hooks/useDragRotation';
 import type { Preset } from '../data/cardPresets';
 import type { IntensitySettings } from './ControlsPanel';
 import type { CardSize } from '../data/cardSize';
-import { MathUtils, PerspectiveCamera, Vector2 } from 'three';
+import { MathUtils, PerspectiveCamera } from 'three';
+import FlatStand from './FlatStand';
+import type { StandStyle } from '../data/standStyles';
+import CardStand, { standDimensions } from './CardStand';
 
-const PEDESTAL_HEIGHT = 0.24;
-const CARD_CLEARANCE = 0.065;
-const PEDESTAL_PROFILE = [
-  [0, -1], [0.87, -1], [1, -0.82], [1, -0.62],
-  [0.96, -0.57], [0.96, -0.5], [0.99, -0.45], [0.98, -0.18],
-  [0.89, 0], [0, 0],
-].map(([radius, y]) => new Vector2(radius, y));
-
-function getPedestalRadius(width: number, height: number) {
-  return Math.max(width * 0.66, height * 0.35);
-}
-
-function FitCamera({ width, height, exterior }: CardSize & { exterior: boolean }) {
+function FitCamera({ width, height, exterior, stand }: CardSize & { exterior: boolean; stand?: StandStyle }) {
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   useLayoutEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const aspect = size.width / Math.max(size.height, 1);
     const halfFov = MathUtils.degToRad(camera.fov / 2);
-    const radius = exterior ? getPedestalRadius(width, height) : 0;
-    const pedestalDrop = exterior ? CARD_CLEARANCE + PEDESTAL_HEIGHT : 0;
-    const halfWidth = Math.max(width / 2, radius) + 0.12;
+    const base = standDimensions({ width, height });
+    const solid = stand === 'solid';
+    const flat = stand && stand !== 'none' && !solid;
+    const radius = solid ? base.radius : 0;
+    const pedestalDrop = solid ? base.drop : flat ? 0.22 : 0;
+    const halfWidth = Math.max(width * (flat ? 0.62 : 0.5), radius) + 0.12;
     const halfHeight = (height + pedestalDrop) / 2 + 0.08;
     const requiredHalfHeight = Math.max(halfHeight, halfWidth / Math.max(aspect, 0.01));
     const distance = Math.max(3.2, requiredHalfHeight / Math.tan(halfFov) + radius * 0.75);
-    const centerY = -pedestalDrop / 2;
-    camera.position.set(0, centerY + (exterior ? distance * 0.16 : 0), distance);
+    // Keep the base near the same screen position as the card floats higher.
+    // Keep a fixed lower resting position with room above for the flip.
+    const offset = flat ? Math.min(height * 0.095, 0.14) : 0;
+    const centerY = offset - pedestalDrop / 2 - (solid ? base.gap * 0.25 : 0);
+    camera.position.set(0, centerY + (exterior ? distance * 0.16 : solid ? distance * 0.05 : 0), distance);
     camera.lookAt(0, centerY, 0);
     camera.updateMatrixWorld();
-  }, [camera, size.width, size.height, width, height, exterior]);
+  }, [camera, size.width, size.height, width, height, exterior, stand]);
   return null;
-}
-
-function StonePedestal({ width, height }: CardSize) {
-  const radius = getPedestalRadius(width, height);
-  const top = -height / 2 - CARD_CLEARANCE;
-  return (
-    <>
-      <mesh position={[0, top, 0]} scale={[radius, PEDESTAL_HEIGHT, radius * 0.65]}>
-        <latheGeometry args={[PEDESTAL_PROFILE, 24]} />
-        <meshStandardMaterial color="#5b4c4b" roughness={0.91} />
-      </mesh>
-      <ContactShadows
-        position={[0, top + 0.003, 0]}
-        width={radius * 1.65}
-        height={radius * 1.03}
-        opacity={0.68}
-        blur={2.5}
-        far={height + CARD_CLEARANCE}
-        resolution={256}
-      />
-    </>
-  );
 }
 
 type CardViewerProps = {
@@ -71,12 +48,15 @@ type CardViewerProps = {
   drag: DragRotationHandle;
   preset: Preset;
   intensity: IntensitySettings;
-  frontUrl: string;
+  frontUrl: string | import('three').CanvasTexture;
   backUrl: string;
+  backWidthScale?: number;
   cardSize: CardSize;
   cornerRadius: number;
   exterior: boolean;
+  stand?: StandStyle;
   wallpaperIdleMotion?: boolean;
+  loadingLabel?: string;
 };
 
 export default function CardViewer({
@@ -87,17 +67,21 @@ export default function CardViewer({
   intensity,
   frontUrl,
   backUrl,
+  backWidthScale,
   cardSize,
   cornerRadius,
   exterior,
+  stand,
   wallpaperIdleMotion,
+  loadingLabel,
 }: CardViewerProps) {
+  const active = useProgress((state) => state.active);
+  const { t } = useLocale();
   return (
     <>
       {exterior && <ExteriorBackdrop />}
-      <Canvas
+      <PreviewCanvas
         shadows
-        dpr={[1, 2]}
         gl={{
           antialias: true,
           alpha: true,
@@ -105,7 +89,7 @@ export default function CardViewer({
         }}
         camera={{ position: [0, 0, 3.2], fov: 32, near: 0.1, far: 50 }}
       >
-        <FitCamera {...cardSize} exterior={exterior} />
+        <FitCamera {...cardSize} exterior={exterior} stand={stand} />
         <ambientLight intensity={0.48} />
         <directionalLight
           position={[2.8, 3.2, 4]}
@@ -129,7 +113,12 @@ export default function CardViewer({
         />
 
         <Suspense fallback={null}>
-          <Environment preset="studio" environmentIntensity={0.45} />
+          {stand === 'solid' && typeof frontUrl === 'string' && (
+            <Environment
+              files={import.meta.env.BASE_URL + 'hdri/studio_small_03_1k.hdr'}
+              environmentIntensity={0.45}
+            />
+          )}
           <Card3D
             flipped={flipped}
             onRequestFlip={onRequestFlip}
@@ -138,13 +127,17 @@ export default function CardViewer({
             intensity={intensity}
             frontUrl={frontUrl}
             backUrl={backUrl}
+            backWidthScale={backWidthScale}
             cardSize={cardSize}
             cornerRadius={cornerRadius}
             wallpaperIdleMotion={wallpaperIdleMotion}
           />
         </Suspense>
 
-        {exterior ? <StonePedestal {...cardSize} /> : <ContactShadows
+        {stand === 'solid' ? <CardStand size={cardSize} exterior={exterior} />
+          : stand === 'none' ? null
+          : stand ? <FlatStand style={stand} size={cardSize} exterior={exterior} />
+          : <ContactShadows
           position={[0, -0.92, 0]}
           opacity={0.72}
           scale={4}
@@ -153,8 +146,8 @@ export default function CardViewer({
           resolution={1024}
           color="#000000"
         />}
-      </Canvas>
-      <SceneLoader />
+      </PreviewCanvas>
+      <SceneLoader active={active || !!loadingLabel} label={loadingLabel ?? t('正在加载卡牌')} />
     </>
   );
 }

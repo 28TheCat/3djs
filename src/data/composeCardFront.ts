@@ -1,24 +1,13 @@
+import { loadImage } from '../utils/imageIO';
 import {
   CARD_LAYERS, DEFAULT_LAYER, DEFAULT_PLACEMENT,
   type CardLayer, type LayerPlacement, type TemplateSettings,
 } from './cardTemplate';
 
-async function loadImage(url: string) {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
-  return image;
-}
-
 async function loadLayer(layer: CardLayer, defaultUrl?: string) {
   if (layer.hidden) return undefined;
-  if (layer.source === 'default') return defaultUrl ? { ...layer, image: await loadImage(defaultUrl) } : undefined;
-  const url = URL.createObjectURL(layer.source);
-  try {
-    return { ...layer, image: await loadImage(url) };
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  const source = layer.source === 'default' ? defaultUrl : layer.source;
+  return source ? { ...layer, image: await loadImage(source) } : undefined;
 }
 
 function drawLayer(

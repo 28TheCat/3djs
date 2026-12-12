@@ -1,3 +1,5 @@
+import { downloadBlob } from '../utils/download';
+import { readDataUrl } from '../utils/imageIO';
 import { strToU8, zipSync } from 'fflate';
 import runtime from 'virtual:wallpaper-runtime';
 import type { WallpaperConfig } from './config';
@@ -6,16 +8,10 @@ async function embedImage(url: string): Promise<string> {
   if (url.startsWith('data:')) return url;
   const response = await fetch(url);
   if (!response.ok) throw new Error('无法读取卡图');
-  const image = await response.blob();
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(image);
-  });
+  return readDataUrl(await response.blob());
 }
 
-export async function exportWallpaper(config: WallpaperConfig) {
+export async function exportWallpaper(config: WallpaperConfig, locale: 'zh-CN' | 'en', t: (key: string) => string) {
   const [front, back, mask] = await Promise.all([
     embedImage(config.front),
     embedImage(config.back),
@@ -23,11 +19,11 @@ export async function exportWallpaper(config: WallpaperConfig) {
   ]);
   const json = JSON.stringify({ ...config, front, back, mask }).replace(/</g, '\\u003c');
   const html = `<!doctype html>
-<html lang="zh-CN">
+<html lang="${locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>互动卡牌壁纸</title>
+<title>${t('互动卡牌壁纸')}</title>
 <style>
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
   body { background: radial-gradient(ellipse at 62% 43%, #263761, #111b33 51%, #070c18 100%); }
@@ -46,19 +42,12 @@ export async function exportWallpaper(config: WallpaperConfig) {
 </html>`;
   const archive = zipSync({
     'index.html': strToU8(html),
-    '导入说明.txt': strToU8(
-      '解压 ZIP 后，用浏览器打开 index.html 可以预览。\r\n' +
-      'Wallpaper Engine：在壁纸编辑器中创建壁纸，选择解压后的 index.html，再应用壁纸。\r\n' +
-      'Lively Wallpaper：添加壁纸时选择 index.html，根据需要开启鼠标交互。\r\n' +
-      '鼠标移动使卡片倾斜，点击卡片翻面。壁纸宿主需要转发鼠标事件。\r\n',
+    [t('导入说明.txt')]: strToU8(
+      t('解压 ZIP 后，用浏览器打开 index.html 可以预览。') + '\r\n' +
+      t('Wallpaper Engine：在壁纸编辑器中创建壁纸，选择解压后的 index.html，再应用壁纸。') + '\r\n' +
+      t('Lively Wallpaper：添加壁纸时选择 index.html，根据需要开启鼠标交互。') + '\r\n' +
+      t('鼠标移动使卡片倾斜，点击卡片翻面。壁纸宿主需要转发鼠标事件。') + '\r\n',
     ),
   });
-  const url = URL.createObjectURL(new Blob([new Uint8Array(archive)], { type: 'application/zip' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'Cardframe-Windows-Wallpaper.zip';
-  document.body.append(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  downloadBlob(new Blob([new Uint8Array(archive)], { type: 'application/zip' }), 'Cardframe-Windows-Wallpaper.zip');
 }

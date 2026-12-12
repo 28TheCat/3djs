@@ -1,3 +1,4 @@
+import { CardMotion } from '../utils/cardMotion';
 import * as THREE from 'three';
 import { buildCardGeometry } from '../utils/roundedCardGeometry';
 import { cardVertexShader } from '../shaders/cardVertex';
@@ -30,10 +31,15 @@ async function start() {
   const uniforms = {
     uFrontTex: { value: front },
     uBackTex: { value: back },
-    uBackUvScale: { value: new THREE.Vector2(...getCoverUvScale(cardWidth / cardHeight, backImage.width / backImage.height)) },
+    uBackUvScale: { value: config.stretchBack
+      ? new THREE.Vector2(1, 1)
+      : new THREE.Vector2(...getCoverUvScale(cardWidth / cardHeight, backImage.width / backImage.height)) },
     uCustomFaces: { value: new THREE.Vector2(Number(config.customFront), Number(config.customBack)) },
     uFoilMask: { value: mask },
     uTime: { value: 0 },
+    uRig: { value: config.lighting.id },
+    uKey: { value: new THREE.Vector3().fromArray(config.lighting.direction) },
+    uExposure: { value: config.exposure ?? 0 },
     uMode: { value: settings.mode },
     uHoloStrength: { value: settings.holoStrength * config.foilScale },
     uShimmerSpeed: { value: settings.shimmerSpeed * config.speedScale },
@@ -74,8 +80,7 @@ async function start() {
   let tiltY = 0;
   let hovering = false;
   let flipped = config.flipped;
-  let angle = flipped ? Math.PI : 0;
-  let yaw = 0;
+  const motion = new CardMotion(flipped);
   const canvas = renderer.domElement;
   canvas.addEventListener('pointermove', (event) => {
     const bounds = canvas.getBoundingClientRect();
@@ -87,8 +92,8 @@ async function start() {
     // Use the card's resting footprint so its tilt does not move the hover boundary.
     hovering = Math.abs(x) <= 1 && Math.abs(y) <= 1;
     if (!hovering) return;
-    tiltX = y * 0.4;
-    tiltY = x * 0.55;
+    tiltX = y * .29;
+    tiltY = x * .39;
   });
   canvas.addEventListener('pointerleave', () => { hovering = false; });
   window.addEventListener('blur', () => { hovering = false; });
@@ -107,16 +112,7 @@ async function start() {
     previous = now;
     uniforms.uTime.value += dt;
     const time = uniforms.uTime.value;
-    const ease = 1 - Math.exp(-8 * dt);
-    angle = THREE.MathUtils.lerp(angle, flipped ? Math.PI : 0, ease);
-    const idle = config.idleMotion && !hovering;
-    const targetPitch = hovering ? tiltX : idle ? Math.sin(time * 0.5) * 0.035 : 0;
-    const targetYaw = hovering ? tiltY : idle ? Math.sin(time * 0.4) * 0.05 : 0;
-    card.rotation.x = THREE.MathUtils.lerp(card.rotation.x, targetPitch, ease);
-    yaw = THREE.MathUtils.lerp(yaw, targetYaw, ease);
-    card.rotation.y = yaw + angle;
-    const targetHeight = idle ? Math.sin(time * 0.9) * 0.035 : 0;
-    card.position.y = THREE.MathUtils.lerp(card.position.y, targetHeight, ease);
+    motion.update(card, cardHeight, dt, time, flipped, hovering, tiltX, tiltY, config.idleMotion);
     renderer.render(scene, camera);
   });
 }

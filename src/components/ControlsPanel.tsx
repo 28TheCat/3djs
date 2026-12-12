@@ -1,17 +1,20 @@
+import type { Lighting } from '../data/lighting';
+import LightingControls from './LightingControls';
+import { GifButton } from './CardGif';
+import { useLocale } from '../i18n';
 import { useState } from 'react';
 import { type PresetId } from '../data/cardPresets';
 import CardTemplateControls from './CardTemplateControls';
 import SurfaceFinishControls from './SurfaceFinishControls';
 import type { TemplateSettings } from '../data/cardTemplate';
 
-export type IntensitySettings = {
+export type IntensitySettings = Lighting & {
   foilScale: number;
   speedScale: number;
 };
 
 type ControlsPanelProps = {
-  flipped: boolean;
-  onFlip: () => void;
+  toolsRef: React.Ref<HTMLDivElement>;
   presetId: PresetId;
   onPresetChange: (id: PresetId) => void;
   intensity: IntensitySettings;
@@ -29,6 +32,7 @@ type ControlsPanelProps = {
   onResetBack: () => void;
   onOpenExport: () => void;
   onBack: () => void;
+  onOpenLayers: () => void;
   status: string;
   cardScale: number;
   onCardScaleChange: (scale: number) => void;
@@ -42,8 +46,7 @@ type ControlsPanelProps = {
 };
 
 export default function ControlsPanel({
-  flipped,
-  onFlip,
+  toolsRef,
   presetId,
   onPresetChange,
   intensity,
@@ -61,6 +64,7 @@ export default function ControlsPanel({
   onResetBack,
   onOpenExport,
   onBack,
+  onOpenLayers,
   status,
   cardScale,
   onCardScaleChange,
@@ -72,18 +76,24 @@ export default function ControlsPanel({
   onApplyTemplate,
   onResetTemplate,
 }: ControlsPanelProps) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
-  const [templateOpen, setTemplateOpen] = useState(true);
+  const [templateOpen, setTemplateOpen] = useState(false);
 
   return (
     <div className="controls card-controls studio-panel">
       <div className="card-edit-heading">
         <button type="button" className="controls__btn controls__btn--ghost" onClick={onBack}>
-          ← 返回展示
+          {t('← 返回展示')}
         </button>
-        <h1>卡片编辑</h1>
+        <h1>{t('卡片编辑')}</h1>
       </div>
+      <div className="stage-controls" ref={toolsRef} />
+      <button type="button" className="controls__btn controls__btn--primary" onClick={onOpenLayers}>
+        {t('多图层制卡')}
+      </button>
       <div className="card-controls__toolbar">
+        <LightingControls value={intensity} onChange={patch => onIntensityChange({ ...intensity, ...patch })} />
         <SurfaceFinishControls kind="card" presetId={presetId} onPresetChange={onPresetChange} intensity={intensity} onIntensityChange={onIntensityChange} />
 
         <div className="controls__row">
@@ -91,21 +101,21 @@ export default function ControlsPanel({
             <select
               value={cardChoice}
               onChange={(event) => onCardChoiceChange(event.target.value)}
-              aria-label="选择卡片"
+              aria-label={t('选择卡片')}
             >
-              <option value="ember">余烬回响</option>
-              <option value="isaac">以撒卡牌（隐者）</option>
-              <option value="common">普通卡</option>
-              <option value="rare">稀有卡</option>
-              {hasCustomCard && <option value="custom">自定义卡面</option>}
+              <option value="ember">{t('余烬回响')}</option>
+              <option value="isaac">{t('以撒卡牌（隐者）')}</option>
+              <option value="common">{t('普通卡')}</option>
+              <option value="rare">{t('稀有卡')}</option>
+              {hasCustomCard && <option value="custom">{t('自定义卡面')}</option>}
             </select>
           </label>
           <label className="controls__btn controls__btn--ghost card-controls__upload">
-            上传正面
+            {t('上传正面')}
             <input
               type="file"
               accept="image/*"
-              aria-label="上传自定义卡面"
+              aria-label={t('上传自定义卡面')}
               onChange={(event) => {
                 const file = event.currentTarget.files?.[0];
                 if (file) onCustomCard(file);
@@ -115,14 +125,14 @@ export default function ControlsPanel({
           </label>
           {frontSource && (
             <button type="button" className="controls__btn controls__btn--ghost"
-              onClick={() => onOpenCrop('front')}>裁剪正面</button>
+              onClick={() => onOpenCrop('front')}>{t('裁剪正面')}</button>
           )}
           <label className="controls__btn controls__btn--ghost card-controls__upload">
-            上传背面
+            {t('上传背面')}
             <input
               type="file"
               accept="image/*"
-              aria-label="上传自定义背面"
+              aria-label={t('上传自定义背面')}
               onChange={(event) => {
                 const file = event.currentTarget.files?.[0];
                 if (file) onCustomBack(file);
@@ -132,22 +142,22 @@ export default function ControlsPanel({
           </label>
           {backSource && (
             <button type="button" className="controls__btn controls__btn--ghost"
-              onClick={() => onOpenCrop('back')}>裁剪背面</button>
+              onClick={() => onOpenCrop('back')}>{t('裁剪背面')}</button>
           )}
           {hasCustomBack && (
             <button type="button" className="controls__btn controls__btn--ghost" onClick={onResetBack}>
-              恢复默认背面
+              {t('恢复默认背面')}
             </button>
           )}
           <button type="button" className="controls__btn controls__btn--ghost"
             aria-expanded={templateOpen} aria-controls="card-template-settings"
             onClick={() => setTemplateOpen((value) => !value)}>
-            卡片模板
+            {t('快速套框')}
           </button>
         </div>
         <div className="card-controls__size">
           <Slider
-            label="卡片大小"
+            label={t('卡片大小')}
             min={0.4}
             max={1.2}
             step={0.05}
@@ -156,7 +166,7 @@ export default function ControlsPanel({
             onChange={onCardScaleChange}
           />
           <Slider
-            label="圆角"
+            label={t('圆角')}
             min={0}
             max={0.2}
             step={0.01}
@@ -173,18 +183,7 @@ export default function ControlsPanel({
             aria-expanded={open}
             aria-controls="card-effect-sliders"
           >
-            {open ? '收起效果设置' : '调整效果'}
-          </button>
-          <button
-            type="button"
-            className="controls__btn controls__btn--primary"
-            onClick={onFlip}
-            aria-label={flipped ? '显示正面' : '翻转卡片'}
-          >
-            <span className="controls__btn-icon" aria-hidden>
-              {flipped ? '\u21BB' : '\u21BA'}
-            </span>
-            <span>{flipped ? '显示正面' : '翻转卡片'}</span>
+            {open ? t('收起效果设置') : t('调整效果')}
           </button>
         </div>
         <div className="controls__row">
@@ -193,8 +192,11 @@ export default function ControlsPanel({
             className="controls__btn controls__btn--ghost"
             onClick={onOpenExport}
           >
-            导出壁纸 →
+            {t('导出壁纸 →')}
           </button>
+        </div>
+        <div className="controls__row">
+          <GifButton />
         </div>
       </div>
       <div id="card-template-settings" hidden={!templateOpen}>
@@ -207,7 +209,7 @@ export default function ControlsPanel({
           {aspectWarning}
         </p>
       )}
-      {status && <p className="controls__hint" role="status">{status}</p>}
+      {status && <p className="controls__hint" role="status">{t(status)}</p>}
     </div>
   );
 }

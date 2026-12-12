@@ -1,6 +1,7 @@
 export type CardAssets = {
   /** Path to the front-face texture. */
   front: string;
+  frontAspect: number;
   /** Path to the back-face texture. */
   back: string;
   /** Path to a black/white foil mask. White = foil active, black = no foil. */
@@ -15,15 +16,22 @@ export type CardAssets = {
 export const asset = (path: string): string =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
+export const DEFAULT_CARD_BACK = asset('cards/back/isaac-crown.png');
+
+// All 13 Isaac Steam card PNGs share the same native dimensions.
+const ISAAC_ASPECT = 224 / 261;
+
 export const COMMON_CARD: CardAssets = {
+  frontAspect: ISAAC_ASPECT,
   front: asset('cards/front/isaac-rebirth-steam-cards/09-IX-the-hermit.png'),
-  back: asset('cards/card-back.png'),
+  back: DEFAULT_CARD_BACK,
   foilMask: asset('cards/ultrarare-mask.png'),
 };
 
 export const ULTRARARE_CARD: CardAssets = {
+  frontAspect: ISAAC_ASPECT,
   front: asset('cards/front/isaac-rebirth-steam-cards/21-XXI-the-world.png'),
-  back: asset('cards/card-back.png'),
+  back: DEFAULT_CARD_BACK,
   foilMask: asset('cards/ultrarare-mask.png'),
 };
 

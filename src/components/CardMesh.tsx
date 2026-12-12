@@ -1,16 +1,22 @@
-import { useEffect, useMemo, useRef } from 'react';
+import type { Lighting } from '../data/lighting';
+import { useLighting } from './Lighting';
+import { GifMesh } from './CardGif';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { buildCardGeometry } from '../utils/roundedCardGeometry';
+import { extrudeCard } from '../utils/cardSilhouette';
 import { cardVertexShader } from '../shaders/cardVertex';
 import { cardFragmentShader } from '../shaders/cardFragment';
 import type { PresetUniforms } from '../data/cardPresets';
 import { CARD_W, CARD_H, CARD_DEPTH, CARD_RADIUS, getCoverUvScale, type CardSize } from '../data/cardSize';
 
-export type CardMeshProps = {
+export type CardMeshProps = Lighting & {
   frontTex: THREE.Texture;
   backTex: THREE.Texture;
+  backWidthScale?: number;
+  stretchBack?: boolean;
   foilMask: THREE.Texture;
   uniforms: PresetUniforms;
   cardSize?: CardSize;
@@ -35,6 +41,8 @@ export type CardMeshProps = {
 export default function CardMesh({
   frontTex,
   backTex,
+  backWidthScale = 1,
+  stretchBack = false,
   foilMask,
   uniforms,
   cardSize,
@@ -43,13 +51,15 @@ export default function CardMesh({
   customBack = false,
   foilScale = 1,
   speedScale = 1,
+  exposure = 0,
   sparkles = false,
 }: CardMeshProps) {
+  const gifMesh = useContext(GifMesh);
   const sparkleStrength = useRef(0);
   const width = cardSize?.width ?? CARD_W;
   const height = cardSize?.height ?? CARD_H;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     for (const t of [frontTex, backTex]) {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
@@ -70,20 +80,21 @@ export default function CardMesh({
     foilMask.needsUpdate = true;
   }, [frontTex, backTex, foilMask]);
 
+  const outline = cardSize?.outline;
   const geometry = useMemo(
-    () =>
-      buildCardGeometry({
+    () => outline ? extrudeCard(outline, width, height, CARD_DEPTH) : buildCardGeometry({
         width,
         height,
         depth: CARD_DEPTH,
         cornerRadius: Math.min(width, height) * cornerRadius,
         cornerSegments: 12,
       }),
-    [width, height, cornerRadius],
+    [width, height, cornerRadius, outline],
   );
 
   useEffect(() => () => geometry.dispose(), [geometry]);
 
+  const { rig } = useLighting();
   const material = useMemo(() => {
     return new THREE.ShaderMaterial({
       vertexShader: cardVertexShader,
@@ -95,6 +106,9 @@ export default function CardMesh({
         uCustomFaces: { value: new THREE.Vector2() },
         uFoilMask: { value: foilMask },
         uTime: { value: 0 },
+        uRig: { value: 0 },
+        uKey: { value: new THREE.Vector3() },
+        uExposure: { value: 0 },
         uMode: { value: 0 },
         uHoloStrength: { value: 0 },
         uShimmerSpeed: { value: 0 },
@@ -109,9 +123,14 @@ export default function CardMesh({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useLayoutEffect(() => {
+    material.uniforms.uRig.value = rig.id;
+    material.uniforms.uKey.value.fromArray(rig.direction);
+  }, [material, rig]);
+
   useEffect(() => () => material.dispose(), [material]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     material.uniforms.uFrontTex.value = frontTex;
     material.uniforms.uBackTex.value = backTex;
     material.uniforms.uCustomFaces.value.set(Number(customFront), Number(customBack));
@@ -119,15 +138,18 @@ export default function CardMesh({
     const backAspect = backImage instanceof HTMLImageElement
       ? backImage.naturalWidth / backImage.naturalHeight
       : width / height;
-    material.uniforms.uBackUvScale.value.set(...getCoverUvScale(width / height, backAspect));
+    const [u, v] = stretchBack ? [1, 1] : getCoverUvScale(width / height, backAspect * backWidthScale);
+    // On a shaped back, extend the plain margin onto the projecting parts, clear of the gold trim.
+    material.uniforms.uBackUvScale.value.set(u * backWidthScale, outline ? 0.92 : v);
     material.uniforms.uFoilMask.value = foilMask;
+    material.uniforms.uExposure.value = exposure;
     material.uniforms.uMode.value = uniforms.mode;
     material.uniforms.uHoloStrength.value = uniforms.holoStrength * foilScale;
     material.uniforms.uShimmerSpeed.value = uniforms.shimmerSpeed * speedScale;
     material.uniforms.uRainbowScale.value = uniforms.rainbowScale;
     material.uniforms.uGlintStrength.value = uniforms.glintStrength * foilScale;
     material.needsUpdate = true;
-  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale, width, height, customFront, customBack]);
+  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale, exposure, width, height, customFront, customBack, stretchBack, backWidthScale, outline]);
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
@@ -143,7 +165,7 @@ export default function CardMesh({
 
   return (
     <>
-      <mesh geometry={geometry} material={material} castShadow receiveShadow />
+      <mesh ref={gifMesh} geometry={geometry} material={material} castShadow receiveShadow />
       {sparkles && (
         <Sparkles
           count={56}
