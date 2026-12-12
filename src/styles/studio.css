@@ -1,12 +1,12 @@
 :root {
-  --studio-base: #111624;
-  --studio-panel: #1a2131;
-  --studio-field: #242e42;
-  --studio-line: #39465d;
-  --studio-text: #eff2fa;
-  --studio-muted: #b4bfd4;
-  --studio-accent: #a4afff;
-  --studio-primary: #4659ad;
+  --studio-base: #101326;
+  --studio-panel: #191d38;
+  --studio-field: #23294a;
+  --studio-line: #343d68;
+  --studio-text: #f0f1ff;
+  --studio-muted: #b7bfdf;
+  --studio-accent: #aeb8ff;
+  --studio-primary: #5868c8;
 }
 
 .app-shell {
@@ -27,6 +27,11 @@
 }
 
 .app-shell > :is(.ticket-view, .shikishi-view, .spire-editor) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
   overflow: hidden;
   background: transparent;
@@ -43,7 +48,7 @@
   padding: 12px;
   width: 100%;
   max-width: 1600px;
-  height: 100%;
+  height: auto;
   min-height: 0;
   margin: 0 auto;
   background: transparent;
@@ -67,7 +72,7 @@
   overflow: hidden;
   border: 1px solid var(--studio-line);
   border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 42%, #36445c, #20293b 58%, #161d2d);
+  background: radial-gradient(ellipse at 50% 42%, #303b70 0%, #20274e 58%, #151a35 100%);
   filter: none;
 }
 
@@ -130,6 +135,60 @@
   box-shadow: none;
 }
 .app-shell :focus-visible { outline-color: var(--studio-accent); }
+
+/* One control language across the studio modes. */
+.app-shell .studio-panel :is(button, .badge-upload, .spire-editor__upload) {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--studio-line);
+  border-radius: 8px;
+  background: var(--studio-field);
+  color: var(--studio-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.app-shell .studio-panel :is(button, .badge-upload, .spire-editor__upload):hover:not(:disabled) {
+  border-color: var(--studio-accent);
+  background: color-mix(in srgb, var(--studio-field), white 7%);
+}
+
+.app-shell .studio-panel :is(button, .badge-upload, .spire-editor__upload):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.app-shell .studio-panel :is(button, .badge-upload, .spire-editor__upload):disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.app-shell .studio-panel :is(button[aria-pressed='true'], .controls__btn--active) {
+  border-color: var(--studio-accent);
+  background: var(--studio-primary);
+  color: #fff;
+}
+
+.app-shell .studio-panel :is(.controls__btn--primary, .spire-editor__export) {
+  border-color: var(--studio-primary);
+  background: var(--studio-primary);
+  color: #fff;
+}
+
+.app-shell .studio-panel :is(.controls__btn--primary, .spire-editor__export):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--studio-primary), white 12%);
+}
+
+.app-shell > .mode-switcher .mode-switcher__btn {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 13px;
+  letter-spacing: normal;
+}
 
 @media (max-width: 720px) {
   .app-shell .studio-layout {

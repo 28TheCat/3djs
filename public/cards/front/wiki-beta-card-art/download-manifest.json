@@ -1,0 +1,3136 @@
+{
+  "source_category": "https://slaythespire.wiki.gg/wiki/Category:Beta_Card_Art",
+  "retrieved_at": "2026-12-12T12:08:30.319250+00:00",
+  "category_file_count": 625,
+  "originals_resolved": 625,
+  "downloaded_count": 625,
+  "failed_count": 0,
+  "images": [
+    {
+      "title": "File:Beta-Blue-Aggregate-Art.png",
+      "filename": "Beta-Blue-Aggregate-Art.png",
+      "bytes": 49429
+    },
+    {
+      "title": "File:Beta-Blue-AllforOne-Art.png",
+      "filename": "Beta-Blue-AllforOne-Art.png",
+      "bytes": 31303
+    },
+    {
+      "title": "File:Beta-Blue-Amplify-Art.png",
+      "filename": "Beta-Blue-Amplify-Art.png",
+      "bytes": 42227
+    },
+    {
+      "title": "File:Beta-Blue-Auto-Shields-Art.png",
+      "filename": "Beta-Blue-Auto-Shields-Art.png",
+      "bytes": 30910
+    },
+    {
+      "title": "File:Beta-Blue-BallLightning-Art.png",
+      "filename": "Beta-Blue-BallLightning-Art.png",
+      "bytes": 41125
+    },
+    {
+      "title": "File:Beta-Blue-Barrage-Art.png",
+      "filename": "Beta-Blue-Barrage-Art.png",
+      "bytes": 30105
+    },
+    {
+      "title": "File:Beta-Blue-BeamCell-Art.png",
+      "filename": "Beta-Blue-BeamCell-Art.png",
+      "bytes": 33610
+    },
+    {
+      "title": "File:Beta-Blue-BiasedCognition-Art.png",
+      "filename": "Beta-Blue-BiasedCognition-Art.png",
+      "bytes": 43883
+    },
+    {
+      "title": "File:Beta-Blue-Blizzard-Art.png",
+      "filename": "Beta-Blue-Blizzard-Art.png",
+      "bytes": 56444
+    },
+    {
+      "title": "File:Beta-Blue-BootSequence-Art.png",
+      "filename": "Beta-Blue-BootSequence-Art.png",
+      "bytes": 32254
+    },
+    {
+      "title": "File:Beta-Blue-Buffer-Art.png",
+      "filename": "Beta-Blue-Buffer-Art.png",
+      "bytes": 27888
+    },
+    {
+      "title": "File:Beta-Blue-Bullseye-Art.png",
+      "filename": "Beta-Blue-Bullseye-Art.png",
+      "bytes": 24205
+    },
+    {
+      "title": "File:Beta-Blue-Capacitor-Art.png",
+      "filename": "Beta-Blue-Capacitor-Art.png",
+      "bytes": 37271
+    },
+    {
+      "title": "File:Beta-Blue-Chaos-Art.png",
+      "filename": "Beta-Blue-Chaos-Art.png",
+      "bytes": 37684
+    },
+    {
+      "title": "File:Beta-Blue-ChargeBattery-Art.png",
+      "filename": "Beta-Blue-ChargeBattery-Art.png",
+      "bytes": 25745
+    },
+    {
+      "title": "File:Beta-Blue-Chill-Art.png",
+      "filename": "Beta-Blue-Chill-Art.png",
+      "bytes": 33582
+    },
+    {
+      "title": "File:Beta-Blue-Claw-Art.png",
+      "filename": "Beta-Blue-Claw-Art.png",
+      "bytes": 27544
+    },
+    {
+      "title": "File:Beta-Blue-ColdSnap-Art.png",
+      "filename": "Beta-Blue-ColdSnap-Art.png",
+      "bytes": 36085
+    },
+    {
+      "title": "File:Beta-Blue-CompileDriver-Art.png",
+      "filename": "Beta-Blue-CompileDriver-Art.png",
+      "bytes": 40065
+    },
+    {
+      "title": "File:Beta-Blue-Consume-Art.png",
+      "filename": "Beta-Blue-Consume-Art.png",
+      "bytes": 51367
+    },
+    {
+      "title": "File:Beta-Blue-Coolheaded-Art.png",
+      "filename": "Beta-Blue-Coolheaded-Art.png",
+      "bytes": 35431
+    },
+    {
+      "title": "File:Beta-Blue-CoreSurge-Art.png",
+      "filename": "Beta-Blue-CoreSurge-Art.png",
+      "bytes": 65049
+    },
+    {
+      "title": "File:Beta-Blue-CreativeAI-Art.png",
+      "filename": "Beta-Blue-CreativeAI-Art.png",
+      "bytes": 40212
+    },
+    {
+      "title": "File:Beta-Blue-Darkness-Art.png",
+      "filename": "Beta-Blue-Darkness-Art.png",
+      "bytes": 31968
+    },
+    {
+      "title": "File:Beta-Blue-Defend-Art.png",
+      "filename": "Beta-Blue-Defend-Art.png",
+      "bytes": 30191
+    },
+    {
+      "title": "File:Beta-Blue-Defragment-Art.png",
+      "filename": "Beta-Blue-Defragment-Art.png",
+      "bytes": 23182
+    },
+    {
+      "title": "File:Beta-Blue-DoomandGloom-Art.png",
+      "filename": "Beta-Blue-DoomandGloom-Art.png",
+      "bytes": 48770
+    },
+    {
+      "title": "File:Beta-Blue-DoubleEnergy-Art.png",
+      "filename": "Beta-Blue-DoubleEnergy-Art.png",
+      "bytes": 45601
+    },
+    {
+      "title": "File:Beta-Blue-Dualcast-Art.png",
+      "filename": "Beta-Blue-Dualcast-Art.png",
+      "bytes": 23059
+    },
+    {
+      "title": "File:Beta-Blue-EchoForm-Art.png",
+      "filename": "Beta-Blue-EchoForm-Art.png",
+      "bytes": 40461
+    },
+    {
+      "title": "File:Beta-Blue-Electrodynamics-Art.png",
+      "filename": "Beta-Blue-Electrodynamics-Art.png",
+      "bytes": 46811
+    },
+    {
+      "title": "File:Beta-Blue-Equilibrium-Art.png",
+      "filename": "Beta-Blue-Equilibrium-Art.png",
+      "bytes": 23537
+    },
+    {
+      "title": "File:Beta-Blue-Fission-Art.png",
+      "filename": "Beta-Blue-Fission-Art.png",
+      "bytes": 30675
+    },
+    {
+      "title": "File:Beta-Blue-ForceField-Art.png",
+      "filename": "Beta-Blue-ForceField-Art.png",
+      "bytes": 64594
+    },
+    {
+      "title": "File:Beta-Blue-FTL-Art.png",
+      "filename": "Beta-Blue-FTL-Art.png",
+      "bytes": 23020
+    },
+    {
+      "title": "File:Beta-Blue-Fusion-Art.png",
+      "filename": "Beta-Blue-Fusion-Art.png",
+      "bytes": 40007
+    },
+    {
+      "title": "File:Beta-Blue-GeneticAlgorithm-Art.png",
+      "filename": "Beta-Blue-GeneticAlgorithm-Art.png",
+      "bytes": 36867
+    },
+    {
+      "title": "File:Beta-Blue-Glacier-Art.png",
+      "filename": "Beta-Blue-Glacier-Art.png",
+      "bytes": 31192
+    },
+    {
+      "title": "File:Beta-Blue-GofortheEyes-Art.png",
+      "filename": "Beta-Blue-GofortheEyes-Art.png",
+      "bytes": 43381
+    },
+    {
+      "title": "File:Beta-Blue-Heatsinks-Art.png",
+      "filename": "Beta-Blue-Heatsinks-Art.png",
+      "bytes": 41497
+    },
+    {
+      "title": "File:Beta-Blue-HelloWorld-Art.png",
+      "filename": "Beta-Blue-HelloWorld-Art.png",
+      "bytes": 15719
+    },
+    {
+      "title": "File:Beta-Blue-Hologram-Art.png",
+      "filename": "Beta-Blue-Hologram-Art.png",
+      "bytes": 43576
+    },
+    {
+      "title": "File:Beta-Blue-Hyperbeam-Art.png",
+      "filename": "Beta-Blue-Hyperbeam-Art.png",
+      "bytes": 40624
+    },
+    {
+      "title": "File:Beta-Blue-Leap-Art.png",
+      "filename": "Beta-Blue-Leap-Art.png",
+      "bytes": 26112
+    },
+    {
+      "title": "File:Beta-Blue-Loop-Art.png",
+      "filename": "Beta-Blue-Loop-Art.png",
+      "bytes": 50062
+    },
+    {
+      "title": "File:Beta-Blue-MachineLearning-Art.png",
+      "filename": "Beta-Blue-MachineLearning-Art.png",
+      "bytes": 57320
+    },
+    {
+      "title": "File:Beta-Blue-Melter-Art.png",
+      "filename": "Beta-Blue-Melter-Art.png",
+      "bytes": 32783
+    },
+    {
+      "title": "File:Beta-Blue-MeteorStrike-Art.png",
+      "filename": "Beta-Blue-MeteorStrike-Art.png",
+      "bytes": 45622
+    },
+    {
+      "title": "File:Beta-Blue-Multi-Cast-Art.png",
+      "filename": "Beta-Blue-Multi-Cast-Art.png",
+      "bytes": 44040
+    },
+    {
+      "title": "File:Beta-Blue-Overclock-Art.png",
+      "filename": "Beta-Blue-Overclock-Art.png",
+      "bytes": 58112
+    },
+    {
+      "title": "File:Beta-Blue-Rainbow-Art.png",
+      "filename": "Beta-Blue-Rainbow-Art.png",
+      "bytes": 31007
+    },
+    {
+      "title": "File:Beta-Blue-Reboot-Art.png",
+      "filename": "Beta-Blue-Reboot-Art.png",
+      "bytes": 35584
+    },
+    {
+      "title": "File:Beta-Blue-Rebound-Art.png",
+      "filename": "Beta-Blue-Rebound-Art.png",
+      "bytes": 34460
+    },
+    {
+      "title": "File:Beta-Blue-Recursion-Art.png",
+      "filename": "Beta-Blue-Recursion-Art.png",
+      "bytes": 52049
+    },
+    {
+      "title": "File:Beta-Blue-Recycle-Art.png",
+      "filename": "Beta-Blue-Recycle-Art.png",
+      "bytes": 33245
+    },
+    {
+      "title": "File:Beta-Blue-ReinforcedBody-Art.png",
+      "filename": "Beta-Blue-ReinforcedBody-Art.png",
+      "bytes": 60192
+    },
+    {
+      "title": "File:Beta-Blue-Reprogram-Art.png",
+      "filename": "Beta-Blue-Reprogram-Art.png",
+      "bytes": 36726
+    },
+    {
+      "title": "File:Beta-Blue-RipandTear-Art.png",
+      "filename": "Beta-Blue-RipandTear-Art.png",
+      "bytes": 43990
+    },
+    {
+      "title": "File:Beta-Blue-Scrape-Art.png",
+      "filename": "Beta-Blue-Scrape-Art.png",
+      "bytes": 46959
+    },
+    {
+      "title": "File:Beta-Blue-Seek-Art.png",
+      "filename": "Beta-Blue-Seek-Art.png",
+      "bytes": 27383
+    },
+    {
+      "title": "File:Beta-Blue-SelfRepair-Art.png",
+      "filename": "Beta-Blue-SelfRepair-Art.png",
+      "bytes": 34007
+    },
+    {
+      "title": "File:Beta-Blue-Skim-Art.png",
+      "filename": "Beta-Blue-Skim-Art.png",
+      "bytes": 37941
+    },
+    {
+      "title": "File:Beta-Blue-Stack-Art.png",
+      "filename": "Beta-Blue-Stack-Art.png",
+      "bytes": 33791
+    },
+    {
+      "title": "File:Beta-Blue-StaticDischarge-Art.png",
+      "filename": "Beta-Blue-StaticDischarge-Art.png",
+      "bytes": 36678
+    },
+    {
+      "title": "File:Beta-Blue-SteamBarrier-Art.png",
+      "filename": "Beta-Blue-SteamBarrier-Art.png",
+      "bytes": 36650
+    },
+    {
+      "title": "File:Beta-Blue-Storm-Art.png",
+      "filename": "Beta-Blue-Storm-Art.png",
+      "bytes": 52578
+    },
+    {
+      "title": "File:Beta-Blue-Streamline-Art.png",
+      "filename": "Beta-Blue-Streamline-Art.png",
+      "bytes": 44180
+    },
+    {
+      "title": "File:Beta-Blue-Strike-Art.png",
+      "filename": "Beta-Blue-Strike-Art.png",
+      "bytes": 48184
+    },
+    {
+      "title": "File:Beta-Blue-Sunder-Art.png",
+      "filename": "Beta-Blue-Sunder-Art.png",
+      "bytes": 28260
+    },
+    {
+      "title": "File:Beta-Blue-SweepingBeam-Art.png",
+      "filename": "Beta-Blue-SweepingBeam-Art.png",
+      "bytes": 38669
+    },
+    {
+      "title": "File:Beta-Blue-Tempest-Art.png",
+      "filename": "Beta-Blue-Tempest-Art.png",
+      "bytes": 28793
+    },
+    {
+      "title": "File:Beta-Blue-ThunderStrike-Art.png",
+      "filename": "Beta-Blue-ThunderStrike-Art.png",
+      "bytes": 48576
+    },
+    {
+      "title": "File:Beta-Blue-TURBO-Art.png",
+      "filename": "Beta-Blue-TURBO-Art.png",
+      "bytes": 51976
+    },
+    {
+      "title": "File:Beta-Blue-WhiteNoise-Art.png",
+      "filename": "Beta-Blue-WhiteNoise-Art.png",
+      "bytes": 37916
+    },
+    {
+      "title": "File:Beta-Blue-Zap-Art.png",
+      "filename": "Beta-Blue-Zap-Art.png",
+      "bytes": 45160
+    },
+    {
+      "title": "File:Beta-Colorless-Apotheosis-Art.png",
+      "filename": "Beta-Colorless-Apotheosis-Art.png",
+      "bytes": 13778
+    },
+    {
+      "title": "File:Beta-Colorless-Apparition-Art.png",
+      "filename": "Beta-Colorless-Apparition-Art.png",
+      "bytes": 59495
+    },
+    {
+      "title": "File:Beta-Colorless-BandageUp-Art.png",
+      "filename": "Beta-Colorless-BandageUp-Art.png",
+      "bytes": 23024
+    },
+    {
+      "title": "File:Beta-Colorless-BecomeAlmighty-Art.png",
+      "filename": "Beta-Colorless-BecomeAlmighty-Art.png",
+      "bytes": 23647
+    },
+    {
+      "title": "File:Beta-Colorless-Beta-Art.png",
+      "filename": "Beta-Colorless-Beta-Art.png",
+      "bytes": 40657
+    },
+    {
+      "title": "File:Beta-Colorless-Bite-Art.png",
+      "filename": "Beta-Colorless-Bite-Art.png",
+      "bytes": 11635
+    },
+    {
+      "title": "File:Beta-Colorless-Blind-Art.png",
+      "filename": "Beta-Colorless-Blind-Art.png",
+      "bytes": 8375
+    },
+    {
+      "title": "File:Beta-Colorless-Burn-Art.png",
+      "filename": "Beta-Colorless-Burn-Art.png",
+      "bytes": 37352
+    },
+    {
+      "title": "File:Beta-Colorless-Calm-Art.png",
+      "filename": "Beta-Colorless-Calm-Art.png",
+      "bytes": 59003
+    },
+    {
+      "title": "File:Beta-Colorless-Causality-Art.png",
+      "filename": "Beta-Colorless-Causality-Art.png",
+      "bytes": 23214
+    },
+    {
+      "title": "File:Beta-Colorless-Chrysalis-Art.png",
+      "filename": "Beta-Colorless-Chrysalis-Art.png",
+      "bytes": 66891
+    },
+    {
+      "title": "File:Beta-Colorless-DarkShackles-Art.png",
+      "filename": "Beta-Colorless-DarkShackles-Art.png",
+      "bytes": 31221
+    },
+    {
+      "title": "File:Beta-Colorless-Dazed-Art.png",
+      "filename": "Beta-Colorless-Dazed-Art.png",
+      "bytes": 9403
+    },
+    {
+      "title": "File:Beta-Colorless-DeepBreath-Art.png",
+      "filename": "Beta-Colorless-DeepBreath-Art.png",
+      "bytes": 17882
+    },
+    {
+      "title": "File:Beta-Colorless-Discovery-Art.png",
+      "filename": "Beta-Colorless-Discovery-Art.png",
+      "bytes": 52511
+    },
+    {
+      "title": "File:Beta-Colorless-DramaticEntrance-Art.png",
+      "filename": "Beta-Colorless-DramaticEntrance-Art.png",
+      "bytes": 34140
+    },
+    {
+      "title": "File:Beta-Colorless-Enlightenment-Art.png",
+      "filename": "Beta-Colorless-Enlightenment-Art.png",
+      "bytes": 40007
+    },
+    {
+      "title": "File:Beta-Colorless-Expunger-Art.png",
+      "filename": "Beta-Colorless-Expunger-Art.png",
+      "bytes": 40541
+    },
+    {
+      "title": "File:Beta-Colorless-FameandFortune-Art.png",
+      "filename": "Beta-Colorless-FameandFortune-Art.png",
+      "bytes": 32736
+    },
+    {
+      "title": "File:Beta-Colorless-Finesse-Art.png",
+      "filename": "Beta-Colorless-Finesse-Art.png",
+      "bytes": 30019
+    },
+    {
+      "title": "File:Beta-Colorless-FlashofSteel-Art.png",
+      "filename": "Beta-Colorless-FlashofSteel-Art.png",
+      "bytes": 20718
+    },
+    {
+      "title": "File:Beta-Colorless-Forethought-Art.png",
+      "filename": "Beta-Colorless-Forethought-Art.png",
+      "bytes": 32540
+    },
+    {
+      "title": "File:Beta-Colorless-GoodInstincts-Art.png",
+      "filename": "Beta-Colorless-GoodInstincts-Art.png",
+      "bytes": 24539
+    },
+    {
+      "title": "File:Beta-Colorless-HandofGreed-Art.png",
+      "filename": "Beta-Colorless-HandofGreed-Art.png",
+      "bytes": 53858
+    },
+    {
+      "title": "File:Beta-Colorless-Impatience-Art.png",
+      "filename": "Beta-Colorless-Impatience-Art.png",
+      "bytes": 38903
+    },
+    {
+      "title": "File:Beta-Colorless-Insight-Art.png",
+      "filename": "Beta-Colorless-Insight-Art.png",
+      "bytes": 51617
+    },
+    {
+      "title": "File:Beta-Colorless-J.A.X.-Art.png",
+      "filename": "Beta-Colorless-J.A.X.-Art.png",
+      "bytes": 33951
+    },
+    {
+      "title": "File:Beta-Colorless-JackofAllTrades-Art.png",
+      "filename": "Beta-Colorless-JackofAllTrades-Art.png",
+      "bytes": 29469
+    },
+    {
+      "title": "File:Beta-Colorless-LiveForever-Art.png",
+      "filename": "Beta-Colorless-LiveForever-Art.png",
+      "bytes": 35732
+    },
+    {
+      "title": "File:Beta-Colorless-Madness-Art.png",
+      "filename": "Beta-Colorless-Madness-Art.png",
+      "bytes": 36050
+    },
+    {
+      "title": "File:Beta-Colorless-Magnetism-Art.png",
+      "filename": "Beta-Colorless-Magnetism-Art.png",
+      "bytes": 46311
+    },
+    {
+      "title": "File:Beta-Colorless-MasterofStrategy-Art.png",
+      "filename": "Beta-Colorless-MasterofStrategy-Art.png",
+      "bytes": 12340
+    },
+    {
+      "title": "File:Beta-Colorless-Mayhem-Art.png",
+      "filename": "Beta-Colorless-Mayhem-Art.png",
+      "bytes": 80580
+    },
+    {
+      "title": "File:Beta-Colorless-Metamorphosis-Art.png",
+      "filename": "Beta-Colorless-Metamorphosis-Art.png",
+      "bytes": 38046
+    },
+    {
+      "title": "File:Beta-Colorless-MindBlast-Art.png",
+      "filename": "Beta-Colorless-MindBlast-Art.png",
+      "bytes": 26297
+    },
+    {
+      "title": "File:Beta-Colorless-Miracle-Art.png",
+      "filename": "Beta-Colorless-Miracle-Art.png",
+      "bytes": 17889
+    },
+    {
+      "title": "File:Beta-Colorless-Omega-Art.png",
+      "filename": "Beta-Colorless-Omega-Art.png",
+      "bytes": 27122
+    },
+    {
+      "title": "File:Beta-Colorless-Panacea-Art.png",
+      "filename": "Beta-Colorless-Panacea-Art.png",
+      "bytes": 30230
+    },
+    {
+      "title": "File:Beta-Colorless-Panache-Art.png",
+      "filename": "Beta-Colorless-Panache-Art.png",
+      "bytes": 21962
+    },
+    {
+      "title": "File:Beta-Colorless-PanicButton-Art.png",
+      "filename": "Beta-Colorless-PanicButton-Art.png",
+      "bytes": 55614
+    },
+    {
+      "title": "File:Beta-Colorless-Purity-Art.png",
+      "filename": "Beta-Colorless-Purity-Art.png",
+      "bytes": 14532
+    },
+    {
+      "title": "File:Beta-Colorless-RitualDagger-Art.png",
+      "filename": "Beta-Colorless-RitualDagger-Art.png",
+      "bytes": 22718
+    },
+    {
+      "title": "File:Beta-Colorless-SadisticNature-Art.png",
+      "filename": "Beta-Colorless-SadisticNature-Art.png",
+      "bytes": 29120
+    },
+    {
+      "title": "File:Beta-Colorless-Safety-Art.png",
+      "filename": "Beta-Colorless-Safety-Art.png",
+      "bytes": 52424
+    },
+    {
+      "title": "File:Beta-Colorless-SecretTechnique-Art.png",
+      "filename": "Beta-Colorless-SecretTechnique-Art.png",
+      "bytes": 33527
+    },
+    {
+      "title": "File:Beta-Colorless-SecretWeapon-Art.png",
+      "filename": "Beta-Colorless-SecretWeapon-Art.png",
+      "bytes": 25724
+    },
+    {
+      "title": "File:Beta-Colorless-Shiv-Art.png",
+      "filename": "Beta-Colorless-Shiv-Art.png",
+      "bytes": 6541
+    },
+    {
+      "title": "File:Beta-Colorless-Slimed-Art.png",
+      "filename": "Beta-Colorless-Slimed-Art.png",
+      "bytes": 21291
+    },
+    {
+      "title": "File:Beta-Colorless-Smite-Art.png",
+      "filename": "Beta-Colorless-Smite-Art.png",
+      "bytes": 30258
+    },
+    {
+      "title": "File:Beta-Colorless-SwiftStrike-Art.png",
+      "filename": "Beta-Colorless-SwiftStrike-Art.png",
+      "bytes": 24031
+    },
+    {
+      "title": "File:Beta-Colorless-TheBomb-Art.png",
+      "filename": "Beta-Colorless-TheBomb-Art.png",
+      "bytes": 92955
+    },
+    {
+      "title": "File:Beta-Colorless-ThinkingAhead-Art.png",
+      "filename": "Beta-Colorless-ThinkingAhead-Art.png",
+      "bytes": 15134
+    },
+    {
+      "title": "File:Beta-Colorless-ThroughViolence-Art.png",
+      "filename": "Beta-Colorless-ThroughViolence-Art.png",
+      "bytes": 37006
+    },
+    {
+      "title": "File:Beta-Colorless-Transmutation-Art.png",
+      "filename": "Beta-Colorless-Transmutation-Art.png",
+      "bytes": 41538
+    },
+    {
+      "title": "File:Beta-Colorless-Trip-Art.png",
+      "filename": "Beta-Colorless-Trip-Art.png",
+      "bytes": 30700
+    },
+    {
+      "title": "File:Beta-Colorless-Violence-Art.png",
+      "filename": "Beta-Colorless-Violence-Art.png",
+      "bytes": 50205
+    },
+    {
+      "title": "File:Beta-Colorless-Void-Art.png",
+      "filename": "Beta-Colorless-Void-Art.png",
+      "bytes": 50193
+    },
+    {
+      "title": "File:Beta-Colorless-Wound-Art.png",
+      "filename": "Beta-Colorless-Wound-Art.png",
+      "bytes": 19814
+    },
+    {
+      "title": "File:Beta-Colorless-Wrath-Art.png",
+      "filename": "Beta-Colorless-Wrath-Art.png",
+      "bytes": 41028
+    },
+    {
+      "title": "File:Beta-Curse-AscendersBane-Art.png",
+      "filename": "Beta-Curse-AscendersBane-Art.png",
+      "bytes": 7172
+    },
+    {
+      "title": "File:Beta-Curse-Clumsy-Art.png",
+      "filename": "Beta-Curse-Clumsy-Art.png",
+      "bytes": 26436
+    },
+    {
+      "title": "File:Beta-Curse-CurseoftheBell-Art.png",
+      "filename": "Beta-Curse-CurseoftheBell-Art.png",
+      "bytes": 19510
+    },
+    {
+      "title": "File:Beta-Curse-Decay-Art.png",
+      "filename": "Beta-Curse-Decay-Art.png",
+      "bytes": 22665
+    },
+    {
+      "title": "File:Beta-Curse-Doubt-Art.png",
+      "filename": "Beta-Curse-Doubt-Art.png",
+      "bytes": 15943
+    },
+    {
+      "title": "File:Beta-Curse-Injury-Art.png",
+      "filename": "Beta-Curse-Injury-Art.png",
+      "bytes": 26260
+    },
+    {
+      "title": "File:Beta-Curse-Necronomicurse-Art.png",
+      "filename": "Beta-Curse-Necronomicurse-Art.png",
+      "bytes": 11052
+    },
+    {
+      "title": "File:Beta-Curse-Normality-Art.png",
+      "filename": "Beta-Curse-Normality-Art.png",
+      "bytes": 19388
+    },
+    {
+      "title": "File:Beta-Curse-Pain-Art.png",
+      "filename": "Beta-Curse-Pain-Art.png",
+      "bytes": 24320
+    },
+    {
+      "title": "File:Beta-Curse-Parasite-Art.png",
+      "filename": "Beta-Curse-Parasite-Art.png",
+      "bytes": 40489
+    },
+    {
+      "title": "File:Beta-Curse-Pride-Art.png",
+      "filename": "Beta-Curse-Pride-Art.png",
+      "bytes": 22535
+    },
+    {
+      "title": "File:Beta-Curse-Regret-Art.png",
+      "filename": "Beta-Curse-Regret-Art.png",
+      "bytes": 18131
+    },
+    {
+      "title": "File:Beta-Curse-Shame-Art.png",
+      "filename": "Beta-Curse-Shame-Art.png",
+      "bytes": 34894
+    },
+    {
+      "title": "File:Beta-Curse-Writhe-Art.png",
+      "filename": "Beta-Curse-Writhe-Art.png",
+      "bytes": 39825
+    },
+    {
+      "title": "File:Beta-Green-Accuracy-Art.png",
+      "filename": "Beta-Green-Accuracy-Art.png",
+      "bytes": 44300
+    },
+    {
+      "title": "File:Beta-Green-Acrobatics-Art.png",
+      "filename": "Beta-Green-Acrobatics-Art.png",
+      "bytes": 23399
+    },
+    {
+      "title": "File:Beta-Green-Adrenaline-Art.png",
+      "filename": "Beta-Green-Adrenaline-Art.png",
+      "bytes": 36895
+    },
+    {
+      "title": "File:Beta-Green-AfterImage-Art.png",
+      "filename": "Beta-Green-AfterImage-Art.png",
+      "bytes": 34601
+    },
+    {
+      "title": "File:Beta-Green-Alchemize-Art.png",
+      "filename": "Beta-Green-Alchemize-Art.png",
+      "bytes": 28382
+    },
+    {
+      "title": "File:Beta-Green-All-OutAttack-Art.png",
+      "filename": "Beta-Green-All-OutAttack-Art.png",
+      "bytes": 14166
+    },
+    {
+      "title": "File:Beta-Green-AThousandCuts-Art.png",
+      "filename": "Beta-Green-AThousandCuts-Art.png",
+      "bytes": 36706
+    },
+    {
+      "title": "File:Beta-Green-Backflip-Art.png",
+      "filename": "Beta-Green-Backflip-Art.png",
+      "bytes": 16183
+    },
+    {
+      "title": "File:Beta-Green-Backstab-Art.png",
+      "filename": "Beta-Green-Backstab-Art.png",
+      "bytes": 38573
+    },
+    {
+      "title": "File:Beta-Green-Bane-Art.png",
+      "filename": "Beta-Green-Bane-Art.png",
+      "bytes": 41114
+    },
+    {
+      "title": "File:Beta-Green-BladeDance-Art.png",
+      "filename": "Beta-Green-BladeDance-Art.png",
+      "bytes": 22527
+    },
+    {
+      "title": "File:Beta-Green-Blur-Art.png",
+      "filename": "Beta-Green-Blur-Art.png",
+      "bytes": 34066
+    },
+    {
+      "title": "File:Beta-Green-BouncingFlask-Art.png",
+      "filename": "Beta-Green-BouncingFlask-Art.png",
+      "bytes": 13780
+    },
+    {
+      "title": "File:Beta-Green-BulletTime-Art.png",
+      "filename": "Beta-Green-BulletTime-Art.png",
+      "bytes": 40343
+    },
+    {
+      "title": "File:Beta-Green-Burst-Art.png",
+      "filename": "Beta-Green-Burst-Art.png",
+      "bytes": 7765
+    },
+    {
+      "title": "File:Beta-Green-CalculatedGamble-Art.png",
+      "filename": "Beta-Green-CalculatedGamble-Art.png",
+      "bytes": 35334
+    },
+    {
+      "title": "File:Beta-Green-Caltrops-Art.png",
+      "filename": "Beta-Green-Caltrops-Art.png",
+      "bytes": 15069
+    },
+    {
+      "title": "File:Beta-Green-Catalyst-Art.png",
+      "filename": "Beta-Green-Catalyst-Art.png",
+      "bytes": 36112
+    },
+    {
+      "title": "File:Beta-Green-Choke-Art.png",
+      "filename": "Beta-Green-Choke-Art.png",
+      "bytes": 17774
+    },
+    {
+      "title": "File:Beta-Green-CloakandDagger-Art.png",
+      "filename": "Beta-Green-CloakandDagger-Art.png",
+      "bytes": 13989
+    },
+    {
+      "title": "File:Beta-Green-Concentrate-Art.png",
+      "filename": "Beta-Green-Concentrate-Art.png",
+      "bytes": 18888
+    },
+    {
+      "title": "File:Beta-Green-CorpseExplosion-Art.png",
+      "filename": "Beta-Green-CorpseExplosion-Art.png",
+      "bytes": 28439
+    },
+    {
+      "title": "File:Beta-Green-CripplingCloud-Art.png",
+      "filename": "Beta-Green-CripplingCloud-Art.png",
+      "bytes": 15144
+    },
+    {
+      "title": "File:Beta-Green-DaggerSpray-Art.png",
+      "filename": "Beta-Green-DaggerSpray-Art.png",
+      "bytes": 16246
+    },
+    {
+      "title": "File:Beta-Green-DaggerThrow-Art.png",
+      "filename": "Beta-Green-DaggerThrow-Art.png",
+      "bytes": 29448
+    },
+    {
+      "title": "File:Beta-Green-Dash-Art.png",
+      "filename": "Beta-Green-Dash-Art.png",
+      "bytes": 18806
+    },
+    {
+      "title": "File:Beta-Green-DeadlyPoison-Art.png",
+      "filename": "Beta-Green-DeadlyPoison-Art.png",
+      "bytes": 21886
+    },
+    {
+      "title": "File:Beta-Green-Defend-Art.png",
+      "filename": "Beta-Green-Defend-Art.png",
+      "bytes": 28235
+    },
+    {
+      "title": "File:Beta-Green-Deflect-Art.png",
+      "filename": "Beta-Green-Deflect-Art.png",
+      "bytes": 21155
+    },
+    {
+      "title": "File:Beta-Green-DieDieDie-Art.png",
+      "filename": "Beta-Green-DieDieDie-Art.png",
+      "bytes": 16058
+    },
+    {
+      "title": "File:Beta-Green-Distraction-Art.png",
+      "filename": "Beta-Green-Distraction-Art.png",
+      "bytes": 19206
+    },
+    {
+      "title": "File:Beta-Green-DodgeandRoll-Art.png",
+      "filename": "Beta-Green-DodgeandRoll-Art.png",
+      "bytes": 24870
+    },
+    {
+      "title": "File:Beta-Green-Doppelganger-Art.png",
+      "filename": "Beta-Green-Doppelganger-Art.png",
+      "bytes": 95907
+    },
+    {
+      "title": "File:Beta-Green-EndlessAgony-Art.png",
+      "filename": "Beta-Green-EndlessAgony-Art.png",
+      "bytes": 15297
+    },
+    {
+      "title": "File:Beta-Green-Envenom-Art.png",
+      "filename": "Beta-Green-Envenom-Art.png",
+      "bytes": 20315
+    },
+    {
+      "title": "File:Beta-Green-EscapePlan-Art.png",
+      "filename": "Beta-Green-EscapePlan-Art.png",
+      "bytes": 19548
+    },
+    {
+      "title": "File:Beta-Green-Eviscerate-Art.png",
+      "filename": "Beta-Green-Eviscerate-Art.png",
+      "bytes": 42560
+    },
+    {
+      "title": "File:Beta-Green-Expertise-Art.png",
+      "filename": "Beta-Green-Expertise-Art.png",
+      "bytes": 30763
+    },
+    {
+      "title": "File:Beta-Green-Finisher-Art.png",
+      "filename": "Beta-Green-Finisher-Art.png",
+      "bytes": 32604
+    },
+    {
+      "title": "File:Beta-Green-Flechettes-Art.png",
+      "filename": "Beta-Green-Flechettes-Art.png",
+      "bytes": 52436
+    },
+    {
+      "title": "File:Beta-Green-FlyingKnee-Art.png",
+      "filename": "Beta-Green-FlyingKnee-Art.png",
+      "bytes": 28931
+    },
+    {
+      "title": "File:Beta-Green-Footwork-Art.png",
+      "filename": "Beta-Green-Footwork-Art.png",
+      "bytes": 14157
+    },
+    {
+      "title": "File:Beta-Green-GlassKnife-Art.png",
+      "filename": "Beta-Green-GlassKnife-Art.png",
+      "bytes": 20620
+    },
+    {
+      "title": "File:Beta-Green-GrandFinale-Art.png",
+      "filename": "Beta-Green-GrandFinale-Art.png",
+      "bytes": 24532
+    },
+    {
+      "title": "File:Beta-Green-HeelHook-Art.png",
+      "filename": "Beta-Green-HeelHook-Art.png",
+      "bytes": 56428
+    },
+    {
+      "title": "File:Beta-Green-InfiniteBlades-Art.png",
+      "filename": "Beta-Green-InfiniteBlades-Art.png",
+      "bytes": 15945
+    },
+    {
+      "title": "File:Beta-Green-LegSweep-Art.png",
+      "filename": "Beta-Green-LegSweep-Art.png",
+      "bytes": 22969
+    },
+    {
+      "title": "File:Beta-Green-Malaise-Art.png",
+      "filename": "Beta-Green-Malaise-Art.png",
+      "bytes": 50557
+    },
+    {
+      "title": "File:Beta-Green-MasterfulStab-Art.png",
+      "filename": "Beta-Green-MasterfulStab-Art.png",
+      "bytes": 9905
+    },
+    {
+      "title": "File:Beta-Green-Neutralize-Art.png",
+      "filename": "Beta-Green-Neutralize-Art.png",
+      "bytes": 31781
+    },
+    {
+      "title": "File:Beta-Green-Nightmare-Art.png",
+      "filename": "Beta-Green-Nightmare-Art.png",
+      "bytes": 25433
+    },
+    {
+      "title": "File:Beta-Green-NoxiousFumes-Art.png",
+      "filename": "Beta-Green-NoxiousFumes-Art.png",
+      "bytes": 26704
+    },
+    {
+      "title": "File:Beta-Green-Outmaneuver-Art.png",
+      "filename": "Beta-Green-Outmaneuver-Art.png",
+      "bytes": 37383
+    },
+    {
+      "title": "File:Beta-Green-PhantasmalKiller-Art.png",
+      "filename": "Beta-Green-PhantasmalKiller-Art.png",
+      "bytes": 27669
+    },
+    {
+      "title": "File:Beta-Green-PiercingWail-Art.png",
+      "filename": "Beta-Green-PiercingWail-Art.png",
+      "bytes": 41695
+    },
+    {
+      "title": "File:Beta-Green-PoisonedStab-Art.png",
+      "filename": "Beta-Green-PoisonedStab-Art.png",
+      "bytes": 19822
+    },
+    {
+      "title": "File:Beta-Green-Predator-Art.png",
+      "filename": "Beta-Green-Predator-Art.png",
+      "bytes": 9940
+    },
+    {
+      "title": "File:Beta-Green-Prepared-Art.png",
+      "filename": "Beta-Green-Prepared-Art.png",
+      "bytes": 32445
+    },
+    {
+      "title": "File:Beta-Green-QuickSlash-Art.png",
+      "filename": "Beta-Green-QuickSlash-Art.png",
+      "bytes": 37581
+    },
+    {
+      "title": "File:Beta-Green-Reflex-Art.png",
+      "filename": "Beta-Green-Reflex-Art.png",
+      "bytes": 35582
+    },
+    {
+      "title": "File:Beta-Green-RiddlewithHoles-Art.png",
+      "filename": "Beta-Green-RiddlewithHoles-Art.png",
+      "bytes": 23021
+    },
+    {
+      "title": "File:Beta-Green-Setup-Art.png",
+      "filename": "Beta-Green-Setup-Art.png",
+      "bytes": 13716
+    },
+    {
+      "title": "File:Beta-Green-Skewer-Art.png",
+      "filename": "Beta-Green-Skewer-Art.png",
+      "bytes": 35438
+    },
+    {
+      "title": "File:Beta-Green-Slice-Art.png",
+      "filename": "Beta-Green-Slice-Art.png",
+      "bytes": 22904
+    },
+    {
+      "title": "File:Beta-Green-SneakyStrike-Art.png",
+      "filename": "Beta-Green-SneakyStrike-Art.png",
+      "bytes": 23946
+    },
+    {
+      "title": "File:Beta-Green-StormofSteel-Art.png",
+      "filename": "Beta-Green-StormofSteel-Art.png",
+      "bytes": 27483
+    },
+    {
+      "title": "File:Beta-Green-Strike-Art.png",
+      "filename": "Beta-Green-Strike-Art.png",
+      "bytes": 34698
+    },
+    {
+      "title": "File:Beta-Green-SuckerPunch-Art.png",
+      "filename": "Beta-Green-SuckerPunch-Art.png",
+      "bytes": 19748
+    },
+    {
+      "title": "File:Beta-Green-Survivor-Art.png",
+      "filename": "Beta-Green-Survivor-Art.png",
+      "bytes": 34282
+    },
+    {
+      "title": "File:Beta-Green-Tactician-Art.png",
+      "filename": "Beta-Green-Tactician-Art.png",
+      "bytes": 15420
+    },
+    {
+      "title": "File:Beta-Green-Terror-Art.png",
+      "filename": "Beta-Green-Terror-Art.png",
+      "bytes": 36770
+    },
+    {
+      "title": "File:Beta-Green-ToolsoftheTrade-Art.png",
+      "filename": "Beta-Green-ToolsoftheTrade-Art.png",
+      "bytes": 31474
+    },
+    {
+      "title": "File:Beta-Green-Unload-Art.png",
+      "filename": "Beta-Green-Unload-Art.png",
+      "bytes": 35170
+    },
+    {
+      "title": "File:Beta-Green-Well-LaidPlans-Art.png",
+      "filename": "Beta-Green-Well-LaidPlans-Art.png",
+      "bytes": 28472
+    },
+    {
+      "title": "File:Beta-Green-WraithForm-Art.png",
+      "filename": "Beta-Green-WraithForm-Art.png",
+      "bytes": 33979
+    },
+    {
+      "title": "File:Beta-Purple-Alpha-Art.png",
+      "filename": "Beta-Purple-Alpha-Art.png",
+      "bytes": 29020
+    },
+    {
+      "title": "File:Beta-Purple-BattleHymn-Art.png",
+      "filename": "Beta-Purple-BattleHymn-Art.png",
+      "bytes": 66319
+    },
+    {
+      "title": "File:Beta-Purple-Blasphemy-Art.png",
+      "filename": "Beta-Purple-Blasphemy-Art.png",
+      "bytes": 27777
+    },
+    {
+      "title": "File:Beta-Purple-BowlingBash-Art.png",
+      "filename": "Beta-Purple-BowlingBash-Art.png",
+      "bytes": 30073
+    },
+    {
+      "title": "File:Beta-Purple-Brilliance-Art.png",
+      "filename": "Beta-Purple-Brilliance-Art.png",
+      "bytes": 13704
+    },
+    {
+      "title": "File:Beta-Purple-CarveReality-Art.png",
+      "filename": "Beta-Purple-CarveReality-Art.png",
+      "bytes": 28981
+    },
+    {
+      "title": "File:Beta-Purple-Collect-Art.png",
+      "filename": "Beta-Purple-Collect-Art.png",
+      "bytes": 33371
+    },
+    {
+      "title": "File:Beta-Purple-Conclude-Art.png",
+      "filename": "Beta-Purple-Conclude-Art.png",
+      "bytes": 31798
+    },
+    {
+      "title": "File:Beta-Purple-ConjureBlade-Art.png",
+      "filename": "Beta-Purple-ConjureBlade-Art.png",
+      "bytes": 51732
+    },
+    {
+      "title": "File:Beta-Purple-Consecrate-Art.png",
+      "filename": "Beta-Purple-Consecrate-Art.png",
+      "bytes": 49730
+    },
+    {
+      "title": "File:Beta-Purple-Crescendo-Art.png",
+      "filename": "Beta-Purple-Crescendo-Art.png",
+      "bytes": 42458
+    },
+    {
+      "title": "File:Beta-Purple-CrushJoints-Art.png",
+      "filename": "Beta-Purple-CrushJoints-Art.png",
+      "bytes": 47217
+    },
+    {
+      "title": "File:Beta-Purple-CutThroughFate-Art.png",
+      "filename": "Beta-Purple-CutThroughFate-Art.png",
+      "bytes": 43741
+    },
+    {
+      "title": "File:Beta-Purple-DeceiveReality-Art.png",
+      "filename": "Beta-Purple-DeceiveReality-Art.png",
+      "bytes": 22539
+    },
+    {
+      "title": "File:Beta-Purple-Defend-Art.png",
+      "filename": "Beta-Purple-Defend-Art.png",
+      "bytes": 45208
+    },
+    {
+      "title": "File:Beta-Purple-DeusExMachina-Art.png",
+      "filename": "Beta-Purple-DeusExMachina-Art.png",
+      "bytes": 37295
+    },
+    {
+      "title": "File:Beta-Purple-DevaForm-Art.png",
+      "filename": "Beta-Purple-DevaForm-Art.png",
+      "bytes": 40457
+    },
+    {
+      "title": "File:Beta-Purple-Devotion-Art.png",
+      "filename": "Beta-Purple-Devotion-Art.png",
+      "bytes": 26854
+    },
+    {
+      "title": "File:Beta-Purple-EmptyBody-Art.png",
+      "filename": "Beta-Purple-EmptyBody-Art.png",
+      "bytes": 28552
+    },
+    {
+      "title": "File:Beta-Purple-EmptyFist-Art.png",
+      "filename": "Beta-Purple-EmptyFist-Art.png",
+      "bytes": 22727
+    },
+    {
+      "title": "File:Beta-Purple-EmptyMind-Art.png",
+      "filename": "Beta-Purple-EmptyMind-Art.png",
+      "bytes": 49226
+    },
+    {
+      "title": "File:Beta-Purple-Eruption-Art.png",
+      "filename": "Beta-Purple-Eruption-Art.png",
+      "bytes": 18131
+    },
+    {
+      "title": "File:Beta-Purple-Establishment-Art.png",
+      "filename": "Beta-Purple-Establishment-Art.png",
+      "bytes": 19665
+    },
+    {
+      "title": "File:Beta-Purple-Evaluate-Art.png",
+      "filename": "Beta-Purple-Evaluate-Art.png",
+      "bytes": 22462
+    },
+    {
+      "title": "File:Beta-Purple-Fasting-Art.png",
+      "filename": "Beta-Purple-Fasting-Art.png",
+      "bytes": 44508
+    },
+    {
+      "title": "File:Beta-Purple-FearNoEvil-Art.png",
+      "filename": "Beta-Purple-FearNoEvil-Art.png",
+      "bytes": 59088
+    },
+    {
+      "title": "File:Beta-Purple-FlurryofBlows-Art.png",
+      "filename": "Beta-Purple-FlurryofBlows-Art.png",
+      "bytes": 39482
+    },
+    {
+      "title": "File:Beta-Purple-FlyingSleeves-Art.png",
+      "filename": "Beta-Purple-FlyingSleeves-Art.png",
+      "bytes": 30849
+    },
+    {
+      "title": "File:Beta-Purple-Follow-Up-Art.png",
+      "filename": "Beta-Purple-Follow-Up-Art.png",
+      "bytes": 27132
+    },
+    {
+      "title": "File:Beta-Purple-ForeignInfluence-Art.png",
+      "filename": "Beta-Purple-ForeignInfluence-Art.png",
+      "bytes": 33158
+    },
+    {
+      "title": "File:Beta-Purple-Foresight-Art.png",
+      "filename": "Beta-Purple-Foresight-Art.png",
+      "bytes": 34467
+    },
+    {
+      "title": "File:Beta-Purple-Halt-Art.png",
+      "filename": "Beta-Purple-Halt-Art.png",
+      "bytes": 43058
+    },
+    {
+      "title": "File:Beta-Purple-Indignation-Art.png",
+      "filename": "Beta-Purple-Indignation-Art.png",
+      "bytes": 33655
+    },
+    {
+      "title": "File:Beta-Purple-InnerPeace-Art.png",
+      "filename": "Beta-Purple-InnerPeace-Art.png",
+      "bytes": 31482
+    },
+    {
+      "title": "File:Beta-Purple-Judgment-Art.png",
+      "filename": "Beta-Purple-Judgment-Art.png",
+      "bytes": 28867
+    },
+    {
+      "title": "File:Beta-Purple-JustLucky-Art.png",
+      "filename": "Beta-Purple-JustLucky-Art.png",
+      "bytes": 48234
+    },
+    {
+      "title": "File:Beta-Purple-LessonLearned-Art.png",
+      "filename": "Beta-Purple-LessonLearned-Art.png",
+      "bytes": 39254
+    },
+    {
+      "title": "File:Beta-Purple-LikeWater-Art.png",
+      "filename": "Beta-Purple-LikeWater-Art.png",
+      "bytes": 43943
+    },
+    {
+      "title": "File:Beta-Purple-MasterReality-Art.png",
+      "filename": "Beta-Purple-MasterReality-Art.png",
+      "bytes": 36888
+    },
+    {
+      "title": "File:Beta-Purple-Meditate-Art.png",
+      "filename": "Beta-Purple-Meditate-Art.png",
+      "bytes": 38473
+    },
+    {
+      "title": "File:Beta-Purple-MentalFortress-Art.png",
+      "filename": "Beta-Purple-MentalFortress-Art.png",
+      "bytes": 37289
+    },
+    {
+      "title": "File:Beta-Purple-Nirvana-Art.png",
+      "filename": "Beta-Purple-Nirvana-Art.png",
+      "bytes": 40960
+    },
+    {
+      "title": "File:Beta-Purple-Omniscience-Art.png",
+      "filename": "Beta-Purple-Omniscience-Art.png",
+      "bytes": 43582
+    },
+    {
+      "title": "File:Beta-Purple-Perseverance-Art.png",
+      "filename": "Beta-Purple-Perseverance-Art.png",
+      "bytes": 20195
+    },
+    {
+      "title": "File:Beta-Purple-Pray-Art.png",
+      "filename": "Beta-Purple-Pray-Art.png",
+      "bytes": 6200
+    },
+    {
+      "title": "File:Beta-Purple-PressurePoints-Art.png",
+      "filename": "Beta-Purple-PressurePoints-Art.png",
+      "bytes": 50437
+    },
+    {
+      "title": "File:Beta-Purple-Prostrate-Art.png",
+      "filename": "Beta-Purple-Prostrate-Art.png",
+      "bytes": 66172
+    },
+    {
+      "title": "File:Beta-Purple-Protect-Art.png",
+      "filename": "Beta-Purple-Protect-Art.png",
+      "bytes": 39755
+    },
+    {
+      "title": "File:Beta-Purple-Ragnarok-Art.png",
+      "filename": "Beta-Purple-Ragnarok-Art.png",
+      "bytes": 40388
+    },
+    {
+      "title": "File:Beta-Purple-ReachHeaven-Art.png",
+      "filename": "Beta-Purple-ReachHeaven-Art.png",
+      "bytes": 18687
+    },
+    {
+      "title": "File:Beta-Purple-Rushdown-Art.png",
+      "filename": "Beta-Purple-Rushdown-Art.png",
+      "bytes": 42843
+    },
+    {
+      "title": "File:Beta-Purple-Sanctity-Art.png",
+      "filename": "Beta-Purple-Sanctity-Art.png",
+      "bytes": 35546
+    },
+    {
+      "title": "File:Beta-Purple-SandsofTime-Art.png",
+      "filename": "Beta-Purple-SandsofTime-Art.png",
+      "bytes": 33051
+    },
+    {
+      "title": "File:Beta-Purple-SashWhip-Art.png",
+      "filename": "Beta-Purple-SashWhip-Art.png",
+      "bytes": 47918
+    },
+    {
+      "title": "File:Beta-Purple-Scrawl-Art.png",
+      "filename": "Beta-Purple-Scrawl-Art.png",
+      "bytes": 61686
+    },
+    {
+      "title": "File:Beta-Purple-SignatureMove-Art.png",
+      "filename": "Beta-Purple-SignatureMove-Art.png",
+      "bytes": 27199
+    },
+    {
+      "title": "File:Beta-Purple-SimmeringFury-Art.png",
+      "filename": "Beta-Purple-SimmeringFury-Art.png",
+      "bytes": 24558
+    },
+    {
+      "title": "File:Beta-Purple-SpiritShield-Art.png",
+      "filename": "Beta-Purple-SpiritShield-Art.png",
+      "bytes": 11634
+    },
+    {
+      "title": "File:Beta-Purple-Strike-Art.png",
+      "filename": "Beta-Purple-Strike-Art.png",
+      "bytes": 39044
+    },
+    {
+      "title": "File:Beta-Purple-Study-Art.png",
+      "filename": "Beta-Purple-Study-Art.png",
+      "bytes": 54366
+    },
+    {
+      "title": "File:Beta-Purple-Swivel-Art.png",
+      "filename": "Beta-Purple-Swivel-Art.png",
+      "bytes": 44392
+    },
+    {
+      "title": "File:Beta-Purple-TalktotheHand-Art.png",
+      "filename": "Beta-Purple-TalktotheHand-Art.png",
+      "bytes": 17043
+    },
+    {
+      "title": "File:Beta-Purple-Tantrum-Art.png",
+      "filename": "Beta-Purple-Tantrum-Art.png",
+      "bytes": 30366
+    },
+    {
+      "title": "File:Beta-Purple-ThirdEye-Art.png",
+      "filename": "Beta-Purple-ThirdEye-Art.png",
+      "bytes": 50687
+    },
+    {
+      "title": "File:Beta-Purple-Tranquility-Art.png",
+      "filename": "Beta-Purple-Tranquility-Art.png",
+      "bytes": 10299
+    },
+    {
+      "title": "File:Beta-Purple-Vault-Art.png",
+      "filename": "Beta-Purple-Vault-Art.png",
+      "bytes": 19242
+    },
+    {
+      "title": "File:Beta-Purple-Vigilance-Art.png",
+      "filename": "Beta-Purple-Vigilance-Art.png",
+      "bytes": 33466
+    },
+    {
+      "title": "File:Beta-Purple-Wallop-Art.png",
+      "filename": "Beta-Purple-Wallop-Art.png",
+      "bytes": 29450
+    },
+    {
+      "title": "File:Beta-Purple-WaveoftheHand-Art.png",
+      "filename": "Beta-Purple-WaveoftheHand-Art.png",
+      "bytes": 33307
+    },
+    {
+      "title": "File:Beta-Purple-Weave-Art.png",
+      "filename": "Beta-Purple-Weave-Art.png",
+      "bytes": 46875
+    },
+    {
+      "title": "File:Beta-Purple-WheelKick-Art.png",
+      "filename": "Beta-Purple-WheelKick-Art.png",
+      "bytes": 26299
+    },
+    {
+      "title": "File:Beta-Purple-WindmillStrike-Art.png",
+      "filename": "Beta-Purple-WindmillStrike-Art.png",
+      "bytes": 54962
+    },
+    {
+      "title": "File:Beta-Purple-Wish-Art.png",
+      "filename": "Beta-Purple-Wish-Art.png",
+      "bytes": 38328
+    },
+    {
+      "title": "File:Beta-Purple-Worship-Art.png",
+      "filename": "Beta-Purple-Worship-Art.png",
+      "bytes": 49061
+    },
+    {
+      "title": "File:Beta-Purple-WreathofFlame-Art.png",
+      "filename": "Beta-Purple-WreathofFlame-Art.png",
+      "bytes": 57331
+    },
+    {
+      "title": "File:Beta-Red-Anger-Art.png",
+      "filename": "Beta-Red-Anger-Art.png",
+      "bytes": 33935
+    },
+    {
+      "title": "File:Beta-Red-Armaments-Art.png",
+      "filename": "Beta-Red-Armaments-Art.png",
+      "bytes": 12224
+    },
+    {
+      "title": "File:Beta-Red-Barricade-Art.png",
+      "filename": "Beta-Red-Barricade-Art.png",
+      "bytes": 36213
+    },
+    {
+      "title": "File:Beta-Red-Bash-Art.png",
+      "filename": "Beta-Red-Bash-Art.png",
+      "bytes": 32383
+    },
+    {
+      "title": "File:Beta-Red-BattleTrance-Art.png",
+      "filename": "Beta-Red-BattleTrance-Art.png",
+      "bytes": 49026
+    },
+    {
+      "title": "File:Beta-Red-Berserk-Art.png",
+      "filename": "Beta-Red-Berserk-Art.png",
+      "bytes": 33209
+    },
+    {
+      "title": "File:Beta-Red-BloodforBlood-Art.png",
+      "filename": "Beta-Red-BloodforBlood-Art.png",
+      "bytes": 21273
+    },
+    {
+      "title": "File:Beta-Red-Bloodletting-Art.png",
+      "filename": "Beta-Red-Bloodletting-Art.png",
+      "bytes": 28989
+    },
+    {
+      "title": "File:Beta-Red-Bludgeon-Art.png",
+      "filename": "Beta-Red-Bludgeon-Art.png",
+      "bytes": 30755
+    },
+    {
+      "title": "File:Beta-Red-BodySlam-Art.png",
+      "filename": "Beta-Red-BodySlam-Art.png",
+      "bytes": 28782
+    },
+    {
+      "title": "File:Beta-Red-Brutality-Art.png",
+      "filename": "Beta-Red-Brutality-Art.png",
+      "bytes": 36823
+    },
+    {
+      "title": "File:Beta-Red-BurningPact-Art.png",
+      "filename": "Beta-Red-BurningPact-Art.png",
+      "bytes": 41030
+    },
+    {
+      "title": "File:Beta-Red-Carnage-Art.png",
+      "filename": "Beta-Red-Carnage-Art.png",
+      "bytes": 50737
+    },
+    {
+      "title": "File:Beta-Red-Clash-Art.png",
+      "filename": "Beta-Red-Clash-Art.png",
+      "bytes": 25184
+    },
+    {
+      "title": "File:Beta-Red-Cleave-Art.png",
+      "filename": "Beta-Red-Cleave-Art.png",
+      "bytes": 10576
+    },
+    {
+      "title": "File:Beta-Red-Clothesline-Art.png",
+      "filename": "Beta-Red-Clothesline-Art.png",
+      "bytes": 24796
+    },
+    {
+      "title": "File:Beta-Red-Combust-Art.png",
+      "filename": "Beta-Red-Combust-Art.png",
+      "bytes": 42789
+    },
+    {
+      "title": "File:Beta-Red-Corruption-Art.png",
+      "filename": "Beta-Red-Corruption-Art.png",
+      "bytes": 15462
+    },
+    {
+      "title": "File:Beta-Red-DarkEmbrace-Art.png",
+      "filename": "Beta-Red-DarkEmbrace-Art.png",
+      "bytes": 19287
+    },
+    {
+      "title": "File:Beta-Red-Defend-Art.png",
+      "filename": "Beta-Red-Defend-Art.png",
+      "bytes": 18570
+    },
+    {
+      "title": "File:Beta-Red-DemonForm-Art.png",
+      "filename": "Beta-Red-DemonForm-Art.png",
+      "bytes": 18959
+    },
+    {
+      "title": "File:Beta-Red-Disarm-Art.png",
+      "filename": "Beta-Red-Disarm-Art.png",
+      "bytes": 25292
+    },
+    {
+      "title": "File:Beta-Red-DoubleTap-Art.png",
+      "filename": "Beta-Red-DoubleTap-Art.png",
+      "bytes": 17797
+    },
+    {
+      "title": "File:Beta-Red-Dropkick-Art.png",
+      "filename": "Beta-Red-Dropkick-Art.png",
+      "bytes": 21318
+    },
+    {
+      "title": "File:Beta-Red-DualWield-Art.png",
+      "filename": "Beta-Red-DualWield-Art.png",
+      "bytes": 14165
+    },
+    {
+      "title": "File:Beta-Red-Entrench-Art.png",
+      "filename": "Beta-Red-Entrench-Art.png",
+      "bytes": 6786
+    },
+    {
+      "title": "File:Beta-Red-Evolve-Art.png",
+      "filename": "Beta-Red-Evolve-Art.png",
+      "bytes": 38993
+    },
+    {
+      "title": "File:Beta-Red-Exhume-Art.png",
+      "filename": "Beta-Red-Exhume-Art.png",
+      "bytes": 26910
+    },
+    {
+      "title": "File:Beta-Red-Feed-Art.png",
+      "filename": "Beta-Red-Feed-Art.png",
+      "bytes": 11494
+    },
+    {
+      "title": "File:Beta-Red-FeelNoPain-Art.png",
+      "filename": "Beta-Red-FeelNoPain-Art.png",
+      "bytes": 16701
+    },
+    {
+      "title": "File:Beta-Red-FiendFire-Art.png",
+      "filename": "Beta-Red-FiendFire-Art.png",
+      "bytes": 29748
+    },
+    {
+      "title": "File:Beta-Red-FireBreathing-Art.png",
+      "filename": "Beta-Red-FireBreathing-Art.png",
+      "bytes": 20262
+    },
+    {
+      "title": "File:Beta-Red-FlameBarrier-Art.png",
+      "filename": "Beta-Red-FlameBarrier-Art.png",
+      "bytes": 31846
+    },
+    {
+      "title": "File:Beta-Red-Flex-Art.png",
+      "filename": "Beta-Red-Flex-Art.png",
+      "bytes": 26886
+    },
+    {
+      "title": "File:Beta-Red-GhostlyArmor-Art.png",
+      "filename": "Beta-Red-GhostlyArmor-Art.png",
+      "bytes": 17026
+    },
+    {
+      "title": "File:Beta-Red-Havoc-Art.png",
+      "filename": "Beta-Red-Havoc-Art.png",
+      "bytes": 18837
+    },
+    {
+      "title": "File:Beta-Red-Headbutt-Art.png",
+      "filename": "Beta-Red-Headbutt-Art.png",
+      "bytes": 30893
+    },
+    {
+      "title": "File:Beta-Red-HeavyBlade-Art.png",
+      "filename": "Beta-Red-HeavyBlade-Art.png",
+      "bytes": 19824
+    },
+    {
+      "title": "File:Beta-Red-Hemokinesis-Art.png",
+      "filename": "Beta-Red-Hemokinesis-Art.png",
+      "bytes": 23612
+    },
+    {
+      "title": "File:Beta-Red-Immolate-Art.png",
+      "filename": "Beta-Red-Immolate-Art.png",
+      "bytes": 44705
+    },
+    {
+      "title": "File:Beta-Red-Impervious-Art.png",
+      "filename": "Beta-Red-Impervious-Art.png",
+      "bytes": 18294
+    },
+    {
+      "title": "File:Beta-Red-InfernalBlade-Art.png",
+      "filename": "Beta-Red-InfernalBlade-Art.png",
+      "bytes": 25827
+    },
+    {
+      "title": "File:Beta-Red-Inflame-Art.png",
+      "filename": "Beta-Red-Inflame-Art.png",
+      "bytes": 29508
+    },
+    {
+      "title": "File:Beta-Red-Intimidate-Art.png",
+      "filename": "Beta-Red-Intimidate-Art.png",
+      "bytes": 18290
+    },
+    {
+      "title": "File:Beta-Red-IronWave-Art.png",
+      "filename": "Beta-Red-IronWave-Art.png",
+      "bytes": 32482
+    },
+    {
+      "title": "File:Beta-Red-Juggernaut-Art.png",
+      "filename": "Beta-Red-Juggernaut-Art.png",
+      "bytes": 22703
+    },
+    {
+      "title": "File:Beta-Red-LimitBreak-Art.png",
+      "filename": "Beta-Red-LimitBreak-Art.png",
+      "bytes": 26262
+    },
+    {
+      "title": "File:Beta-Red-Metallicize-Art.png",
+      "filename": "Beta-Red-Metallicize-Art.png",
+      "bytes": 55613
+    },
+    {
+      "title": "File:Beta-Red-Offering-Art.png",
+      "filename": "Beta-Red-Offering-Art.png",
+      "bytes": 37333
+    },
+    {
+      "title": "File:Beta-Red-PerfectedStrike-Art.png",
+      "filename": "Beta-Red-PerfectedStrike-Art.png",
+      "bytes": 21384
+    },
+    {
+      "title": "File:Beta-Red-PommelStrike-Art.png",
+      "filename": "Beta-Red-PommelStrike-Art.png",
+      "bytes": 35104
+    },
+    {
+      "title": "File:Beta-Red-PowerThrough-Art.png",
+      "filename": "Beta-Red-PowerThrough-Art.png",
+      "bytes": 15714
+    },
+    {
+      "title": "File:Beta-Red-Pummel-Art.png",
+      "filename": "Beta-Red-Pummel-Art.png",
+      "bytes": 30883
+    },
+    {
+      "title": "File:Beta-Red-Rage-Art.png",
+      "filename": "Beta-Red-Rage-Art.png",
+      "bytes": 17279
+    },
+    {
+      "title": "File:Beta-Red-Rampage-Art.png",
+      "filename": "Beta-Red-Rampage-Art.png",
+      "bytes": 14394
+    },
+    {
+      "title": "File:Beta-Red-Reaper-Art.png",
+      "filename": "Beta-Red-Reaper-Art.png",
+      "bytes": 14024
+    },
+    {
+      "title": "File:Beta-Red-RecklessCharge-Art.png",
+      "filename": "Beta-Red-RecklessCharge-Art.png",
+      "bytes": 12507
+    },
+    {
+      "title": "File:Beta-Red-Rupture-Art.png",
+      "filename": "Beta-Red-Rupture-Art.png",
+      "bytes": 48983
+    },
+    {
+      "title": "File:Beta-Red-SearingBlow-Art.png",
+      "filename": "Beta-Red-SearingBlow-Art.png",
+      "bytes": 19316
+    },
+    {
+      "title": "File:Beta-Red-SecondWind-Art.png",
+      "filename": "Beta-Red-SecondWind-Art.png",
+      "bytes": 41163
+    },
+    {
+      "title": "File:Beta-Red-SeeingRed-Art.png",
+      "filename": "Beta-Red-SeeingRed-Art.png",
+      "bytes": 23306
+    },
+    {
+      "title": "File:Beta-Red-Sentinel-Art.png",
+      "filename": "Beta-Red-Sentinel-Art.png",
+      "bytes": 38532
+    },
+    {
+      "title": "File:Beta-Red-SeverSoul-Art.png",
+      "filename": "Beta-Red-SeverSoul-Art.png",
+      "bytes": 24887
+    },
+    {
+      "title": "File:Beta-Red-Shockwave-Art.png",
+      "filename": "Beta-Red-Shockwave-Art.png",
+      "bytes": 14943
+    },
+    {
+      "title": "File:Beta-Red-ShrugItOff-Art.png",
+      "filename": "Beta-Red-ShrugItOff-Art.png",
+      "bytes": 25830
+    },
+    {
+      "title": "File:Beta-Red-SpotWeakness-Art.png",
+      "filename": "Beta-Red-SpotWeakness-Art.png",
+      "bytes": 19051
+    },
+    {
+      "title": "File:Beta-Red-Strike-Art.png",
+      "filename": "Beta-Red-Strike-Art.png",
+      "bytes": 27388
+    },
+    {
+      "title": "File:Beta-Red-SwordBoomerang-Art.png",
+      "filename": "Beta-Red-SwordBoomerang-Art.png",
+      "bytes": 22284
+    },
+    {
+      "title": "File:Beta-Red-Thunderclap-Art.png",
+      "filename": "Beta-Red-Thunderclap-Art.png",
+      "bytes": 23622
+    },
+    {
+      "title": "File:Beta-Red-TrueGrit-Art.png",
+      "filename": "Beta-Red-TrueGrit-Art.png",
+      "bytes": 18758
+    },
+    {
+      "title": "File:Beta-Red-TwinStrike-Art.png",
+      "filename": "Beta-Red-TwinStrike-Art.png",
+      "bytes": 46179
+    },
+    {
+      "title": "File:Beta-Red-Uppercut-Art.png",
+      "filename": "Beta-Red-Uppercut-Art.png",
+      "bytes": 17697
+    },
+    {
+      "title": "File:Beta-Red-Warcry-Art.png",
+      "filename": "Beta-Red-Warcry-Art.png",
+      "bytes": 16848
+    },
+    {
+      "title": "File:Beta-Red-Whirlwind-Art.png",
+      "filename": "Beta-Red-Whirlwind-Art.png",
+      "bytes": 46967
+    },
+    {
+      "title": "File:Beta-Red-WildStrike-Art.png",
+      "filename": "Beta-Red-WildStrike-Art.png",
+      "bytes": 27842
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Automation-Art.png",
+      "filename": "StS2 Beta-Colorless-Automation-Art.png",
+      "bytes": 11750
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-BeaconOfHope-Art.png",
+      "filename": "StS2 Beta-Colorless-BeaconOfHope-Art.png",
+      "bytes": 38160
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-BeatDown-Art.png",
+      "filename": "StS2 Beta-Colorless-BeatDown-Art.png",
+      "bytes": 133245
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Beckon-Art.png",
+      "filename": "StS2 Beta-Colorless-Beckon-Art.png",
+      "bytes": 490402
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-BelieveInYou-Art.png",
+      "filename": "StS2 Beta-Colorless-BelieveInYou-Art.png",
+      "bytes": 43006
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-BrightestFlame-Art.png",
+      "filename": "StS2 Beta-Colorless-BrightestFlame-Art.png",
+      "bytes": 437347
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Calamity-Art.png",
+      "filename": "StS2 Beta-Colorless-Calamity-Art.png",
+      "bytes": 8346
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Catastrophe-Art.png",
+      "filename": "StS2 Beta-Colorless-Catastrophe-Art.png",
+      "bytes": 8112
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Coordinate-Art.png",
+      "filename": "StS2 Beta-Colorless-Coordinate-Art.png",
+      "bytes": 74852
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Debris-Art.png",
+      "filename": "StS2 Beta-Colorless-Debris-Art.png",
+      "bytes": 422406
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Disintegration-Art.png",
+      "filename": "StS2 Beta-Colorless-Disintegration-Art.png",
+      "bytes": 59645
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Entropy-Art.png",
+      "filename": "StS2 Beta-Colorless-Entropy-Art.png",
+      "bytes": 9668
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Fasten-Art.png",
+      "filename": "StS2 Beta-Colorless-Fasten-Art.png",
+      "bytes": 101479
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Fisticuffs-Art.png",
+      "filename": "StS2 Beta-Colorless-Fisticuffs-Art.png",
+      "bytes": 8794
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-FranticEscape-Art.png",
+      "filename": "StS2 Beta-Colorless-FranticEscape-Art.png",
+      "bytes": 14076
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Fuel-Art.png",
+      "filename": "StS2 Beta-Colorless-Fuel-Art.png",
+      "bytes": 226190
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-GangUp-Art.png",
+      "filename": "StS2 Beta-Colorless-GangUp-Art.png",
+      "bytes": 92281
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-GiantRock-Art.png",
+      "filename": "StS2 Beta-Colorless-GiantRock-Art.png",
+      "bytes": 820289
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-HiddenGem-Art.png",
+      "filename": "StS2 Beta-Colorless-HiddenGem-Art.png",
+      "bytes": 647282
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-HuddleUp-Art.png",
+      "filename": "StS2 Beta-Colorless-HuddleUp-Art.png",
+      "bytes": 66117
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Infection-Art.png",
+      "filename": "StS2 Beta-Colorless-Infection-Art.png",
+      "bytes": 20413
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Intercept-Art.png",
+      "filename": "StS2 Beta-Colorless-Intercept-Art.png",
+      "bytes": 36909
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Jackpot-Art.png",
+      "filename": "StS2 Beta-Colorless-Jackpot-Art.png",
+      "bytes": 14498
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Knockdown-Art.png",
+      "filename": "StS2 Beta-Colorless-Knockdown-Art.png",
+      "bytes": 319163
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Lift-Art.png",
+      "filename": "StS2 Beta-Colorless-Lift-Art.png",
+      "bytes": 512301
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Luminesce-Art.png",
+      "filename": "StS2 Beta-Colorless-Luminesce-Art.png",
+      "bytes": 30329
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Maul-Art.png",
+      "filename": "StS2 Beta-Colorless-Maul-Art.png",
+      "bytes": 115330
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Mimic-Art.png",
+      "filename": "StS2 Beta-Colorless-Mimic-Art.png",
+      "bytes": 89338
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-MindRot-Art.png",
+      "filename": "StS2 Beta-Colorless-MindRot-Art.png",
+      "bytes": 59617
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-MinionSacrifice-Art.png",
+      "filename": "StS2 Beta-Colorless-MinionSacrifice-Art.png",
+      "bytes": 132079
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-MinionStrike-Art.png",
+      "filename": "StS2 Beta-Colorless-MinionStrike-Art.png",
+      "bytes": 49309
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Nostalgia-Art.png",
+      "filename": "StS2 Beta-Colorless-Nostalgia-Art.png",
+      "bytes": 7838
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Omnislice-Art.png",
+      "filename": "StS2 Beta-Colorless-Omnislice-Art.png",
+      "bytes": 524264
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-PrepTime-Art.png",
+      "filename": "StS2 Beta-Colorless-PrepTime-Art.png",
+      "bytes": 8285
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Production-Art.png",
+      "filename": "StS2 Beta-Colorless-Production-Art.png",
+      "bytes": 89708
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Prowess-Art.png",
+      "filename": "StS2 Beta-Colorless-Prowess-Art.png",
+      "bytes": 12099
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Rally-Art.png",
+      "filename": "StS2 Beta-Colorless-Rally-Art.png",
+      "bytes": 30899
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Relax-Art.png",
+      "filename": "StS2 Beta-Colorless-Relax-Art.png",
+      "bytes": 57110
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Rend-Art.png",
+      "filename": "StS2 Beta-Colorless-Rend-Art.png",
+      "bytes": 5875
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-RollingBoulder-Art.png",
+      "filename": "StS2 Beta-Colorless-RollingBoulder-Art.png",
+      "bytes": 19927
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Salvo-Art.png",
+      "filename": "StS2 Beta-Colorless-Salvo-Art.png",
+      "bytes": 8516
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Scrawl-Art.png",
+      "filename": "StS2 Beta-Colorless-Scrawl-Art.png",
+      "bytes": 14927
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-SeekerStrike-Art.png",
+      "filename": "StS2 Beta-Colorless-SeekerStrike-Art.png",
+      "bytes": 22753
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Shockwave-Art.png",
+      "filename": "StS2 Beta-Colorless-Shockwave-Art.png",
+      "bytes": 75856
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Sloth-Art.png",
+      "filename": "StS2 Beta-Colorless-Sloth-Art.png",
+      "bytes": 264107
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Soot-Art.png",
+      "filename": "StS2 Beta-Colorless-Soot-Art.png",
+      "bytes": 106641
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Soul-Art.png",
+      "filename": "StS2 Beta-Colorless-Soul-Art.png",
+      "bytes": 42890
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-SovereignBlade-Art.png",
+      "filename": "StS2 Beta-Colorless-SovereignBlade-Art.png",
+      "bytes": 109485
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Splash-Art.png",
+      "filename": "StS2 Beta-Colorless-Splash-Art.png",
+      "bytes": 125859
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Stratagem-Art.png",
+      "filename": "StS2 Beta-Colorless-Stratagem-Art.png",
+      "bytes": 6971
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-SweepingGaze-Art.png",
+      "filename": "StS2 Beta-Colorless-SweepingGaze-Art.png",
+      "bytes": 117072
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-UltimateDefend-Art.png",
+      "filename": "StS2 Beta-Colorless-UltimateDefend-Art.png",
+      "bytes": 5091
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-UltimateStrike-Art.png",
+      "filename": "StS2 Beta-Colorless-UltimateStrike-Art.png",
+      "bytes": 185203
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Volley-Art.png",
+      "filename": "StS2 Beta-Colorless-Volley-Art.png",
+      "bytes": 439838
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-WasteAway-Art.png",
+      "filename": "StS2 Beta-Colorless-WasteAway-Art.png",
+      "bytes": 207314
+    },
+    {
+      "title": "File:StS2 Beta-Colorless-Whistle-Art.png",
+      "filename": "StS2 Beta-Colorless-Whistle-Art.png",
+      "bytes": 66426
+    },
+    {
+      "title": "File:StS2 Beta-Curse-AscendersBane-Art.png",
+      "filename": "StS2 Beta-Curse-AscendersBane-Art.png",
+      "bytes": 16755
+    },
+    {
+      "title": "File:StS2 Beta-Curse-BadLuck-Art.png",
+      "filename": "StS2 Beta-Curse-BadLuck-Art.png",
+      "bytes": 515260
+    },
+    {
+      "title": "File:StS2 Beta-Curse-Enthralled-Art.png",
+      "filename": "StS2 Beta-Curse-Enthralled-Art.png",
+      "bytes": 258171
+    },
+    {
+      "title": "File:StS2 Beta-Curse-Greed-Art.png",
+      "filename": "StS2 Beta-Curse-Greed-Art.png",
+      "bytes": 702501
+    },
+    {
+      "title": "File:StS2 Beta-Curse-PoorSleep-Art.png",
+      "filename": "StS2 Beta-Curse-PoorSleep-Art.png",
+      "bytes": 11800
+    },
+    {
+      "title": "File:StS2 Beta-Curse-SporeMind-Art.png",
+      "filename": "StS2 Beta-Curse-SporeMind-Art.png",
+      "bytes": 717472
+    },
+    {
+      "title": "File:StS2 Beta-Defect-AdaptiveStrike-Art.png",
+      "filename": "StS2 Beta-Defect-AdaptiveStrike-Art.png",
+      "bytes": 13514
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Barrage-Art.png",
+      "filename": "StS2 Beta-Defect-Barrage-Art.png",
+      "bytes": 50896
+    },
+    {
+      "title": "File:StS2 Beta-Defect-BoostAway-Art.png",
+      "filename": "StS2 Beta-Defect-BoostAway-Art.png",
+      "bytes": 33482
+    },
+    {
+      "title": "File:StS2 Beta-Defect-BulkUp-Art.png",
+      "filename": "StS2 Beta-Defect-BulkUp-Art.png",
+      "bytes": 57647
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Compact-Art.png",
+      "filename": "StS2 Beta-Defect-Compact-Art.png",
+      "bytes": 378963
+    },
+    {
+      "title": "File:StS2 Beta-Defect-ConsumingShadow-Art.png",
+      "filename": "StS2 Beta-Defect-ConsumingShadow-Art.png",
+      "bytes": 345096
+    },
+    {
+      "title": "File:StS2 Beta-Defect-EnergySurge-Art.png",
+      "filename": "StS2 Beta-Defect-EnergySurge-Art.png",
+      "bytes": 49318
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Feral-Art.png",
+      "filename": "StS2 Beta-Defect-Feral-Art.png",
+      "bytes": 22600
+    },
+    {
+      "title": "File:StS2 Beta-Defect-FightThrough-Art.png",
+      "filename": "StS2 Beta-Defect-FightThrough-Art.png",
+      "bytes": 644680
+    },
+    {
+      "title": "File:StS2 Beta-Defect-FlakCannon-Art.png",
+      "filename": "StS2 Beta-Defect-FlakCannon-Art.png",
+      "bytes": 235631
+    },
+    {
+      "title": "File:StS2 Beta-Defect-FocusedStrike-Art.png",
+      "filename": "StS2 Beta-Defect-FocusedStrike-Art.png",
+      "bytes": 99461
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Glasswork-Art.png",
+      "filename": "StS2 Beta-Defect-Glasswork-Art.png",
+      "bytes": 270108
+    },
+    {
+      "title": "File:StS2 Beta-Defect-GunkUp-Art.png",
+      "filename": "StS2 Beta-Defect-GunkUp-Art.png",
+      "bytes": 29849
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Hailstorm-Art.png",
+      "filename": "StS2 Beta-Defect-Hailstorm-Art.png",
+      "bytes": 223269
+    },
+    {
+      "title": "File:StS2 Beta-Defect-HelixDrill-Art.png",
+      "filename": "StS2 Beta-Defect-HelixDrill-Art.png",
+      "bytes": 275863
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Hotfix-Art.png",
+      "filename": "StS2 Beta-Defect-Hotfix-Art.png",
+      "bytes": 174006
+    },
+    {
+      "title": "File:StS2 Beta-Defect-IceLance-Art.png",
+      "filename": "StS2 Beta-Defect-IceLance-Art.png",
+      "bytes": 71292
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Ignition-Art.png",
+      "filename": "StS2 Beta-Defect-Ignition-Art.png",
+      "bytes": 89340
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Iteration-Art.png",
+      "filename": "StS2 Beta-Defect-Iteration-Art.png",
+      "bytes": 421854
+    },
+    {
+      "title": "File:StS2 Beta-Defect-LightningRod-Art.png",
+      "filename": "StS2 Beta-Defect-LightningRod-Art.png",
+      "bytes": 66666
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Modded-Art.png",
+      "filename": "StS2 Beta-Defect-Modded-Art.png",
+      "bytes": 251465
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Quadcast-Art.png",
+      "filename": "StS2 Beta-Defect-Quadcast-Art.png",
+      "bytes": 332008
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Refract-Art.png",
+      "filename": "StS2 Beta-Defect-Refract-Art.png",
+      "bytes": 99679
+    },
+    {
+      "title": "File:StS2 Beta-Defect-RocketPunch-Art.png",
+      "filename": "StS2 Beta-Defect-RocketPunch-Art.png",
+      "bytes": 45437
+    },
+    {
+      "title": "File:StS2 Beta-Defect-ShadowShield-Art.png",
+      "filename": "StS2 Beta-Defect-ShadowShield-Art.png",
+      "bytes": 200612
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Shatter-Art.png",
+      "filename": "StS2 Beta-Defect-Shatter-Art.png",
+      "bytes": 442041
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Smokestack-Art.png",
+      "filename": "StS2 Beta-Defect-Smokestack-Art.png",
+      "bytes": 603218
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Spinner-Art.png",
+      "filename": "StS2 Beta-Defect-Spinner-Art.png",
+      "bytes": 524012
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Subroutine-Art.png",
+      "filename": "StS2 Beta-Defect-Subroutine-Art.png",
+      "bytes": 390190
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Synchronize-Art.png",
+      "filename": "StS2 Beta-Defect-Synchronize-Art.png",
+      "bytes": 453402
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Synthesis-Art.png",
+      "filename": "StS2 Beta-Defect-Synthesis-Art.png",
+      "bytes": 225164
+    },
+    {
+      "title": "File:StS2 Beta-Defect-TeslaCoil-Art.png",
+      "filename": "StS2 Beta-Defect-TeslaCoil-Art.png",
+      "bytes": 117742
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Thunder-Art.png",
+      "filename": "StS2 Beta-Defect-Thunder-Art.png",
+      "bytes": 84081
+    },
+    {
+      "title": "File:StS2 Beta-Defect-TrashToTreasure-Art.png",
+      "filename": "StS2 Beta-Defect-TrashToTreasure-Art.png",
+      "bytes": 322867
+    },
+    {
+      "title": "File:StS2 Beta-Defect-TURBO-Art.png",
+      "filename": "StS2 Beta-Defect-TURBO-Art.png",
+      "bytes": 126274
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Uproar-Art.png",
+      "filename": "StS2 Beta-Defect-Uproar-Art.png",
+      "bytes": 244507
+    },
+    {
+      "title": "File:StS2 Beta-Defect-Voltaic-Art.png",
+      "filename": "StS2 Beta-Defect-Voltaic-Art.png",
+      "bytes": 401750
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Cascade-Art.png",
+      "filename": "StS2 Beta-Ironclad-Cascade-Art.png",
+      "bytes": 49357
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Colossus-Art.png",
+      "filename": "StS2 Beta-Ironclad-Colossus-Art.png",
+      "bytes": 13798
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Conflagration-Art.png",
+      "filename": "StS2 Beta-Ironclad-Conflagration-Art.png",
+      "bytes": 13962
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-CrimsonMantle-Art.png",
+      "filename": "StS2 Beta-Ironclad-CrimsonMantle-Art.png",
+      "bytes": 9473
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-DrumOfBattle-Art.png",
+      "filename": "StS2 Beta-Ironclad-DrumOfBattle-Art.png",
+      "bytes": 67325
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-FightMe-Art.png",
+      "filename": "StS2 Beta-Ironclad-FightMe-Art.png",
+      "bytes": 17058
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Juggling-Art.png",
+      "filename": "StS2 Beta-Ironclad-Juggling-Art.png",
+      "bytes": 42436
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-NotYet-Art.png",
+      "filename": "StS2 Beta-Ironclad-NotYet-Art.png",
+      "bytes": 461067
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Pillage-Art.png",
+      "filename": "StS2 Beta-Ironclad-Pillage-Art.png",
+      "bytes": 41163
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Spite-Art.png",
+      "filename": "StS2 Beta-Ironclad-Spite-Art.png",
+      "bytes": 220529
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Tank-Art.png",
+      "filename": "StS2 Beta-Ironclad-Tank-Art.png",
+      "bytes": 59579
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Unmovable-Art.png",
+      "filename": "StS2 Beta-Ironclad-Unmovable-Art.png",
+      "bytes": 5843
+    },
+    {
+      "title": "File:StS2 Beta-Ironclad-Vicious-Art.png",
+      "filename": "StS2 Beta-Ironclad-Vicious-Art.png",
+      "bytes": 15887
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Afterlife-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Afterlife-Art.png",
+      "bytes": 10123
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-BansheesCry-Art.png",
+      "filename": "StS2 Beta-Necrobinder-BansheesCry-Art.png",
+      "bytes": 60639
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Bodyguard-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Bodyguard-Art.png",
+      "bytes": 173856
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-BoneShards-Art.png",
+      "filename": "StS2 Beta-Necrobinder-BoneShards-Art.png",
+      "bytes": 10927
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Bury-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Bury-Art.png",
+      "bytes": 527722
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-CallOfTheVoid-Art.png",
+      "filename": "StS2 Beta-Necrobinder-CallOfTheVoid-Art.png",
+      "bytes": 23981
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-DanseMacabre-Art.png",
+      "filename": "StS2 Beta-Necrobinder-DanseMacabre-Art.png",
+      "bytes": 9046
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-DeathsDoor-Art.png",
+      "filename": "StS2 Beta-Necrobinder-DeathsDoor-Art.png",
+      "bytes": 9733
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Debilitate-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Debilitate-Art.png",
+      "bytes": 50227
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Defile-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Defile-Art.png",
+      "bytes": 12898
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Delay-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Delay-Art.png",
+      "bytes": 9031
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Demesne-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Demesne-Art.png",
+      "bytes": 14172
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-DevourLife-Art.png",
+      "filename": "StS2 Beta-Necrobinder-DevourLife-Art.png",
+      "bytes": 6572
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Dirge-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Dirge-Art.png",
+      "bytes": 11255
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Dredge-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Dredge-Art.png",
+      "bytes": 28510
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Eidolon-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Eidolon-Art.png",
+      "bytes": 59292
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-EnfeeblingTouch-Art.png",
+      "filename": "StS2 Beta-Necrobinder-EnfeeblingTouch-Art.png",
+      "bytes": 190785
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-ForbiddenGrimoire-Art.png",
+      "filename": "StS2 Beta-Necrobinder-ForbiddenGrimoire-Art.png",
+      "bytes": 142534
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-GlimpseBeyond-Art.png",
+      "filename": "StS2 Beta-Necrobinder-GlimpseBeyond-Art.png",
+      "bytes": 47052
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Graveblast-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Graveblast-Art.png",
+      "bytes": 442830
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Hang-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Hang-Art.png",
+      "bytes": 90664
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Haunt-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Haunt-Art.png",
+      "bytes": 7982
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Invoke-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Invoke-Art.png",
+      "bytes": 12764
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-LegionOfBone-Art.png",
+      "filename": "StS2 Beta-Necrobinder-LegionOfBone-Art.png",
+      "bytes": 78002
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Lethality-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Lethality-Art.png",
+      "bytes": 326073
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Misery-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Misery-Art.png",
+      "bytes": 18751
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-NecroMastery-Art.png",
+      "filename": "StS2 Beta-Necrobinder-NecroMastery-Art.png",
+      "bytes": 12146
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Neurosurge-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Neurosurge-Art.png",
+      "bytes": 25525
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Pagestorm-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Pagestorm-Art.png",
+      "bytes": 556258
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-PullFromBelow-Art.png",
+      "filename": "StS2 Beta-Necrobinder-PullFromBelow-Art.png",
+      "bytes": 25287
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Rattle-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Rattle-Art.png",
+      "bytes": 73357
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Reap-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Reap-Art.png",
+      "bytes": 4312
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-ReaperForm-Art.png",
+      "filename": "StS2 Beta-Necrobinder-ReaperForm-Art.png",
+      "bytes": 694373
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-RightHandHand-Art.png",
+      "filename": "StS2 Beta-Necrobinder-RightHandHand-Art.png",
+      "bytes": 217944
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-SculptingStrike-Art.png",
+      "filename": "StS2 Beta-Necrobinder-SculptingStrike-Art.png",
+      "bytes": 71505
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Seance-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Seance-Art.png",
+      "bytes": 17125
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Severance-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Severance-Art.png",
+      "bytes": 11035
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Shroud-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Shroud-Art.png",
+      "bytes": 5921
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-SleightOfFlesh-Art.png",
+      "filename": "StS2 Beta-Necrobinder-SleightOfFlesh-Art.png",
+      "bytes": 12151
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Snap-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Snap-Art.png",
+      "bytes": 7050
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-SoulStorm-Art.png",
+      "filename": "StS2 Beta-Necrobinder-SoulStorm-Art.png",
+      "bytes": 15382
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Sow-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Sow-Art.png",
+      "bytes": 10959
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-SpiritOfAsh-Art.png",
+      "filename": "StS2 Beta-Necrobinder-SpiritOfAsh-Art.png",
+      "bytes": 502350
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Squeeze-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Squeeze-Art.png",
+      "bytes": 190063
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-TheScythe-Art.png",
+      "filename": "StS2 Beta-Necrobinder-TheScythe-Art.png",
+      "bytes": 9741
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Transfigure-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Transfigure-Art.png",
+      "bytes": 214799
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Undeath-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Undeath-Art.png",
+      "bytes": 15723
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Veilpiercer-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Veilpiercer-Art.png",
+      "bytes": 450599
+    },
+    {
+      "title": "File:StS2 Beta-Necrobinder-Wisp-Art.png",
+      "filename": "StS2 Beta-Necrobinder-Wisp-Art.png",
+      "bytes": 19134
+    },
+    {
+      "title": "File:StS2 Beta-Quest-LanternKey-Art.png",
+      "filename": "StS2 Beta-Quest-LanternKey-Art.png",
+      "bytes": 8166
+    },
+    {
+      "title": "File:StS2 Beta-Quest-SpoilsMap-Art.png",
+      "filename": "StS2 Beta-Quest-SpoilsMap-Art.png",
+      "bytes": 91463
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Alignment-Art.png",
+      "filename": "StS2 Beta-Regent-Alignment-Art.png",
+      "bytes": 209847
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Arsenal-Art.png",
+      "filename": "StS2 Beta-Regent-Arsenal-Art.png",
+      "bytes": 80048
+    },
+    {
+      "title": "File:StS2 Beta-Regent-AstralPulse-Art.png",
+      "filename": "StS2 Beta-Regent-AstralPulse-Art.png",
+      "bytes": 83546
+    },
+    {
+      "title": "File:StS2 Beta-Regent-BeatIntoShape-Art.png",
+      "filename": "StS2 Beta-Regent-BeatIntoShape-Art.png",
+      "bytes": 26828
+    },
+    {
+      "title": "File:StS2 Beta-Regent-BEGONE-Art.png",
+      "filename": "StS2 Beta-Regent-BEGONE-Art.png",
+      "bytes": 19962
+    },
+    {
+      "title": "File:StS2 Beta-Regent-BigBang-Art.png",
+      "filename": "StS2 Beta-Regent-BigBang-Art.png",
+      "bytes": 8434
+    },
+    {
+      "title": "File:StS2 Beta-Regent-BlackHole-Art.png",
+      "filename": "StS2 Beta-Regent-BlackHole-Art.png",
+      "bytes": 63237
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Bombardment-Art.png",
+      "filename": "StS2 Beta-Regent-Bombardment-Art.png",
+      "bytes": 669954
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Bulwark-Art.png",
+      "filename": "StS2 Beta-Regent-Bulwark-Art.png",
+      "bytes": 142585
+    },
+    {
+      "title": "File:StS2 Beta-Regent-BundleOfJoy-Art.png",
+      "filename": "StS2 Beta-Regent-BundleOfJoy-Art.png",
+      "bytes": 48073
+    },
+    {
+      "title": "File:StS2 Beta-Regent-ChildOfTheStars-Art.png",
+      "filename": "StS2 Beta-Regent-ChildOfTheStars-Art.png",
+      "bytes": 94502
+    },
+    {
+      "title": "File:StS2 Beta-Regent-CollisionCourse-Art.png",
+      "filename": "StS2 Beta-Regent-CollisionCourse-Art.png",
+      "bytes": 13386
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Comet-Art.png",
+      "filename": "StS2 Beta-Regent-Comet-Art.png",
+      "bytes": 56914
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Conqueror-Art.png",
+      "filename": "StS2 Beta-Regent-Conqueror-Art.png",
+      "bytes": 77183
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Convergence-Art.png",
+      "filename": "StS2 Beta-Regent-Convergence-Art.png",
+      "bytes": 19288
+    },
+    {
+      "title": "File:StS2 Beta-Regent-CosmicIndifference-Art.png",
+      "filename": "StS2 Beta-Regent-CosmicIndifference-Art.png",
+      "bytes": 153383
+    },
+    {
+      "title": "File:StS2 Beta-Regent-CrashLanding-Art.png",
+      "filename": "StS2 Beta-Regent-CrashLanding-Art.png",
+      "bytes": 152751
+    },
+    {
+      "title": "File:StS2 Beta-Regent-CrushUnder-Art.png",
+      "filename": "StS2 Beta-Regent-CrushUnder-Art.png",
+      "bytes": 229361
+    },
+    {
+      "title": "File:StS2 Beta-Regent-DecisionsDecisions-Art.png",
+      "filename": "StS2 Beta-Regent-DecisionsDecisions-Art.png",
+      "bytes": 84203
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Devastate-Art.png",
+      "filename": "StS2 Beta-Regent-Devastate-Art.png",
+      "bytes": 414601
+    },
+    {
+      "title": "File:StS2 Beta-Regent-DyingStar-Art.png",
+      "filename": "StS2 Beta-Regent-DyingStar-Art.png",
+      "bytes": 54612
+    },
+    {
+      "title": "File:StS2 Beta-Regent-FallingStar-Art.png",
+      "filename": "StS2 Beta-Regent-FallingStar-Art.png",
+      "bytes": 86069
+    },
+    {
+      "title": "File:StS2 Beta-Regent-ForegoneConclusion-Art.png",
+      "filename": "StS2 Beta-Regent-ForegoneConclusion-Art.png",
+      "bytes": 92715
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Furnace-Art.png",
+      "filename": "StS2 Beta-Regent-Furnace-Art.png",
+      "bytes": 113148
+    },
+    {
+      "title": "File:StS2 Beta-Regent-GammaBlast-Art.png",
+      "filename": "StS2 Beta-Regent-GammaBlast-Art.png",
+      "bytes": 648337
+    },
+    {
+      "title": "File:StS2 Beta-Regent-GatherLight-Art.png",
+      "filename": "StS2 Beta-Regent-GatherLight-Art.png",
+      "bytes": 184110
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Genesis-Art.png",
+      "filename": "StS2 Beta-Regent-Genesis-Art.png",
+      "bytes": 111351
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Glow-Art.png",
+      "filename": "StS2 Beta-Regent-Glow-Art.png",
+      "bytes": 222310
+    },
+    {
+      "title": "File:StS2 Beta-Regent-GuidingStar-Art.png",
+      "filename": "StS2 Beta-Regent-GuidingStar-Art.png",
+      "bytes": 136720
+    },
+    {
+      "title": "File:StS2 Beta-Regent-HammerTime-Art.png",
+      "filename": "StS2 Beta-Regent-HammerTime-Art.png",
+      "bytes": 56474
+    },
+    {
+      "title": "File:StS2 Beta-Regent-HeavenlyDrill-Art.png",
+      "filename": "StS2 Beta-Regent-HeavenlyDrill-Art.png",
+      "bytes": 446707
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Hegemony-Art.png",
+      "filename": "StS2 Beta-Regent-Hegemony-Art.png",
+      "bytes": 19378
+    },
+    {
+      "title": "File:StS2 Beta-Regent-HeirloomHammer-Art.png",
+      "filename": "StS2 Beta-Regent-HeirloomHammer-Art.png",
+      "bytes": 15773
+    },
+    {
+      "title": "File:StS2 Beta-Regent-HiddenCache-Art.png",
+      "filename": "StS2 Beta-Regent-HiddenCache-Art.png",
+      "bytes": 189316
+    },
+    {
+      "title": "File:StS2 Beta-Regent-IAmInvincible-Art.png",
+      "filename": "StS2 Beta-Regent-IAmInvincible-Art.png",
+      "bytes": 315595
+    },
+    {
+      "title": "File:StS2 Beta-Regent-KinglyPunch-Art.png",
+      "filename": "StS2 Beta-Regent-KinglyPunch-Art.png",
+      "bytes": 87556
+    },
+    {
+      "title": "File:StS2 Beta-Regent-KnockoutBlow-Art.png",
+      "filename": "StS2 Beta-Regent-KnockoutBlow-Art.png",
+      "bytes": 321791
+    },
+    {
+      "title": "File:StS2 Beta-Regent-KnowThyPlace-Art.png",
+      "filename": "StS2 Beta-Regent-KnowThyPlace-Art.png",
+      "bytes": 434128
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Largesse-Art.png",
+      "filename": "StS2 Beta-Regent-Largesse-Art.png",
+      "bytes": 67372
+    },
+    {
+      "title": "File:StS2 Beta-Regent-LunarBlast-Art.png",
+      "filename": "StS2 Beta-Regent-LunarBlast-Art.png",
+      "bytes": 39704
+    },
+    {
+      "title": "File:StS2 Beta-Regent-MakeItSo-Art.png",
+      "filename": "StS2 Beta-Regent-MakeItSo-Art.png",
+      "bytes": 339556
+    },
+    {
+      "title": "File:StS2 Beta-Regent-ManifestAuthority-Art.png",
+      "filename": "StS2 Beta-Regent-ManifestAuthority-Art.png",
+      "bytes": 189029
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Monologue-Art.png",
+      "filename": "StS2 Beta-Regent-Monologue-Art.png",
+      "bytes": 310247
+    },
+    {
+      "title": "File:StS2 Beta-Regent-NeutronAegis-Art.png",
+      "filename": "StS2 Beta-Regent-NeutronAegis-Art.png",
+      "bytes": 11460
+    },
+    {
+      "title": "File:StS2 Beta-Regent-PaleBlueDot-Art.png",
+      "filename": "StS2 Beta-Regent-PaleBlueDot-Art.png",
+      "bytes": 4805
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Parry-Art.png",
+      "filename": "StS2 Beta-Regent-Parry-Art.png",
+      "bytes": 42486
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Patter-Art.png",
+      "filename": "StS2 Beta-Regent-Patter-Art.png",
+      "bytes": 23096
+    },
+    {
+      "title": "File:StS2 Beta-Regent-PhotonCut-Art.png",
+      "filename": "StS2 Beta-Regent-PhotonCut-Art.png",
+      "bytes": 121902
+    },
+    {
+      "title": "File:StS2 Beta-Regent-PillarOfCreation-Art.png",
+      "filename": "StS2 Beta-Regent-PillarOfCreation-Art.png",
+      "bytes": 17345
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Quasar-Art.png",
+      "filename": "StS2 Beta-Regent-Quasar-Art.png",
+      "bytes": 21212
+    },
+    {
+      "title": "File:StS2 Beta-Regent-RefineBlade-Art.png",
+      "filename": "StS2 Beta-Regent-RefineBlade-Art.png",
+      "bytes": 205991
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Reflect-Art.png",
+      "filename": "StS2 Beta-Regent-Reflect-Art.png",
+      "bytes": 65112
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Resonance-Art.png",
+      "filename": "StS2 Beta-Regent-Resonance-Art.png",
+      "bytes": 228391
+    },
+    {
+      "title": "File:StS2 Beta-Regent-RoyalGamble-Art.png",
+      "filename": "StS2 Beta-Regent-RoyalGamble-Art.png",
+      "bytes": 141169
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Royalties-Art.png",
+      "filename": "StS2 Beta-Regent-Royalties-Art.png",
+      "bytes": 183486
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SeekingEdge-Art.png",
+      "filename": "StS2 Beta-Regent-SeekingEdge-Art.png",
+      "bytes": 14327
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SevenStars-Art.png",
+      "filename": "StS2 Beta-Regent-SevenStars-Art.png",
+      "bytes": 59672
+    },
+    {
+      "title": "File:StS2 Beta-Regent-ShiningStrike-Art.png",
+      "filename": "StS2 Beta-Regent-ShiningStrike-Art.png",
+      "bytes": 8626
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SpectrumShift-Art.png",
+      "filename": "StS2 Beta-Regent-SpectrumShift-Art.png",
+      "bytes": 41644
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SpoilsOfBattle-Art.png",
+      "filename": "StS2 Beta-Regent-SpoilsOfBattle-Art.png",
+      "bytes": 10521
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SummonForth-Art.png",
+      "filename": "StS2 Beta-Regent-SummonForth-Art.png",
+      "bytes": 170436
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Supermassive-Art.png",
+      "filename": "StS2 Beta-Regent-Supermassive-Art.png",
+      "bytes": 283455
+    },
+    {
+      "title": "File:StS2 Beta-Regent-SwordSage-Art.png",
+      "filename": "StS2 Beta-Regent-SwordSage-Art.png",
+      "bytes": 11516
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Terraforming-Art.png",
+      "filename": "StS2 Beta-Regent-Terraforming-Art.png",
+      "bytes": 81320
+    },
+    {
+      "title": "File:StS2 Beta-Regent-TheSealedThrone-Art.png",
+      "filename": "StS2 Beta-Regent-TheSealedThrone-Art.png",
+      "bytes": 339953
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Tyranny-Art.png",
+      "filename": "StS2 Beta-Regent-Tyranny-Art.png",
+      "bytes": 161338
+    },
+    {
+      "title": "File:StS2 Beta-Regent-Venerate-Art.png",
+      "filename": "StS2 Beta-Regent-Venerate-Art.png",
+      "bytes": 310479
+    },
+    {
+      "title": "File:StS2 Beta-Regent-VoidForm-Art.png",
+      "filename": "StS2 Beta-Regent-VoidForm-Art.png",
+      "bytes": 191739
+    },
+    {
+      "title": "File:StS2 Beta-Regent-WroughtInWar-Art.png",
+      "filename": "StS2 Beta-Regent-WroughtInWar-Art.png",
+      "bytes": 45726
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Abrasive-Art.png",
+      "filename": "StS2 Beta-Silent-Abrasive-Art.png",
+      "bytes": 244284
+    },
+    {
+      "title": "File:StS2 Beta-Silent-BladeOfInk-Art.png",
+      "filename": "StS2 Beta-Silent-BladeOfInk-Art.png",
+      "bytes": 430021
+    },
+    {
+      "title": "File:StS2 Beta-Silent-BubbleBubble-Art.png",
+      "filename": "StS2 Beta-Silent-BubbleBubble-Art.png",
+      "bytes": 301603
+    },
+    {
+      "title": "File:StS2 Beta-Silent-CorrosiveWave-Art.png",
+      "filename": "StS2 Beta-Silent-CorrosiveWave-Art.png",
+      "bytes": 430484
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Haze-Art.png",
+      "filename": "StS2 Beta-Silent-Haze-Art.png",
+      "bytes": 22947
+    },
+    {
+      "title": "File:StS2 Beta-Silent-HiddenDaggers-Art.png",
+      "filename": "StS2 Beta-Silent-HiddenDaggers-Art.png",
+      "bytes": 11947
+    },
+    {
+      "title": "File:StS2 Beta-Silent-KnifeTrap-Art.png",
+      "filename": "StS2 Beta-Silent-KnifeTrap-Art.png",
+      "bytes": 14658
+    },
+    {
+      "title": "File:StS2 Beta-Silent-LeadingStrike-Art.png",
+      "filename": "StS2 Beta-Silent-LeadingStrike-Art.png",
+      "bytes": 595007
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Murder-Art.png",
+      "filename": "StS2 Beta-Silent-Murder-Art.png",
+      "bytes": 13411
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Outbreak-Art.png",
+      "filename": "StS2 Beta-Silent-Outbreak-Art.png",
+      "bytes": 640676
+    },
+    {
+      "title": "File:StS2 Beta-Silent-PhantomBlades-Art.png",
+      "filename": "StS2 Beta-Silent-PhantomBlades-Art.png",
+      "bytes": 29469
+    },
+    {
+      "title": "File:StS2 Beta-Silent-PreciseCut-Art.png",
+      "filename": "StS2 Beta-Silent-PreciseCut-Art.png",
+      "bytes": 390456
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Ricochet-Art.png",
+      "filename": "StS2 Beta-Silent-Ricochet-Art.png",
+      "bytes": 311268
+    },
+    {
+      "title": "File:StS2 Beta-Silent-SerpentForm-Art.png",
+      "filename": "StS2 Beta-Silent-SerpentForm-Art.png",
+      "bytes": 14715
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Sneaky-Art.png",
+      "filename": "StS2 Beta-Silent-Sneaky-Art.png",
+      "bytes": 595245
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Speedster-Art.png",
+      "filename": "StS2 Beta-Silent-Speedster-Art.png",
+      "bytes": 81035
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Strangle-Art.png",
+      "filename": "StS2 Beta-Silent-Strangle-Art.png",
+      "bytes": 20696
+    },
+    {
+      "title": "File:StS2 Beta-Silent-TheHunt-Art.png",
+      "filename": "StS2 Beta-Silent-TheHunt-Art.png",
+      "bytes": 13283
+    },
+    {
+      "title": "File:StS2 Beta-Silent-Tracking-Art.png",
+      "filename": "StS2 Beta-Silent-Tracking-Art.png",
+      "bytes": 47142
+    },
+    {
+      "title": "File:StS2 Beta-Silent-UpMySleeve-Art.png",
+      "filename": "StS2 Beta-Silent-UpMySleeve-Art.png",
+      "bytes": 31653
+    }
+  ],
+  "failures": []
+}

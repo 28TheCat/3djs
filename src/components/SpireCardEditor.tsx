@@ -29,6 +29,18 @@ export default function SpireCardEditor() {
   const [status, setStatus] = useState('');
   const [exporting, setExporting] = useState(false);
 
+  useEffect(() => {
+    let active = true;
+    const image = new Image();
+    image.src = `${import.meta.env.BASE_URL}cards/front/isaac-rebirth-steam-cards/09-IX-the-hermit.png`;
+    image.decode().then(() => {
+      if (active) setArt({ name: '09-IX-the-hermit.png', image });
+    }).catch(() => {
+      // Keep the editor usable if the default artwork cannot be loaded.
+    });
+    return () => { active = false; };
+  }, []);
+
   const parts = useMemo(() => partNames(card), [card.edition, card.type, card.rarity, card.character]);
   const missingLocal = usingWiki ? parts.filter(([, name]) => !localParts[name]) : [];
   const visibleParts = usingWiki ? parts.filter(([, name]) => localParts[name] || remoteParts[name]) : [];

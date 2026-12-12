@@ -11,7 +11,7 @@ export const CARD_LAYERS = [
   { id: 'title_banner', label: '名称横幅', required: true, target: 'front', source: asset('cards/front/banners/silver-banner.png') },
   { id: 'type_banner', label: '类型横幅', required: true, target: 'front', source: undefined },
   { id: 'energy_orb', label: '能量图标底图', required: true, target: 'front', source: asset('cards/front/energy-orbs/blue-orb.png') },
-  { id: 'card_back', label: '卡牌背面', required: true, target: 'back', source: asset('cards/back/default.png') },
+  { id: 'card_back', label: '卡牌背面', required: true, target: 'back', source: asset('cards/card-back.png') },
 ] as const;
 
 export type CardLayerId = (typeof CARD_LAYERS)[number]['id'];

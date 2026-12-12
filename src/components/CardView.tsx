@@ -25,7 +25,7 @@ export default function CardView() {
   const [presetId, setPresetId] = useState<PresetId>('normal');
   const [intensity, setIntensity] =
     useState<IntensitySettings>(DEFAULT_INTENSITY);
-  const [cardChoice, setCardChoice] = useState('ember');
+  const [cardChoice, setCardChoice] = useState('isaac');
   const [customCardUrl, setCustomCardUrl] = useState<string>();
   const [frontSource, setFrontSource] = useState<string>();
   const [customAspect, setCustomAspect] = useState(CARD_W / CARD_H);
@@ -54,6 +54,7 @@ export default function CardView() {
   const rawFront = cardChoice === 'custom' && customCardUrl
     ? customCardUrl
     : cardChoice === 'ember' ? asset('cards/front/arts/ember-echo.png')
+    : cardChoice === 'isaac' ? asset('cards/front/isaac-rebirth-steam-cards/09-IX-the-hermit.png')
     : cardChoice === 'rare' ? ULTRARARE_CARD.front : COMMON_CARD.front;
   const front = template?.url ?? rawFront;
   const back = template?.back ?? customBack ?? COMMON_CARD.back;

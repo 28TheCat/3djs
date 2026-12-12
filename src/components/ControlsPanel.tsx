@@ -94,6 +94,7 @@ export default function ControlsPanel({
               aria-label="选择卡片"
             >
               <option value="ember">余烬回响</option>
+              <option value="isaac">以撒卡牌（隐者）</option>
               <option value="common">普通卡</option>
               <option value="rare">稀有卡</option>
               {hasCustomCard && <option value="custom">自定义卡面</option>}

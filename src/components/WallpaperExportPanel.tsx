@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { PRESET_ORDER, PRESETS, type PresetId } from '../data/cardPresets';
 import { Slider, type IntensitySettings } from './ControlsPanel';
 
@@ -22,6 +23,44 @@ type WallpaperExportPanelProps = {
 };
 
 export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
+  const [presetMenuOpen, setPresetMenuOpen] = useState(false);
+  const [activePresetIndex, setActivePresetIndex] = useState(PRESET_ORDER.indexOf(props.presetId));
+  const presetMenuRef = useRef<HTMLDivElement>(null);
+  const selectedPresetIndex = PRESET_ORDER.indexOf(props.presetId);
+
+  useEffect(() => {
+    if (!presetMenuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!presetMenuRef.current?.contains(event.target as Node)) setPresetMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPresetMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [presetMenuOpen]);
+
+  function handlePresetKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const next = (activePresetIndex + direction + PRESET_ORDER.length) % PRESET_ORDER.length;
+      setActivePresetIndex(next);
+      setPresetMenuOpen(true);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      if (!presetMenuOpen) setPresetMenuOpen(true);
+      else {
+        props.onPresetChange(PRESET_ORDER[activePresetIndex]);
+        setPresetMenuOpen(false);
+      }
+    }
+  }
+
   return (
     <aside className="wallpaper-export studio-panel" aria-labelledby="wallpaper-export-title">
       <button type="button" className="controls__btn controls__btn--ghost" onClick={props.onBack}>
@@ -40,12 +79,25 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
       <Slider label="圆角" min={0} max={0.2} step={0.01}
         value={props.cornerRadius} displayValue={Math.round(props.cornerRadius * 100) + '%'}
         onChange={props.onCornerRadiusChange} />
-      <label className="wallpaper-export__field">
+      <div className="wallpaper-export__field wallpaper-export__select-field" ref={presetMenuRef}>
         卡面效果
-        <select value={props.presetId} onChange={(event) => props.onPresetChange(event.target.value as PresetId)}>
-          {PRESET_ORDER.map((id) => <option key={id} value={id}>{PRESETS[id].label}</option>)}
-        </select>
-      </label>
+        <button type="button" className="wallpaper-export__select-trigger" aria-haspopup="listbox"
+          aria-expanded={presetMenuOpen} onClick={() => {
+            setActivePresetIndex(selectedPresetIndex);
+            setPresetMenuOpen((open) => !open);
+          }} onKeyDown={handlePresetKeyDown}>
+          <span>{PRESETS[props.presetId].label}</span><span className="wallpaper-export__select-chevron" aria-hidden="true" />
+        </button>
+        {presetMenuOpen && <div className="wallpaper-export__options" role="listbox" aria-label="卡面效果">
+          {PRESET_ORDER.map((id, index) => <button type="button" role="option" aria-selected={id === props.presetId}
+            className={'wallpaper-export__option' + (index === activePresetIndex ? ' is-active' : '')}
+            key={id} onMouseEnter={() => setActivePresetIndex(index)} onClick={() => {
+              props.onPresetChange(id);
+              setActivePresetIndex(index);
+              setPresetMenuOpen(false);
+            }}>{PRESETS[id].label}</button>)}
+        </div>}
+      </div>
       {props.presetId !== 'normal' && (
         <>
           <Slider label="镭射强度" min={0} max={2} step={0.05} value={props.intensity.foilScale}
