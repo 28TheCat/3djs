@@ -1,0 +1,1 @@
+import{C as e,b as t}from"./index-gFtUQhDY.js";var n=e(t(),1);function r(e){let[t,r]=(0,n.useState)();return(0,n.useEffect)(()=>{if(!e){r(void 0);return}let t=URL.createObjectURL(e);return r({file:e,url:t}),()=>URL.revokeObjectURL(t)},[e]),t&&t.file===e?t.url:void 0}export{r as t};

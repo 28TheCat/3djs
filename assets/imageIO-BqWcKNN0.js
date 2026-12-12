@@ -1,0 +1,1 @@
+function e(e){return new Promise((t,n)=>{let r=new FileReader;r.onload=()=>t(String(r.result)),r.onerror=()=>n(r.error),r.readAsDataURL(e)})}async function t(e,t){let n=typeof e==`string`?e:URL.createObjectURL(e);try{let e=new Image;return t&&(e.referrerPolicy=t),e.src=n,await e.decode(),e}finally{typeof e!=`string`&&URL.revokeObjectURL(n)}}export{e as n,t};
