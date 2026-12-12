@@ -1,0 +1,143 @@
+:root {
+  --studio-base: #111624;
+  --studio-panel: #1a2131;
+  --studio-field: #242e42;
+  --studio-line: #39465d;
+  --studio-text: #eff2fa;
+  --studio-muted: #b4bfd4;
+  --studio-accent: #a4afff;
+  --studio-primary: #4659ad;
+}
+
+.app-shell {
+  background: var(--studio-base);
+  color: var(--studio-text);
+  accent-color: var(--studio-accent);
+}
+
+.app-shell > .mode-switcher {
+  position: static;
+  transform: none;
+  align-self: center;
+  flex: none;
+  margin: 10px auto 4px;
+  background: var(--studio-panel);
+  border-color: var(--studio-line);
+  box-shadow: none;
+}
+
+.app-shell > :is(.ticket-view, .shikishi-view, .spire-editor) {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+}
+
+.app-shell .studio-layout {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(300px, 30vw, 400px);
+  align-items: stretch;
+  justify-content: stretch;
+  flex: 1;
+  gap: 12px;
+  padding: 12px;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  background: transparent;
+  text-align: left;
+  overflow: hidden;
+}
+
+.app-shell .studio-stage {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--studio-line);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 42%, #36445c, #20293b 58%, #161d2d);
+  filter: none;
+}
+
+.app-shell .badge-stage > div { max-width: min(100cqw, 100cqh); max-height: min(100cqw, 100cqh); }
+.ticket-stage .ticket-object { width: min(84cqw, 150cqh, 720px); }
+.shikishi-stage .shikishi-board { width: min(86cqw, 86cqh, 530px); }
+.spire-editor__stage.studio-stage canvas { width: min(90cqw, 60cqh, 454px); max-height: 90cqh; }
+
+.app-shell .studio-layout > .studio-panel {
+  grid-area: 1 / 2;
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--studio-line);
+  border-radius: 14px;
+  background: var(--studio-panel);
+  color: var(--studio-text);
+  box-shadow: none;
+  scrollbar-color: var(--studio-line) transparent;
+}
+
+.studio-panel > * { flex-shrink: 0; }
+.studio-panel :is(.ticket-intro, .shikishi-intro) { align-self: stretch; text-align: left; }
+.studio-panel h1 {
+  margin: 0 0 6px;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 21px;
+  letter-spacing: normal;
+  text-indent: 0;
+}
+.studio-panel :is(.ticket-intro, .shikishi-intro) p { margin: 6px 0 0; color: var(--studio-muted); }
+.studio-panel .shikishi-controls { padding: 0; }
+.studio-panel .ticket-controls { justify-content: flex-start; }
+.card-preview-scenes button { flex: 1; }
+
+.app-shell .studio-panel :is(button, .badge-upload, .spire-editor__upload, .controls__btn, select, textarea) {
+  background: var(--studio-field);
+  color: var(--studio-text);
+  border-color: var(--studio-line);
+  border-radius: 8px;
+}
+.app-shell .studio-panel input { accent-color: var(--studio-accent); }
+.app-shell .spire-editor input:not([type=file]) { background: var(--studio-field); }
+.app-shell .studio-panel :is(button, .controls__btn):hover { border-color: var(--studio-accent); }
+.app-shell .mode-switcher__btn--active,
+.app-shell .studio-panel :is([aria-pressed=true], .controls__btn--active, .controls__btn--primary, .spire-editor__export) {
+  background: var(--studio-primary);
+  color: white;
+  box-shadow: none;
+}
+.app-shell :focus-visible { outline-color: var(--studio-accent); }
+
+@media (max-width: 720px) {
+  .app-shell .studio-layout {
+    grid-template: minmax(0, 1.25fr) minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  .app-shell .studio-layout > .studio-panel { grid-area: 2 / 1; padding: 14px; }
+  .app-shell .studio-layout:has(.card-crop-overlay) { grid-template-rows: minmax(0, 1fr); }
+  .app-shell .studio-layout:has(.card-crop-overlay) .studio-panel { display: none; }
+}

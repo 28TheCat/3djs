@@ -16,15 +16,15 @@ export const asset = (path: string): string =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 export const COMMON_CARD: CardAssets = {
-  front: asset('cards/common-front.png'),
-  back: asset('cards/card-back.png'),
-  foilMask: asset('cards/ultrarare-mask.png'),
+  front: asset('cards/front/arts/common-front.png'),
+  back: asset('cards/back/default.png'),
+  foilMask: asset('cards/effects/overlays/ultrarare-mask.png'),
 };
 
 export const ULTRARARE_CARD: CardAssets = {
-  front: asset('cards/ultrarare-front.png'),
-  back: asset('cards/card-back.png'),
-  foilMask: asset('cards/ultrarare-mask.png'),
+  front: asset('cards/front/arts/ultrarare-front.png'),
+  back: asset('cards/back/default.png'),
+  foilMask: asset('cards/effects/overlays/ultrarare-mask.png'),
 };
 
 /** All textures the demo loads up-front so preset switching is instant. */

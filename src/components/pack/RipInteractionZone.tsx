@@ -55,7 +55,7 @@ export default function RipInteractionZone({
       ref={zoneRef}
       className={`rip-zone${active ? ' rip-zone--active' : ''}`}
       role="slider"
-      aria-label="Drag across to rip the pack open"
+      aria-label="横向滑动撕开卡包"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}

@@ -1,3 +1,4 @@
+import { DEFAULT_SURFACE_FINISH, type SurfaceFinishParameters } from '../shaders/surfaceFinish';
 import { COMMON_CARD, ULTRARARE_CARD, type CardAssets } from './cardAssets';
 
 export type PresetId = 'normal' | 'holo' | 'maskedHolo' | 'ultimate';
@@ -16,6 +17,7 @@ export type PresetUniforms = {
 };
 
 export type Preset = {
+  finish: SurfaceFinishParameters;
   id: PresetId;
   label: string;
   short: string;
@@ -28,8 +30,9 @@ export type Preset = {
 export const PRESETS: Record<PresetId, Preset> = {
   normal: {
     id: 'normal',
-    label: 'Normal',
-    short: 'Clean print, subtle gloss.',
+    finish: { ...DEFAULT_SURFACE_FINISH, intensity: 0 },
+    label: '普通',
+    short: '原始卡面，带有柔和光泽。',
     card: COMMON_CARD,
     uniforms: {
       mode: 0,
@@ -42,8 +45,9 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
   holo: {
     id: 'holo',
-    label: 'Holo Foil',
-    short: 'Full-card rainbow shimmer.',
+    finish: { ...DEFAULT_SURFACE_FINISH, intensity: 0.55 },
+    label: '全息镭射',
+    short: '彩虹流光覆盖整张卡片。',
     card: COMMON_CARD,
     uniforms: {
       mode: 1,
@@ -56,8 +60,9 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
   maskedHolo: {
     id: 'maskedHolo',
-    label: 'Masked Holo',
-    short: 'Foil only inside the mask.',
+    finish: { ...DEFAULT_SURFACE_FINISH, intensity: 0.95 },
+    label: '局部镭射',
+    short: '仅在蒙版区域显示镭射效果。',
     card: COMMON_CARD,
     uniforms: {
       mode: 2,
@@ -70,8 +75,9 @@ export const PRESETS: Record<PresetId, Preset> = {
   },
   ultimate: {
     id: 'ultimate',
-    label: 'Ultimate',
-    short: 'Premium tier: foil + parallax + sparkles.',
+    finish: { ...DEFAULT_SURFACE_FINISH, intensity: 1.05 },
+    label: '终极稀有',
+    short: '高级效果：镭射、视差和闪光粒子。',
     card: ULTRARARE_CARD,
     uniforms: {
       mode: 3,
@@ -90,3 +96,4 @@ export const PRESET_ORDER: PresetId[] = [
   'maskedHolo',
   'ultimate',
 ];
+

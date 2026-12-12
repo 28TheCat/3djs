@@ -4,6 +4,9 @@ import * as THREE from 'three';
 export type DragRotationOptions = {
   /** DOM element to listen on (typically the scene host div around the canvas). */
   hostRef: RefObject<HTMLElement | null>;
+  /** Tilt toward the mouse position without requiring a drag. */
+  mouseHover?: boolean;
+  onTouchTap?: () => void;
   /** Radians of rotation per pixel of pointer travel. */
   sensitivity?: number;
   /** Pitch (X) clamp in radians. */
@@ -19,16 +22,17 @@ export type DragRotationHandle = {
   targetY: { current: number };
   /** True while a pointer is captured and dragging. */
   isDragging: { current: boolean };
+  isHovering: { current: boolean };
 };
 
 /**
- * Pointer-driven drag rotation source. Runs on the host DOM element so the
- * card can be grabbed anywhere over the scene. Writes targets only -- the
- * consumer (Card3D) is responsible for lerping its mesh rotation toward
- * these targets per frame so the motion feels weighted, not snappy.
+ * Tracks drag and optional mouse hover over the scene host. The consumer
+ * interpolates the mesh rotation toward these targets each frame.
  */
 export function useDragRotation({
   hostRef,
+  mouseHover = false,
+  onTouchTap,
   sensitivity = 0.0055,
   maxX = 0.55,
   maxY = 0.7,
@@ -36,6 +40,7 @@ export function useDragRotation({
   const targetX = useRef(0);
   const targetY = useRef(0);
   const isDragging = useRef(false);
+  const isHovering = useRef(false);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -44,13 +49,23 @@ export function useDragRotation({
     let activePointerId: number | null = null;
     let startClientX = 0;
     let startClientY = 0;
+    let tapCandidate = false;
+    let pressedAt = 0;
+    const tapSlop = 10; // CSS pixels of fingertip jitter
     let baseX = 0;
     let baseY = 0;
 
     const handleDown = (e: PointerEvent) => {
-      // Ignore secondary mouse buttons / pen eraser
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (activePointerId !== null) {
+        tapCandidate = false;
+        return;
+      }
+      if (!e.isPrimary || e.button !== 0 || (mouseHover && e.pointerType === 'mouse')) return;
+      if (e.target instanceof Element && e.target.closest('button')) return;
+      tapCandidate = !!onTouchTap && e.pointerType === 'touch';
+      pressedAt = e.timeStamp;
       activePointerId = e.pointerId;
+      isHovering.current = false;
       isDragging.current = true;
       try {
         host.setPointerCapture(e.pointerId);
@@ -65,9 +80,23 @@ export function useDragRotation({
     };
 
     const handleMove = (e: PointerEvent) => {
+      if (mouseHover && e.pointerType === 'mouse' && activePointerId === null) {
+        const rect = host.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetX.current = THREE.MathUtils.clamp(y, -1, 1) * maxX;
+        targetY.current = THREE.MathUtils.clamp(x, -1, 1) * maxY;
+        isHovering.current = true;
+        return;
+      }
       if (!isDragging.current || e.pointerId !== activePointerId) return;
       const dx = e.clientX - startClientX;
       const dy = e.clientY - startClientY;
+      if (tapCandidate) {
+        if (Math.hypot(dx, dy) <= tapSlop) return;
+        tapCandidate = false;
+      }
       // Drag DOWN tilts the top of the card AWAY from the camera (positive X rotation).
       targetX.current = THREE.MathUtils.clamp(
         baseX + dy * sensitivity,
@@ -84,6 +113,9 @@ export function useDragRotation({
 
     const handleUp = (e: PointerEvent) => {
       if (e.pointerId !== activePointerId) return;
+      const tapped = tapCandidate && e.type === 'pointerup' && e.timeStamp - pressedAt <= 350 &&
+        Math.hypot(e.clientX - startClientX, e.clientY - startClientY) <= tapSlop;
+      tapCandidate = false;
       isDragging.current = false;
       activePointerId = null;
       try {
@@ -91,23 +123,36 @@ export function useDragRotation({
       } catch {
         /* ignore */
       }
-      host.style.cursor = 'grab';
+      host.style.cursor = mouseHover ? '' : 'grab';
+      if (tapped) onTouchTap?.();
     };
 
-    host.style.cursor = 'grab';
+    const handleLeave = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') isHovering.current = false;
+    };
+
+    host.style.cursor = mouseHover ? '' : 'grab';
     host.addEventListener('pointerdown', handleDown);
     host.addEventListener('pointermove', handleMove);
+    host.addEventListener('pointerleave', handleLeave);
+    host.addEventListener('pointercancel', handleLeave);
     host.addEventListener('pointerup', handleUp);
     host.addEventListener('pointercancel', handleUp);
+    host.addEventListener('lostpointercapture', handleUp);
 
     return () => {
       host.removeEventListener('pointerdown', handleDown);
       host.removeEventListener('pointermove', handleMove);
+      host.removeEventListener('pointerleave', handleLeave);
+      host.removeEventListener('pointercancel', handleLeave);
       host.removeEventListener('pointerup', handleUp);
       host.removeEventListener('pointercancel', handleUp);
+      host.removeEventListener('lostpointercapture', handleUp);
+      isDragging.current = false;
       host.style.cursor = '';
+      isHovering.current = false;
     };
-  }, [hostRef, sensitivity, maxX, maxY]);
+  }, [hostRef, mouseHover, onTouchTap, sensitivity, maxX, maxY]);
 
-  return { targetX, targetY, isDragging };
+  return { targetX, targetY, isDragging, isHovering };
 }

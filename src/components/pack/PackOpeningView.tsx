@@ -56,8 +56,8 @@ export default function PackOpeningView() {
   }, [pack]);
 
   return (
-    <>
-      <div className="scene-host" ref={sceneHostRef}>
+    <div className="studio-layout">
+      <div className="scene-host studio-stage" style={{ touchAction: 'none' }} ref={sceneHostRef}>
         <div
           className="pack-dim"
           style={{ opacity: dim }}
@@ -134,8 +134,7 @@ export default function PackOpeningView() {
             onClick={handleRevealTap}
           >
             <span className="pack-reveal-tap__hint">
-              Tap to reveal{' '}
-              {pack.revealedCount === pack.totalCards - 1 ? 'the last card' : ''}
+              点击翻开{pack.revealedCount === pack.totalCards - 1 ? '最后一张卡' : ''}
             </span>
           </button>
         )}
@@ -147,7 +146,7 @@ export default function PackOpeningView() {
               className="pack-complete__cta"
               onClick={pack.reset}
             >
-              Open Another Pack
+              再开一包
             </button>
           </div>
         )}
@@ -160,6 +159,6 @@ export default function PackOpeningView() {
         effectsHigh={effectsHigh}
         onToggleEffects={() => setEffectsHigh((v) => !v)}
       />
-    </>
+    </div>
   );
 }

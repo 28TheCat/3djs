@@ -19,7 +19,7 @@ export default function PackDebugControls({
     pack.state === 'revealingCards' && pack.revealedCount < pack.totalCards;
 
   return (
-    <div className="controls pack-controls">
+    <div className="controls pack-controls studio-panel">
       <p className="controls__hint">
         {labelForState(pack.state, pack.revealedCount, pack.totalCards)}
       </p>
@@ -29,7 +29,7 @@ export default function PackDebugControls({
           className="controls__btn controls__btn--ghost"
           onClick={pack.reset}
         >
-          Reset Pack
+          重置卡包
         </button>
         <button
           type="button"
@@ -37,7 +37,7 @@ export default function PackDebugControls({
           onClick={pack.autoOpen}
           disabled={pack.state !== 'idle'}
         >
-          Auto Open
+          自动开启
         </button>
         <button
           type="button"
@@ -45,7 +45,7 @@ export default function PackDebugControls({
           onClick={pack.revealNext}
           disabled={!canReveal}
         >
-          Reveal Next Card
+          翻开下一张
         </button>
       </div>
       <div className="controls__row">
@@ -54,7 +54,7 @@ export default function PackDebugControls({
           className="controls__btn controls__btn--ghost"
           onClick={pack.skipToRare}
         >
-          Force Rare Reveal
+          展示稀有卡
         </button>
         <button
           type="button"
@@ -62,7 +62,7 @@ export default function PackDebugControls({
           onClick={onToggleEffects}
           aria-pressed={effectsHigh}
         >
-          Effects: {effectsHigh ? 'High' : 'Soft'}
+          特效：{effectsHigh ? '强' : '柔和'}
         </button>
       </div>
     </div>
@@ -76,17 +76,17 @@ function labelForState(
 ): string {
   switch (state) {
     case 'idle':
-      return 'Swipe across the top crimp to rip the pack open.';
+      return '沿卡包顶部横向滑动，撕开包装。';
     case 'draggingRip':
-      return 'Keep going...';
+      return '继续滑动…';
     case 'ripped':
-      return 'Ripped!';
+      return '包装已撕开！';
     case 'opening':
-      return 'Opening...';
+      return '正在开启…';
     case 'revealingCards':
-      return `Tap to reveal (${revealed}/${total})`;
+      return `点击翻牌（${revealed}/${total}）`;
     case 'complete':
-      return 'All cards revealed! Reset to open another.';
+      return '卡牌已全部翻开！重置卡包即可再开一包。';
     default:
       return '';
   }

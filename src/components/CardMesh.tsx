@@ -6,17 +6,17 @@ import { buildCardGeometry } from '../utils/roundedCardGeometry';
 import { cardVertexShader } from '../shaders/cardVertex';
 import { cardFragmentShader } from '../shaders/cardFragment';
 import type { PresetUniforms } from '../data/cardPresets';
-
-export const CARD_W = 1.0;
-export const CARD_H = 1.5;
-export const CARD_DEPTH = 0.03;
-export const CARD_RADIUS = 0.07;
+import { CARD_W, CARD_H, CARD_DEPTH, CARD_RADIUS, getCoverUvScale, type CardSize } from '../data/cardSize';
 
 export type CardMeshProps = {
   frontTex: THREE.Texture;
   backTex: THREE.Texture;
   foilMask: THREE.Texture;
   uniforms: PresetUniforms;
+  cardSize?: CardSize;
+  cornerRadius?: number;
+  customFront?: boolean;
+  customBack?: boolean;
   /** Scales foil/glint/sparkle strength (defaults to 1). */
   foilScale?: number;
   /** Scales shimmer speed (defaults to 1). */
@@ -37,11 +37,17 @@ export default function CardMesh({
   backTex,
   foilMask,
   uniforms,
+  cardSize,
+  cornerRadius = CARD_RADIUS,
+  customFront = false,
+  customBack = false,
   foilScale = 1,
   speedScale = 1,
   sparkles = false,
 }: CardMeshProps) {
   const sparkleStrength = useRef(0);
+  const width = cardSize?.width ?? CARD_W;
+  const height = cardSize?.height ?? CARD_H;
 
   useEffect(() => {
     for (const t of [frontTex, backTex]) {
@@ -67,13 +73,13 @@ export default function CardMesh({
   const geometry = useMemo(
     () =>
       buildCardGeometry({
-        width: CARD_W,
-        height: CARD_H,
+        width,
+        height,
         depth: CARD_DEPTH,
-        cornerRadius: CARD_RADIUS,
+        cornerRadius: Math.min(width, height) * cornerRadius,
         cornerSegments: 12,
       }),
-    [],
+    [width, height, cornerRadius],
   );
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -85,6 +91,8 @@ export default function CardMesh({
       uniforms: {
         uFrontTex: { value: frontTex },
         uBackTex: { value: backTex },
+        uBackUvScale: { value: new THREE.Vector2(1, 1) },
+        uCustomFaces: { value: new THREE.Vector2() },
         uFoilMask: { value: foilMask },
         uTime: { value: 0 },
         uMode: { value: 0 },
@@ -106,6 +114,12 @@ export default function CardMesh({
   useEffect(() => {
     material.uniforms.uFrontTex.value = frontTex;
     material.uniforms.uBackTex.value = backTex;
+    material.uniforms.uCustomFaces.value.set(Number(customFront), Number(customBack));
+    const backImage = backTex.image;
+    const backAspect = backImage instanceof HTMLImageElement
+      ? backImage.naturalWidth / backImage.naturalHeight
+      : width / height;
+    material.uniforms.uBackUvScale.value.set(...getCoverUvScale(width / height, backAspect));
     material.uniforms.uFoilMask.value = foilMask;
     material.uniforms.uMode.value = uniforms.mode;
     material.uniforms.uHoloStrength.value = uniforms.holoStrength * foilScale;
@@ -113,7 +127,7 @@ export default function CardMesh({
     material.uniforms.uRainbowScale.value = uniforms.rainbowScale;
     material.uniforms.uGlintStrength.value = uniforms.glintStrength * foilScale;
     material.needsUpdate = true;
-  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale]);
+  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale, width, height, customFront, customBack]);
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
@@ -133,7 +147,7 @@ export default function CardMesh({
       {sparkles && (
         <Sparkles
           count={56}
-          scale={[1.3, 1.9, 0.4]}
+          scale={[width * 1.3, height * 1.27, 0.4]}
           size={4.5}
           speed={0.35}
           opacity={0.75}

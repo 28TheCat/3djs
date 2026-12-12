@@ -1,8 +1,13 @@
+import { surfaceFinishOptics } from './surfaceFinish';
+
 export const cardFragmentShader = /* glsl */ `
+${surfaceFinishOptics}
 #include <common>
 
 uniform sampler2D uFrontTex;
 uniform sampler2D uBackTex;
+uniform vec2 uBackUvScale;
+uniform vec2 uCustomFaces;
 uniform sampler2D uFoilMask;
 
 uniform float uTime;
@@ -51,16 +56,24 @@ void main() {
   if (vFaceId > 1.5) {
     // ---- Edge ----
     outCol = vec4(applyLighting(uEdgeColor, N, V), 1.0);
-  } else if (vFaceId > 0.5) {
-    // ---- Back ----
-    vec4 bc = texture2D(uBackTex, vUv);
-    outCol = vec4(applyLighting(bc.rgb, N, V), bc.a);
   } else {
-    // ---- Front ----
-    vec4 baseTex = texture2D(uFrontTex, vUv);
+    bool isBack = vFaceId > 0.5;
+    bool isCustom = (isBack ? uCustomFaces.y : uCustomFaces.x) > 0.5;
+    vec4 baseTex = isBack
+      ? texture2D(uBackTex, (vUv - 0.5) * uBackUvScale + 0.5)
+      : texture2D(uFrontTex, vUv);
     vec3 lit = applyLighting(baseTex.rgb, N, V);
 
-    if (uMode > 0.5) {
+    // A broad studio reflection drifts across the card as it moves.
+    float reflectionLine = vUv.x * 0.85 + vUv.y * 0.5;
+    float reflectionSweep = sin((reflectionLine - uTime * 0.12) * 6.28318);
+    float reflection = pow(max(reflectionSweep, 0.0), 18.0);
+    float fresnelEdge = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.0);
+    if (!isBack || isCustom) {
+      lit += vec3(0.72, 0.82, 1.0) * reflection * (0.035 + fresnelEdge * 0.12);
+    }
+
+    if (uMode > 0.5 && (!isBack || isCustom)) {
       float NdotV = clamp(dot(N, V), 0.0, 1.0);
       float fresnel = pow(1.0 - NdotV, 1.55);
       // Tangent-space view direction approximation (we don't have real
@@ -83,6 +96,10 @@ void main() {
       );
       float maskB = texture2D(uFoilMask, maskUv + wobble).r;
       float maskSample = max(maskA, maskB) * 0.6 + 0.4 * maskA;
+      if (isCustom) {
+        float stripe = sin((maskUv.x + maskUv.y * 0.7) * 19.0);
+        maskSample = smoothstep(0.2, 0.85, stripe);
+      }
       // For Holo (uMode==1) the mask is full-card; otherwise use sample.
       float mask = mix(1.0, maskSample, step(1.5, uMode));
 
@@ -91,11 +108,11 @@ void main() {
       float patternHue = vUv.y * 0.50 + vUv.x * 0.22;
       float flowHue    = uShimmerSpeed * uTime;
       float hue = fract(flowHue + angleHue + patternHue);
-      vec3 holo = hsv2rgb(vec3(hue, 0.92, 1.0));
+      vec3 holo = evaluateSurfaceFinish(N, V, normalize(vec3(.55, .65, .9)), vUv, uTime, uRainbowScale);
 
       float intensity = uHoloStrength * (0.5 + 0.5 * fresnel) * mask;
       // Use a softened additive that doesn't fully wash the artwork.
-      lit = lit + holo * intensity * 0.85;
+      lit = mix(lit, lit * (vec3(.78) + holo * .62), clamp(intensity * .72, 0.0, .78));
 
       // ---- Two crossed glint bands sweeping in opposite directions ----
       float band1Phase = (vUv.x * 1.7 + vUv.y * 0.55 - uTime * 0.65) * 6.28318;

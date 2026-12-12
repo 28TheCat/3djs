@@ -3,10 +3,11 @@ import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import CardMesh from './CardMesh';
-import { ALL_TEXTURE_PATHS, COMMON_CARD } from '../data/cardAssets';
+import { COMMON_CARD } from '../data/cardAssets';
 import type { Preset } from '../data/cardPresets';
 import type { DragRotationHandle } from '../hooks/useDragRotation';
 import type { IntensitySettings } from './ControlsPanel';
+import type { CardSize } from '../data/cardSize';
 
 const DRAG_LERP_RATE = 10;
 const REST_LERP_RATE = 3.6;
@@ -24,6 +25,11 @@ type Card3DProps = {
   drag: DragRotationHandle;
   preset: Preset;
   intensity: IntensitySettings;
+  frontUrl: string;
+  backUrl: string;
+  cardSize: CardSize;
+  cornerRadius: number;
+  wallpaperIdleMotion?: boolean;
 };
 
 export default function Card3D({
@@ -32,28 +38,29 @@ export default function Card3D({
   drag,
   preset,
   intensity,
+  frontUrl,
+  backUrl,
+  cardSize,
+  cornerRadius,
+  wallpaperIdleMotion,
 }: Card3DProps) {
   const groupRef = useRef<THREE.Group>(null);
   const flipPhase = useRef(0);
   const currentX = useRef(0);
   const currentY = useRef(0);
 
-  const [commonFront, ultraFront, back, foilMask] = useTexture([
-    ...ALL_TEXTURE_PATHS,
-  ]);
-
-  const front = preset.card === COMMON_CARD ? commonFront : ultraFront;
+  const [front, back, foilMask] = useTexture([frontUrl, backUrl, COMMON_CARD.foilMask]);
 
   useFrame((state, dt) => {
     const group = groupRef.current;
     if (!group) return;
 
     const t = state.clock.elapsedTime;
-    const dragging = drag.isDragging.current;
+    const followingPointer = drag.isDragging.current || drag.isHovering.current;
 
-    if (!dragging) {
-      const idleX = Math.sin(t * IDLE_SPEED_X) * IDLE_AMPLITUDE_X;
-      const idleY = Math.sin(t * IDLE_SPEED_Y + 0.7) * IDLE_AMPLITUDE_Y;
+    if (!followingPointer) {
+      const idleX = wallpaperIdleMotion === false ? 0 : Math.sin(t * IDLE_SPEED_X) * IDLE_AMPLITUDE_X;
+      const idleY = wallpaperIdleMotion === false ? 0 : Math.sin(t * IDLE_SPEED_Y + 0.7) * IDLE_AMPLITUDE_Y;
       const decay = 1 - Math.exp(-dt * TARGET_DECAY_RATE);
       drag.targetX.current = THREE.MathUtils.lerp(
         drag.targetX.current,
@@ -67,7 +74,7 @@ export default function Card3D({
       );
     }
 
-    const followRate = dragging ? DRAG_LERP_RATE : REST_LERP_RATE;
+    const followRate = followingPointer ? DRAG_LERP_RATE : REST_LERP_RATE;
     const k = 1 - Math.exp(-dt * followRate);
     currentX.current = THREE.MathUtils.lerp(
       currentX.current,
@@ -88,6 +95,8 @@ export default function Card3D({
 
     group.rotation.x = currentX.current;
     group.rotation.y = currentY.current + flipPhase.current * Math.PI;
+    const idleHeight = wallpaperIdleMotion && !followingPointer ? Math.sin(t * 0.9) * 0.035 : 0;
+    group.position.y = THREE.MathUtils.lerp(group.position.y, idleHeight, k);
   });
 
   return (
@@ -101,6 +110,10 @@ export default function Card3D({
       <CardMesh
         frontTex={front}
         backTex={back}
+        cardSize={cardSize}
+        cornerRadius={cornerRadius}
+        customFront={frontUrl.startsWith('data:')}
+        customBack={backUrl.startsWith('data:')}
         foilMask={foilMask}
         uniforms={preset.uniforms}
         foilScale={intensity.foilScale}

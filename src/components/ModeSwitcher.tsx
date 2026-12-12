@@ -1,12 +1,16 @@
 import { playSfx } from '../audio/sfx';
 
-export type AppMode = 'card' | 'pack';
+export type AppMode = 'card' | 'pack' | 'ticket' | 'shikishi' | 'spire' | 'badge';
 
 type ModeOption = { id: AppMode; label: string };
 
 const MODES: ModeOption[] = [
-  { id: 'card', label: 'Card Render Preview' },
-  { id: 'pack', label: 'Pack Opening' },
+  { id: 'card', label: '卡牌展示' },
+  { id: 'badge', label: '吧唧工坊' },
+  { id: 'pack', label: '开启卡包' },
+  { id: 'ticket', label: '光栅票根' },
+  { id: 'shikishi', label: '赛博色纸' },
+  { id: 'spire', label: '杀戮尖塔' },
 ];
 
 type ModeSwitcherProps = {
@@ -15,13 +19,11 @@ type ModeSwitcherProps = {
 };
 
 /**
- * Top-of-screen pill toggle that swaps the whole app between the existing card
- * renderer and the new pack-opening experience. Kept intentionally minimal so
- * the active mode stays the hero.
+ * Top-of-screen mode switcher for the collectible previews.
  */
 export default function ModeSwitcher({ mode, onModeChange }: ModeSwitcherProps) {
   return (
-    <div className="mode-switcher" role="tablist" aria-label="App mode">
+    <div className="mode-switcher" role="tablist" aria-label="展示模式">
       {MODES.map((option) => {
         const active = option.id === mode;
         return (

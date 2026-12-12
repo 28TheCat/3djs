@@ -1,0 +1,202 @@
+html:has(.spire-editor),
+body:has(.spire-editor),
+#root:has(.spire-editor) {
+  touch-action: auto;
+}
+
+.spire-editor {
+  min-height: 0;
+  flex: 1;
+  color: var(--studio-text);
+  color-scheme: dark;
+}
+
+.spire-editor__stage {
+  display: grid;
+  place-items: center;
+}
+
+.spire-editor__stage-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: var(--studio-muted);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.spire-editor__stage canvas {
+  display: block;
+  width: min(90%, 454px);
+  height: auto;
+  max-height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px #0c080dba);
+}
+
+.spire-editor h1 {
+  margin: 0 0 24px;
+  font-size: clamp(21px, 3vw, 31px);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+
+.spire-editor fieldset {
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 12px;
+  border: 1px solid var(--studio-line);
+  border-radius: 10px;
+}
+
+.spire-editor legend {
+  padding: 0 6px;
+  color: var(--studio-accent);
+  font-size: 13px;
+}
+
+.spire-editor__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.spire-editor__fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--studio-muted);
+}
+
+.spire-editor__full {
+  grid-column: 1 / -1;
+}
+
+.spire-editor input:not([type='file']),
+.spire-editor select,
+.spire-editor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--studio-line);
+  border-radius: 6px;
+  background: var(--studio-field);
+  color: var(--studio-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.spire-editor textarea {
+  resize: vertical;
+}
+
+.spire-editor button,
+.spire-editor__upload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--studio-line);
+  border-radius: 8px;
+  background: var(--studio-field);
+  color: var(--studio-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.spire-editor button:hover:enabled,
+.spire-editor__upload:hover {
+  border-color: var(--studio-accent);
+}
+
+.spire-editor button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.spire-editor :focus-visible,
+.spire-editor__upload:focus-within {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+
+.spire-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.spire-editor a {
+  color: var(--studio-accent);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+
+.spire-editor__upload {
+  position: relative;
+}
+
+.spire-editor__upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.spire-editor__filename {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spire-editor summary,
+.spire-editor__filename,
+.spire-editor p {
+  color: var(--studio-muted);
+  font-size: 12px;
+}
+
+.spire-editor summary {
+  padding-block: 5px;
+  cursor: pointer;
+}
+
+.spire-editor p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.spire-editor__parts {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 10px 0;
+  list-style: none;
+  color: var(--studio-muted);
+  font-size: 12px;
+}
+
+.spire-editor__parts li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.spire-editor__local {
+  color: #a8d6a7;
+}
+
+.spire-editor .spire-editor__export {
+  width: 100%;
+  min-height: 44px;
+  background: var(--studio-accent);
+  color: var(--studio-base);
+  font-weight: 700;
+}
+

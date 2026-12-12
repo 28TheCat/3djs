@@ -1,0 +1,201 @@
+.ticket-intro h1 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+.ticket-intro p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.ticket-stage {
+  perspective: 1100px;
+}
+
+.ticket-object {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23%;
+  color: #172c2c;
+  transform: rotateY(var(--ticket-angle));
+  transition: transform 100ms ease-out;
+  user-select: none;
+}
+
+.ticket-main,
+.ticket-stub {
+  position: relative;
+  background: #efe3c5;
+  box-shadow: 0 5px 0 #ab9878, 0 22px 38px #03090bc9;
+}
+
+.ticket-main {
+  display: grid;
+  gap: clamp(6px, 1.5vw, 13px);
+  padding: clamp(9px, 2vw, 19px);
+  border-radius: 12px 0 0 12px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ticket-print-header,
+.ticket-print-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: clamp(0.55rem, 1.55vw, 0.8rem);
+}
+
+.ticket-print-header strong {
+  font-family: Georgia, serif;
+  font-size: clamp(0.7rem, 2.3vw, 1.2rem);
+  letter-spacing: 0.06em;
+}
+
+.ticket-print-header span,
+.ticket-print-footer > span {
+  white-space: nowrap;
+}
+
+.ticket-print-footer strong {
+  font-size: clamp(0.7rem, 2.3vw, 1.1rem);
+}
+
+.ticket-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.72;
+  border-radius: 3px;
+  background: #123b3d;
+}
+
+.ticket-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  pointer-events: none;
+}
+
+.ticket-art-dusk {
+  mask-image: repeating-linear-gradient(90deg, #000 0 var(--frame-width), transparent var(--frame-width) 6px);
+}
+
+.ticket-art::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent calc(var(--glint-position) - 16%), #feedd935 var(--glint-position), transparent calc(var(--glint-position) + 16%)),
+    repeating-linear-gradient(90deg, #fff1 0 1px, transparent 1px 3px);
+  content: '';
+  pointer-events: none;
+}
+
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.8vw, 15px);
+  min-width: 0;
+  padding: 8px;
+  border-inline-start: 2px dashed #8c775a;
+  border-radius: 0 12px 12px 0;
+  background: #e8cda3;
+  transform: translateX(var(--tear-distance)) rotateZ(var(--tear-angle));
+  transform-origin: 15% 75%;
+  transition: transform 130ms ease-out;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ticket-stub:active {
+  cursor: grabbing;
+}
+
+.ticket-object--detached .ticket-stub {
+  cursor: default;
+}
+
+.ticket-stub-label,
+.ticket-serial {
+  font-size: clamp(0.48rem, 1.5vw, 0.72rem);
+  white-space: nowrap;
+}
+
+.ticket-stub strong {
+  font-family: Georgia, serif;
+  font-size: clamp(1.3rem, 6vw, 3.45rem);
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+.ticket-stub strong span {
+  font-size: 0.43em;
+}
+
+.ticket-barcode {
+  width: min(100%, 76px);
+  height: clamp(12px, 3vw, 25px);
+  background: repeating-linear-gradient(90deg, #28332c 0 1px, transparent 1px 3px, #28332c 3px 6px, transparent 6px 8px, #28332c 8px 9px, transparent 9px 11px);
+}
+
+.ticket-controls,
+.ticket-angle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ticket-controls {
+  gap: 12px 24px;
+}
+
+.ticket-angle input {
+  width: clamp(68px, 19vw, 148px);
+  min-height: 34px;
+  accent-color: var(--studio-accent);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ticket-controls button {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #adc0ba;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.ticket-controls button:hover,
+.ticket-controls button[aria-pressed='true'] {
+  color: var(--studio-text);
+  background: var(--studio-primary);
+}
+
+.ticket-controls .ticket-tear {
+  border-color: var(--studio-line);
+  color: var(--studio-text);
+}
+
+.ticket-controls :focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-object,
+  .ticket-stub {
+    transition: none;
+  }
+}

@@ -19,7 +19,6 @@ body,
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
 }
 
 body {
@@ -58,10 +57,18 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+.card-render-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.app-shell > .scene-host { touch-action: none; }
+
 .scene-host canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
 }
 
 .app-title {
@@ -89,8 +96,12 @@ body {
   top: max(env(safe-area-inset-top, 0px), 14px);
   left: 50%;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 16px);
   display: flex;
   gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 4px;
   background: rgba(10, 16, 38, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -105,7 +116,8 @@ body {
   appearance: none;
   border: 0;
   margin: 0;
-  padding: 9px 18px;
+  padding: 9px clamp(5px, 2vw, 18px);
+  white-space: nowrap;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -428,6 +440,21 @@ body {
   color: rgba(232, 236, 255, 0.62);
 }
 
+.controls__hint--warning {
+  color: #ffda8a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .controls__hint--warning {
+    animation: warning-appear 220ms ease-out both;
+  }
+}
+
+@keyframes warning-appear {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .controls__btn--ghost {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.12);
@@ -521,6 +548,268 @@ body {
   padding: 16px 18px;
 }
 
+.controls.card-controls {
+  width: max-content;
+  max-width: min(1280px, calc(100% - 20px));
+  max-height: 38dvh;
+  overflow-y: auto;
+  margin-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+  padding: 6px 8px;
+  gap: 5px;
+  border-radius: 12px;
+}
+
+.card-controls__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 5px 10px;
+}
+
+.card-controls .controls__row { gap: 4px; }
+
+.card-controls .controls__btn {
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.card-controls__select select {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: #101a35;
+  font: inherit;
+}
+
+.card-controls__upload {
+  position: relative;
+}
+
+.card-controls__upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card-controls__upload:focus-within {
+  outline: 2px solid #6f8eff;
+  outline-offset: -2px;
+}
+
+.card-controls__size { width: 114px; }
+.card-controls__size .slider { gap: 2px; }
+
+.card-controls .controls__sliders {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 4px 0 0;
+  border-bottom: 0;
+}
+
+.card-controls .controls__sliders .slider { width: min(150px, 45%); }
+.card-controls .controls__hint { overflow-wrap: anywhere; }
+
+.card-template {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 5px 8px;
+  padding: 5px 0;
+  border-top: 1px solid rgba(180, 200, 255, 0.14);
+}
+
+.card-template label:not(.controls__btn) {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.card-template input:not([type]) {
+  width: min(145px, 33vw);
+  padding: 5px 7px;
+  border: 1px solid rgba(180, 200, 255, 0.2);
+  border-radius: 6px;
+  color: inherit;
+  background: #101a35;
+  font: inherit;
+}
+
+.card-template .controls__hint { flex-basis: 100%; }
+
+.card-template__layers { display: grid; gap: 6px; }
+
+.card-template__layer {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(180, 200, 255, 0.2);
+  border-radius: 8px;
+}
+
+.card-template__layer summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.card-template__layer summary img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  background: #101a35;
+  border-radius: 4px;
+}
+
+.card-template__layer summary strong { flex: none; }
+.card-template__layer summary span { margin-inline-start: auto; overflow-wrap: anywhere; }
+.card-template__layer summary::after { content: '▸'; }
+.card-template__layer[open] summary::after { content: '▾'; }
+
+.card-template__layer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.card-template__placements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.card-template__placements input[type="range"] { width: 100%; margin: 0; }
+
+.card-workspace--preview > .scene-host {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card-preview-scenes {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--studio-accent) 12%, transparent);
+}
+
+.card-workspace--edit .card-controls__toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.card-workspace--edit .card-controls__toolbar > .controls__row {
+  justify-content: flex-start;
+}
+
+.card-workspace--edit .card-controls__size { width: 100%; }
+
+.card-workspace--edit .card-template {
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-direction: column;
+}
+
+.card-workspace--edit .card-template input:not([type]) { width: 100%; }
+
+.card-crop-panel {
+  width: 100%;
+  padding: 14px 0;
+  border-top: 1px solid rgba(180, 200, 255, 0.14);
+}
+
+.card-crop-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 10, 23, 0.94);
+}
+
+.card-crop-overlay .card-crop {
+  width: min(100%, 560px);
+  max-height: 100%;
+  overflow-y: auto;
+  justify-items: stretch;
+}
+
+.card-crop-overlay .card-crop canvas {
+  max-height: min(56vh, 580px);
+  cursor: grab;
+  touch-action: none;
+}
+
+.card-crop-overlay .card-crop canvas:active { cursor: grabbing; }
+.card-crop-overlay .card-crop p { margin: 0; text-align: center; }
+
+.card-crop {
+  display: grid;
+  gap: 10px;
+}
+
+.card-crop h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.card-crop canvas {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 190px;
+  margin: 0 auto;
+  border: 1px solid rgba(180, 200, 255, 0.22);
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.card-crop label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.card-crop select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid rgba(180, 200, 255, 0.2);
+  border-radius: 6px;
+  color: inherit;
+  background: #101a35;
+}
+
+.card-crop input[type="range"] { width: 100%; }
+
+.wallpaper-export .controls__hint { text-align: left; }
+.wallpaper-export__field, .wallpaper-export__check { font-size: 13px; }
+.wallpaper-export__field { display: grid; gap: 5px; }
+.wallpaper-export__field select {
+  width: 100%;
+  padding: 7px;
+  color: inherit;
+  background: var(--studio-field);
+  font: inherit;
+}
+
+.wallpaper-export__check { display: flex; align-items: center; gap: 7px; }
+
 .scene-loader {
   position: absolute;
   inset: 0;
@@ -594,4 +883,35 @@ body {
     padding: 5px 12px;
     letter-spacing: 0.18em;
   }
+}
+
+.card-crop canvas { height: auto; }
+
+@media (max-width: 720px), (max-height: 520px) and (pointer: coarse) {
+  .app-shell {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .mode-switcher__btn { flex: none; min-height: 44px; }
+  .controls__btn, .card-controls .controls__btn,
+  .card-template__layer summary, .card-crop select { min-height: 44px; }
+
+  button, .controls__btn { touch-action: manipulation; }
+  .ticket-main { touch-action: pan-y; }
+  .card-crop-overlay { min-height: 0; padding: 10px; }
+  .card-crop-overlay .card-crop { min-height: 0; }
+  .card-crop-overlay .card-crop canvas { max-height: 38dvh; }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .mode-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100% - 16px, 440px);
+    border-radius: 18px;
+    gap: 0 4px;
+  }
+
+  .card-preview-scenes button { flex: 1; }
 }

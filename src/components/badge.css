@@ -1,0 +1,12 @@
+.badge-panel { display: grid; gap: 16px; }
+.badge-panel h1,
+.badge-panel p { margin: 0; }
+.badge-panel p { font-size: 13px; }
+.badge-panel label { display: grid; gap: 7px; font-size: 13px; }
+.badge-panel button,
+.badge-panel select,
+.badge-upload { padding: 10px; cursor: pointer; }
+.badge-upload { position: relative; text-align: center; }
+.badge-upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.badge-upload:focus-within { outline: 2px solid var(--studio-accent); }
+.badge-mask{display:grid;gap:8px}.badge-mask p{line-height:1.5}

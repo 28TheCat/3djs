@@ -1,0 +1,42 @@
+.exterior-backdrop {
+  --sun-x: 75%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--sun-x) 46%, #fff4c9 0 2.8vmin, #f9c286 3vmin, transparent 3.35vmin),
+    radial-gradient(ellipse at var(--sun-x) 48%, #ffc28e 0%, transparent 46%),
+    linear-gradient(180deg, #242a40 0%, #65485c 31%, #ca8979 57%, #67566a 77%, #1e2232 100%);
+}
+
+@media (max-width: 600px) {
+  .exterior-backdrop { --sun-x: 88%; }
+}
+
+.exterior-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 30%, #11152155 100%);
+}
+
+.exterior-backdrop__ridge {
+  position: absolute;
+  inset: 34% 0 0;
+}
+
+.exterior-backdrop__ridge--far {
+  background: linear-gradient(170deg, #8d6674, #b78380 47%, #927081 77%);
+  clip-path: polygon(0 30%, 5% 26%, 11% 29%, 19% 15%, 24% 23%, 28% 20%, 35% 32%, 42% 39%, 51% 29%, 57% 31%, 65% 22%, 71% 28%, 77% 21%, 81% 25%, 89% 14%, 95% 19%, 100% 17%, 100% 100%, 0 100%);
+}
+
+.exterior-backdrop__ridge--middle {
+  background: linear-gradient(180deg, #6c576c 20%, #705e72 49%, #9f7380 75%);
+  clip-path: polygon(0 43%, 8% 34%, 13% 31%, 17% 34%, 23% 30%, 32% 41%, 40% 46%, 49% 54%, 57% 51%, 63% 45%, 68% 49%, 78% 38%, 86% 29%, 90% 32%, 95% 27%, 100% 31%, 100% 100%, 0 100%);
+}
+
+.exterior-backdrop__ridge--near {
+  background: linear-gradient(180deg, #555368 30%, #2e3146 76%, #181d2b 100%);
+  clip-path: polygon(0 54%, 6% 51%, 11% 44%, 17% 46%, 23% 54%, 29% 57%, 38% 61%, 47% 69%, 55% 69%, 63% 64%, 72% 62%, 77% 55%, 83% 56%, 91% 47%, 96% 44%, 100% 45%, 100% 100%, 0 100%);
+}

@@ -70,7 +70,7 @@ export function useRipGesture({
     };
 
     const handleDown = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (!e.isPrimary || pointerId !== null || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
       pointerId = e.pointerId;
@@ -118,12 +118,14 @@ export function useRipGesture({
     zone.addEventListener('pointermove', handleMove);
     zone.addEventListener('pointerup', handleUp);
     zone.addEventListener('pointercancel', handleUp);
+    zone.addEventListener('lostpointercapture', handleUp);
 
     return () => {
       zone.removeEventListener('pointerdown', handleDown);
       zone.removeEventListener('pointermove', handleMove);
       zone.removeEventListener('pointerup', handleUp);
       zone.removeEventListener('pointercancel', handleUp);
+      zone.removeEventListener('lostpointercapture', handleUp);
     };
   }, [zoneRef, enabled, threshold, ripDistancePx]);
 
