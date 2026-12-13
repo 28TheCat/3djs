@@ -1,4 +1,4 @@
-import { useEdit, type Print } from '../workbench/edit';
+import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
 import { Slider as RangeSlider } from '@/components/ui/slider';
 import { watchPreview } from '../utils/previewResolution';
 import { CropGuide, useCropGuide } from './CropGuide';
@@ -206,6 +206,11 @@ export default function ShikishiView() {
     applyPose(REST);
   }
 
+  const openEditor = (materials = false)=>edit({materials, front:art,apply:result=>{
+            setFile(null);setDesign(result);setReverse(false);setCrop({x:50,y:50,zoom:1});
+          }});
+  useMaterialShortcut(() => openEditor(true));
+
   return (
     <section className="shikishi-view" aria-labelledby="shikishi-heading">
       <div className="studio-layout">
@@ -241,9 +246,7 @@ export default function ShikishiView() {
             <p>{t('移动鼠标或在触屏上拖动，调整色纸角度。')}</p>
           </header>
           <div className="stage-controls" ref={setSidebar} />
-          <button className="controls__btn controls__btn--primary" onClick={()=>edit({front:art,apply:result=>{
-            setFile(null);setDesign(result);setReverse(false);setCrop({x:50,y:50,zoom:1});
-          }})}>{t('编辑')}</button>
+          <button className="controls__btn controls__btn--primary" onClick={() => openEditor()}>{t('编辑')}</button>
           <div className="shikishi-controls">
             <label className="badge-upload"><Upload />{t('上传插画')}<input type="file" accept="image/*" onChange={event => {
               const selected = event.currentTarget.files?.[0];

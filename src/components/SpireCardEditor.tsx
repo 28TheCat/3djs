@@ -1,4 +1,4 @@
-import { useEdit, type Print } from '../workbench/edit';
+import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { preload } from 'react-dom';
@@ -82,6 +82,12 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
     changeDeck(edition, charactersFor(edition).includes(card.character) ? card.character : 'Ironclad');
   }
 
+  const openEditor = (materials = false)=>{
+            const c=face?.surface??canvasRef.current;
+            edit({materials, front:c?.toDataURL(),back:backUrl,aspect:c?c.width/c.height:undefined,apply:result=>{setDesign(result);setFlipped(false)}});
+          };
+  useMaterialShortcut(() => openEditor(true), !loadingArt && !loadingLayers);
+
   return (
     <main className="spire-editor">
       <div className="spire-editor__layout studio-layout">
@@ -136,10 +142,7 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
               {t('重置')}
             </button>
           </h1>
-          <button className="controls__btn controls__btn--primary" disabled={loadingArt||loadingLayers} onClick={()=>{
-            const c=face?.surface??canvasRef.current;
-            edit({front:c?.toDataURL(),back:backUrl,aspect:c?c.width/c.height:undefined,apply:result=>{setDesign(result);setFlipped(false)}});
-          }}>{t('编辑')}</button>
+          <button className="controls__btn controls__btn--primary" disabled={loadingArt||loadingLayers} onClick={() => openEditor()}>{t('编辑')}</button>
           {design&&<button className="controls__btn" onClick={()=>setDesign(undefined)}>{t('返回原卡')}</button>}
           <LightingPicker />
           <div className="stage-controls" ref={setSidebar} />

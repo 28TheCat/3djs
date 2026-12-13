@@ -1,4 +1,4 @@
-import { useEdit } from '../workbench/edit';
+import { useMaterialShortcut, useEdit } from '../workbench/edit';
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import type { StandStyle } from '../data/standStyles';
 import { loadImage, readDataUrl } from '../utils/imageIO';
@@ -218,6 +218,19 @@ export default function CardView() {
     }
   }
 
+  const openEditor = (materials = false) => edit({materials, front,back,aspect:frontAspect,apply:({project:p,front,back})=>{
+              resetTemplate();
+              setDraft(undefined);
+              setCardChoice('custom');
+              setCustomCardUrl(front); setFrontSource(front);
+              setCustomBack(back); setBackSource(back); setBackAspectOverride(false);
+              setCustomAspect(p.width/p.height);
+              setCornerRadius(p.radius/Math.min(p.width,p.height));
+              setPhysical({depth:p.depth/p.width,edge:p.edge});
+              setPresetId('normal'); setFlipped(false);
+            }});
+  useMaterialShortcut(() => openEditor(true), !editing);
+
   return (
     <div className={`studio-layout card-workspace--${page}`}>
       <StudioStage sidebar={sidebar} title="卡牌预览" stand={editing ? 'none' : stand} onStandChange={editing ? undefined : setStand}
@@ -286,17 +299,7 @@ export default function CardView() {
           </ToggleGroup.Root>
           <LightingPicker />
           <div className="stage-controls" ref={setSidebar} />
-          <button type="button" className="controls__btn controls__btn--primary" onClick={() => edit({front,back,aspect:frontAspect,apply:({project:p,front,back})=>{
-              resetTemplate();
-              setDraft(undefined);
-              setCardChoice('custom');
-              setCustomCardUrl(front); setFrontSource(front);
-              setCustomBack(back); setBackSource(back); setBackAspectOverride(false);
-              setCustomAspect(p.width/p.height);
-              setCornerRadius(p.radius/Math.min(p.width,p.height));
-              setPhysical({depth:p.depth/p.width,edge:p.edge});
-              setPresetId('normal'); setFlipped(false);
-            }})}>
+          <button type="button" className="controls__btn controls__btn--primary" onClick={() => openEditor()}>
             <Pencil />{t('卡片编辑')}
           </button>
           <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('edit')}>{t('快速套框与裁剪')}</button>

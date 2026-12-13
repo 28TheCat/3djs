@@ -1,4 +1,4 @@
-import { useEdit, type Print } from '../workbench/edit';
+import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Slider as RangeSlider } from '@/components/ui/slider';
 import { CropGuide, useCropGuide } from './CropGuide';
@@ -258,6 +258,11 @@ export default function BadgeView() {
   }, [artFile, defaultArt]);
   const toggleFlip = () => setBack(value => !value);
 
+  const openEditor = (materials = false)=>edit({materials, front:art?.src,apply:result=>{
+      setDesign(result);setArtFile(result.front);setFoil('none');setMatte(result.project.front.finish===0);
+    }});
+  useMaterialShortcut(() => openEditor(true));
+
   return <main className="studio-layout">
     <StudioStage sidebar={sidebar} flipped={back} onFlip={art ? toggleFlip : undefined} title="吧唧预览">
       <div className="badge-stage studio-stage" onPointerEnter={guide.dismiss} onPointerLeave={() => {aim.current={ x: 0, y: 0, mouse: false }; wake.current();}} onPointerMove={e=>{
@@ -284,9 +289,7 @@ export default function BadgeView() {
   </div>
       </StudioStage><section className="badge-panel studio-panel"><h1>{t('吧唧工坊')}</h1><p>{t('圆形马口铁徽章')}</p>
     <div className="stage-controls" ref={setSidebar} />
-          <button className="controls__btn controls__btn--primary" onClick={()=>edit({front:art?.src,apply:result=>{
-      setDesign(result);setArtFile(result.front);setFoil('none');setMatte(result.project.front.finish===0);
-    }})}>{t('编辑')}</button>
+          <button className="controls__btn controls__btn--primary" onClick={() => openEditor()}>{t('编辑')}</button>
           <LightingPicker />
     <label className="badge-upload"><Upload />{t('更换图案')}<input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0]; if(f){setDesign(undefined);setArtFile(f);} e.target.value='';}}/></label>
     {art && error && <span role="alert">{t(error)}</span>}
