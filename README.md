@@ -14,7 +14,6 @@ Card Studio 是一款在浏览器里制作和展示数字卡牌的工具。你�
 | --- | --- |
 | **卡牌展示** | 分别裁剪正反面，调整圆角与闪箔效果，切换灯光、底座和展示场景。支持快速套框、多图层排版、保存模板和导出 PNG、GIF 或动态壁纸。 |
 | **吧唧工坊** | 用自己的图片制作圆形徽章预览，调整表面工艺和光照。上传黑白蒙版后，可以指定局部烫箔区域。 |
-| **滚动抽卡** | 从卡池中单次或连续抽取卡牌，观看滚动动画，在右侧查看和清空抽取记录。 |
 | **赛博色纸** | 上传插画，调整构图，预览作品装入边框后的展示效果。 |
 | **杀戮尖塔** | 从图库选择插画，编辑卡名、费用、类型与效果描述，导出卡面 PNG 或 3D GIF。 |
 
@@ -22,11 +21,9 @@ Card Studio 是一款在浏览器里制作和展示数字卡牌的工具。你�
 
 点击图片可查看原尺寸截图。
 
-| 吧唧工坊 | 滚动抽卡 |
-| --- | --- |
-| [![圆形徽章的镭射效果与工艺调节面板](docs/screenshots/badge.png)](docs/screenshots/badge.png) | [![滚动卡池与抽取记录](docs/screenshots/draw.png)](docs/screenshots/draw.png) |
-| **赛博色纸** | **杀戮尖塔** |
-| [![横版插画装框预览](docs/screenshots/shikishi.png)](docs/screenshots/shikishi.png) | [![杀戮尖塔卡牌编辑器与插画图库](docs/screenshots/spire.png)](docs/screenshots/spire.png) |
+| 吧唧工坊 | 赛博色纸 | 杀戮尖塔 |
+| --- | --- | --- |
+| [![圆形徽章的镭射效果与工艺调节面板](docs/screenshots/badge.png)](docs/screenshots/badge.png) | [![横版插画装框预览](docs/screenshots/shikishi.png)](docs/screenshots/shikishi.png) | [![杀戮尖塔卡牌编辑器与插画图库](docs/screenshots/spire.png)](docs/screenshots/spire.png) |
 
 ## 本地运行
 
