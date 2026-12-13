@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 .card-lighting__choices button:hover { background: #ffffff12; }
-.card-lighting__choices button[aria-pressed=true] { border-color: #baaaff; background: #aa91ff24; }
+.card-lighting__choices button[data-state=on] { border-color: #baaaff; background: #aa91ff24; }
 .card-lighting__choices span { width: 100%; height: 16px; border-radius: 4px; }
 .card-lighting__title button {
   background: transparent;
@@ -41,7 +41,6 @@
   cursor: pointer;
   padding: 0;
 }
-.card-lighting > label input { flex: 1; min-width: 0; width: 0; accent-color: #baacff; }
 .card-lighting output { font-variant-numeric: tabular-nums; color: #bcb1f7; }
 .app-shell .card-lighting .card-lighting__choices > button[type=button] {
   display: grid;

@@ -1,14 +1,14 @@
+import { useEdit, type Print } from '../workbench/edit';
+import { Slider as RangeSlider } from '@/components/ui/slider';
 import { watchPreview } from '../utils/previewResolution';
 import { CropGuide, useCropGuide } from './CropGuide';
 import { Spring } from '../utils/cardMotion';
-import { loadImage } from '../utils/imageIO';
-import { useObjectUrl } from '../hooks/useObjectUrl';
+import { loadImage, readDataUrl } from '../utils/imageIO';
 import { Upload, Sparkles } from 'lucide-react';
 import SceneLoader from './SceneLoader';
 import StudioStage from './StudioStage';
 import { useLocale } from '../i18n';
 import { type PointerEvent, useEffect, useRef, useState } from 'react';
-import './shikishi.css';
 
 const ART = `${import.meta.env.BASE_URL}shikishi/pink-heart.png`;
 const FOIL_COLORS = ['#f9d68a', '#b1faf5', '#c3b1ff', '#f9a9c7', '#f4f4e0'];
@@ -18,6 +18,10 @@ type Pose = { x: number; y: number };
 const REST: Pose = { x: 0, y: 0 };
 
 export default function ShikishiView() {
+  const edit=useEdit();
+  const [design,setDesign]=useState<Print>();
+  const [reverse,setReverse]=useState(false);
+  const physical=design?.project;
   const { t } = useLocale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const board = useRef<HTMLDivElement>(null);
@@ -26,7 +30,8 @@ export default function ShikishiView() {
   const target = useRef(REST);
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
-  const url = useObjectUrl(file);
+  const source = file ?? (reverse ? design?.back : design?.front);
+  const loaded = useRef<File | string | undefined>(undefined);
   const [artwork, setArtwork] = useState<HTMLImageElement | null>(null);
   const art = artwork?.src ?? ART;
   const [loadedSrc, setLoadedSrc] = useState('');
@@ -35,13 +40,16 @@ export default function ShikishiView() {
   const [crop, setCrop] = useState({ x: 50, y: 50, zoom: 1 });
 
   useEffect(() => {
+    if (loaded.current === source) return;
     setError('');
     setArtwork(null);
-    setCrop({ x: 50, y: 50, zoom: 1 });
-    if (!url) return;
+    loaded.current = undefined;
+    if (!source) return;
     let active = true;
-    void loadImage(url).then(image => {
+    const url = typeof source === 'string' ? Promise.resolve(source) : readDataUrl(source);
+    void url.then(src => loadImage(src)).then(image => {
       if (!active) return;
+      loaded.current = source;
       setArtwork(image);
     }).catch(() => {
       if (active) setError('无法读取这张图片，请重新选择。');
@@ -49,7 +57,7 @@ export default function ShikishiView() {
     return () => {
       active = false;
     };
-  }, [url]);
+  }, [source]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');
@@ -129,12 +137,17 @@ export default function ShikishiView() {
       const active = target.current !== REST;
       const decay = active ? 32 : 13;
       const frequency = active ? 19 : 12;
-      const x = reduceMotion.matches ? target.current.x : pitch.step(target.current.x, dt, decay, frequency);
-      const y = reduceMotion.matches ? target.current.y : yaw.step(target.current.y, dt, decay, frequency);
+      const mouse = active && drag.current === null;
+      const follow = (axis: Spring, angle: number) => reduceMotion.matches ? angle
+        : mouse ? axis.followMouse(angle, dt) : axis.step(angle, dt, decay, frequency);
+      const x = follow(pitch, target.current.x);
+      const y = follow(yaw, target.current.y);
       const style = board.current?.style;
-      style?.setProperty('--shikishi-x', x + 'deg');
-      style?.setProperty('--shikishi-y', y + 'deg');
-      style?.setProperty('--shikishi-shine', (50 + y * 1.7) + '%');
+      style?.setProperty('--tilt-x', x + 'deg');
+      style?.setProperty('--tilt-y', y + 'deg');
+      // Tilt is in degrees. Keep the highlight on the board at full tilt.
+      style?.setProperty('--light-x', (50 + y * 1.7) + '%');
+      style?.setProperty('--light-y', (50 - x * 1.7) + '%');
       if (ctx) draw(ctx, reduceMotion.matches ? 0 : dt);
       if (!reduceMotion.matches && now < activeUntil) request = requestAnimationFrame(tick);
       else previous = 0;
@@ -196,9 +209,9 @@ export default function ShikishiView() {
   return (
     <section className="shikishi-view" aria-labelledby="shikishi-heading">
       <div className="studio-layout">
-        <StudioStage sidebar={sidebar} title="色纸预览">
+        <StudioStage sidebar={sidebar} title="色纸预览" flipped={reverse} onFlip={design ? ()=>setReverse(!reverse) : undefined}>
       <div className="shikishi-stage studio-stage" onPointerEnter={guide.dismiss}>
-          <SceneLoader active={!error && ((!!url && !artwork) || loadedSrc !== art)} label={t('正在加载插画')} />
+          <SceneLoader active={!error && ((!!source && !artwork) || loadedSrc !== art)} label={t('正在加载插画')} />
           <div
             className="shikishi-board"
             onPointerDown={startTilt}
@@ -208,7 +221,7 @@ export default function ShikishiView() {
             onPointerCancel={endTilt}
             onLostPointerCapture={endTilt}
           >
-            <div className="shikishi-surface" ref={board} style={art === ART ? { aspectRatio: 'auto' } : undefined}>
+            <div className="shikishi-surface" ref={board} style={physical ? {aspectRatio:physical.width/physical.height,borderRadius:physical.radius/physical.width*100+'%', background:physical.edge,boxShadow:'0 '+physical.depth+'px '+physical.edge} : art === ART ? { aspectRatio: 'auto' } : undefined}>
             <div className="shikishi-window" style={art === ART ? { height: 'auto', aspectRatio: '1334 / 1002' } : undefined}>
               <img src={art} alt={art === ART ? t('手持粉色爱心锤的橙发少女') : t('自选色纸插画')} draggable={false}
                 onLoad={() => setLoadedSrc(art)}
@@ -228,24 +241,33 @@ export default function ShikishiView() {
             <p>{t('移动鼠标或在触屏上拖动，调整色纸角度。')}</p>
           </header>
           <div className="stage-controls" ref={setSidebar} />
+          <button className="controls__btn controls__btn--primary" onClick={()=>edit({front:art,apply:result=>{
+            setFile(null);setDesign(result);setReverse(false);setCrop({x:50,y:50,zoom:1});
+          }})}>{t('编辑')}</button>
           <div className="shikishi-controls">
             <label className="badge-upload"><Upload />{t('上传插画')}<input type="file" accept="image/*" onChange={event => {
               const selected = event.currentTarget.files?.[0];
-              if (selected) setFile(selected);
+              if (selected) {
+                setCrop({ x: 50, y: 50, zoom: 1 });
+                setDesign(undefined);setReverse(false);setFile(selected);
+              }
               event.currentTarget.value = '';
             }} /></label>
             {error && <p role="alert">{t(error)}</p>}
             {art !== ART && <>
               <div className="shikishi-placement" {...guide.controls}>
               <label>{t('裁剪缩放 ·')} {Math.round(crop.zoom * 100)}%
-                <input type="range" min="1" max="3" step="0.05" value={crop.zoom}
-                  onChange={event => setCrop({ ...crop, zoom: Number(event.target.value) })} /></label>
-              <label>{t('水平位置')}<input type="range" min="0" max="100" value={crop.x}
-                onChange={event => setCrop({ ...crop, x: Number(event.target.value) })} /></label>
-              <label>{t('垂直位置')}<input type="range" min="0" max="100" value={crop.y}
-                onChange={event => setCrop({ ...crop, y: Number(event.target.value) })} /></label>
+                <RangeSlider aria-label={t('图案缩放')} min={1} max={3} step={0.05} value={crop.zoom}
+                  onValueChange={next => setCrop({ ...crop, zoom: next })} /></label>
+              <label>{t('水平位置')}<RangeSlider aria-label={t('水平位置')} min={0} max={100} value={crop.x}
+                onValueChange={next => setCrop({ ...crop, x: next })} /></label>
+              <label>{t('垂直位置')}<RangeSlider aria-label={t('垂直位置')} min={0} max={100} value={crop.y}
+                onValueChange={next => setCrop({ ...crop, y: next })} /></label>
               </div>
-              <button type="button" onClick={() => setFile(null)}>{t('恢复示例插画')}</button>
+              <button type="button" onClick={() => {
+                setCrop({ x: 50, y: 50, zoom: 1 });
+                setDesign(undefined);setReverse(false);setFile(null);
+              }}>{t('恢复示例插画')}</button>
             </>}
             <button className="controls__btn--primary" type="button" onClick={() => wake.current(true)}><Sparkles />{t('晃动色纸')}</button>
           </div>

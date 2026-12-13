@@ -1,5 +1,6 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import { useContext, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
+import { PreviewSession } from '../previewSession';
 import { initialPreviewDpr, watchPreview } from '../utils/previewResolution';
 
 function FrameMonitor({ setDpr }: { setDpr: (value: number) => void }) {
@@ -18,9 +19,11 @@ function FrameMonitor({ setDpr }: { setDpr: (value: number) => void }) {
 }
 
 export default function PreviewCanvas({ children, ...props }: Omit<ComponentProps<typeof Canvas>, 'dpr'>) {
+  const visit = useContext(PreviewSession);
   const [dpr, setDpr] = useState(initialPreviewDpr);
+  if (visit === null) return null;
   return (
-    <Canvas {...props} dpr={dpr}>
+    <Canvas key={visit} {...props} dpr={dpr}>
       <FrameMonitor setDpr={setDpr} />
       {children}
     </Canvas>

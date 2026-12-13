@@ -1,8 +1,12 @@
+import { ChevronDown } from 'lucide-react';
+import { Select, SelectItem } from '@/components/ui/select';
+import { Slider as RangeSlider } from '@/components/ui/slider';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import type { Lighting } from '../data/lighting';
 import LightingControls from './LightingControls';
 import { GifButton } from './CardGif';
 import { useLocale } from '../i18n';
-import { useState } from 'react';
+
 import { type PresetId } from '../data/cardPresets';
 import CardTemplateControls from './CardTemplateControls';
 import SurfaceFinishControls from './SurfaceFinishControls';
@@ -77,8 +81,8 @@ export default function ControlsPanel({
   onResetTemplate,
 }: ControlsPanelProps) {
   const { t } = useLocale();
-  const [open, setOpen] = useState(false);
-  const [templateOpen, setTemplateOpen] = useState(false);
+
+
 
   return (
     <div className="controls card-controls studio-panel">
@@ -94,21 +98,27 @@ export default function ControlsPanel({
       </button>
       <div className="card-controls__toolbar">
         <LightingControls value={intensity} onChange={patch => onIntensityChange({ ...intensity, ...patch })} />
-        <SurfaceFinishControls kind="card" presetId={presetId} onPresetChange={onPresetChange} intensity={intensity} onIntensityChange={onIntensityChange} />
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger className="controls__btn group w-full">
+            {t('材质')}
+            <ChevronDown aria-hidden size={16} className="group-data-[state=open]:rotate-180" />
+          </CollapsibleTrigger>
+          <CollapsibleContent className="pt-2"><SurfaceFinishControls kind="card"  presetId={presetId} onPresetChange={onPresetChange} intensity={intensity} onIntensityChange={onIntensityChange} /></CollapsibleContent>
+        </Collapsible>
 
         <div className="controls__row">
           <label className="controls__btn controls__btn--ghost card-controls__select">
-            <select
+            <Select
               value={cardChoice}
-              onChange={(event) => onCardChoiceChange(event.target.value)}
+              onValueChange={next => onCardChoiceChange(next)}
               aria-label={t('选择卡片')}
             >
-              <option value="ember">{t('余烬回响')}</option>
-              <option value="isaac">{t('以撒卡牌（隐者）')}</option>
-              <option value="common">{t('普通卡')}</option>
-              <option value="rare">{t('稀有卡')}</option>
-              {hasCustomCard && <option value="custom">{t('自定义卡面')}</option>}
-            </select>
+              <SelectItem value="ember">{t('余烬回响')}</SelectItem>
+              <SelectItem value="isaac">{t('以撒卡牌（隐者）')}</SelectItem>
+              <SelectItem value="common">{t('普通卡')}</SelectItem>
+              <SelectItem value="rare">{t('稀有卡')}</SelectItem>
+              {hasCustomCard && <SelectItem value="custom">{t('自定义卡面')}</SelectItem>}
+            </Select>
           </label>
           <label className="controls__btn controls__btn--ghost card-controls__upload">
             {t('上传正面')}
@@ -149,11 +159,6 @@ export default function ControlsPanel({
               {t('恢复默认背面')}
             </button>
           )}
-          <button type="button" className="controls__btn controls__btn--ghost"
-            aria-expanded={templateOpen} aria-controls="card-template-settings"
-            onClick={() => setTemplateOpen((value) => !value)}>
-            {t('快速套框')}
-          </button>
         </div>
         <div className="card-controls__size">
           <Slider
@@ -179,17 +184,6 @@ export default function ControlsPanel({
           <button
             type="button"
             className="controls__btn controls__btn--ghost"
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-controls="card-effect-sliders"
-          >
-            {open ? t('收起效果设置') : t('调整效果')}
-          </button>
-        </div>
-        <div className="controls__row">
-          <button
-            type="button"
-            className="controls__btn controls__btn--ghost"
             onClick={onOpenExport}
           >
             {t('导出壁纸 →')}
@@ -199,10 +193,13 @@ export default function ControlsPanel({
           <GifButton />
         </div>
       </div>
-      <div id="card-template-settings" hidden={!templateOpen}>
+      <Collapsible>
+        <CollapsibleTrigger className="controls__btn w-full">{t('快速套框')}</CollapsibleTrigger>
+        <CollapsibleContent className="pt-2">
         <CardTemplateControls applied={templateApplied} settings={templateSettings}
           onChange={onTemplateChange} onApply={onApplyTemplate} onReset={onResetTemplate} />
-      </div>
+        </CollapsibleContent>
+      </Collapsible>
 
       {aspectWarning && (
         <p key={aspectWarning} className="controls__hint controls__hint--warning" role="status">
@@ -235,22 +232,19 @@ export function Slider({
   disabled,
   onChange,
 }: SliderProps) {
-  const pct = Math.round(((value - min) / (max - min)) * 100);
   return (
     <label className={`slider${disabled ? ' slider--disabled' : ''}`}>
       <span className="slider__label">
         <span>{label}</span>
         <span className="slider__value">{displayValue ?? value.toFixed(2)}</span>
       </span>
-      <input
-        type="range"
+      <RangeSlider aria-label={label}
         min={min}
         max={max}
         step={step}
         value={value}
         disabled={disabled}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{ ['--slider-pct' as string]: `${pct}%` }}
+        onValueChange={next => onChange(next)}
       />
     </label>
   );

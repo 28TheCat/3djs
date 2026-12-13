@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { cropBounds, type CropSettings } from '../data/cropCardImage';
-import './crop-guide.css';
 
 export function drawGuide(canvas: HTMLCanvasElement, image: HTMLImageElement, settings: CropSettings, circle = false) {
   const scale = 1800 / Math.max(image.naturalWidth, image.naturalHeight);

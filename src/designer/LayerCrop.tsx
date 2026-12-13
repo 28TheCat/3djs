@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { useRef, useState, type PointerEvent } from 'react';
 import { useLocale } from '../i18n';
 import type { Layer } from './design';
 
@@ -18,13 +19,8 @@ export default function LayerCrop({ image, initial, onCancel, onApply }: Props) 
   const full: Box = [0, 0, w, h];
   const [box, setBox] = useState<Box>(initial ?? full);
   const [x, y, width, height] = box;
-  const dialog = useRef<HTMLDialogElement>(null);
   const drag = useRef<{ id: number; mode: string; a: number; b: number; start: Box } | null>(null);
-  useLayoutEffect(() => {
-    const el = dialog.current!;
-    el.showModal();
-    return () => el.close();
-  }, []);
+
 
   function point(e: PointerEvent<HTMLDivElement>) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -51,7 +47,9 @@ export default function LayerCrop({ image, initial, onCancel, onApply }: Props) 
     if (a !== u && b !== v) setBox([Math.min(a, u), Math.min(b, v), Math.abs(a - u), Math.abs(b - v)]);
   }
   return (
-    <dialog className="ds-crop" ref={dialog} onCancel={onCancel} aria-label={t('框选裁剪')}>
+    <Dialog open onOpenChange={open => { if (!open) onCancel(); }}>
+    <DialogContent className="ds-crop"  aria-label={t('框选裁剪')}>
+      <DialogTitle className="sr-only">{t('框选裁剪')}</DialogTitle>
       <strong>{t('框选裁剪')}</strong>
       <p>{t('拖动框选，拖动四角调整大小，拖动框内移动选区。')}</p>
       <div className="ds-crop-stage">
@@ -73,6 +71,7 @@ export default function LayerCrop({ image, initial, onCancel, onApply }: Props) 
         <button onClick={onCancel}>{t('取消')}</button>
         <button className="ds-primary" onClick={() => onApply(box)}>{t('应用裁剪')}</button>
       </footer>
-    </dialog>
+    </DialogContent>
+    </Dialog>
   );
 }

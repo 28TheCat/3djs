@@ -81,15 +81,16 @@ export default function CardMesh({
   }, [frontTex, backTex, foilMask]);
 
   const outline = cardSize?.outline;
+  const depth = cardSize?.depth ? width * cardSize.depth : CARD_DEPTH;
   const geometry = useMemo(
-    () => outline ? extrudeCard(outline, width, height, CARD_DEPTH) : buildCardGeometry({
+    () => outline ? extrudeCard(outline, width, height, depth) : buildCardGeometry({
         width,
         height,
-        depth: CARD_DEPTH,
+        depth,
         cornerRadius: Math.min(width, height) * cornerRadius,
         cornerSegments: 12,
       }),
-    [width, height, cornerRadius, outline],
+    [width, height, depth, cornerRadius, outline],
   );
 
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -142,6 +143,7 @@ export default function CardMesh({
     // On a shaped back, extend the plain margin onto the projecting parts, clear of the gold trim.
     material.uniforms.uBackUvScale.value.set(u * backWidthScale, outline ? 0.92 : v);
     material.uniforms.uFoilMask.value = foilMask;
+    material.uniforms.uEdgeColor.value.set(cardSize?.edge ?? '#0d1736');
     material.uniforms.uExposure.value = exposure;
     material.uniforms.uMode.value = uniforms.mode;
     material.uniforms.uHoloStrength.value = uniforms.holoStrength * foilScale;
@@ -149,7 +151,7 @@ export default function CardMesh({
     material.uniforms.uRainbowScale.value = uniforms.rainbowScale;
     material.uniforms.uGlintStrength.value = uniforms.glintStrength * foilScale;
     material.needsUpdate = true;
-  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale, exposure, width, height, customFront, customBack, stretchBack, backWidthScale, outline]);
+  }, [material, frontTex, backTex, foilMask, uniforms, foilScale, speedScale, exposure, width, height, customFront, customBack, stretchBack, backWidthScale, outline, cardSize?.edge]);
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;

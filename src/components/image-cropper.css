@@ -11,12 +11,11 @@
   border-radius: 14px;
   box-shadow: 0 24px 90px #0009;
 }
-.crop-tool[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
-.crop-tool::backdrop { background: #06070cba; backdrop-filter: blur(5px); }
+.crop-tool[data-state=open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
 .crop-tool header, .crop-meta { display: flex; align-items: center; gap: 10px; }
 .crop-tool header { padding: 10px 16px; border-bottom: 1px solid var(--studio-line); }
 .crop-tool header strong, .crop-meta output { margin-right: auto; }
-.crop-tool button, .image-cropper button, .image-cropper select {
+.crop-tool button, .image-cropper button, .image-cropper .ui-select {
   color: inherit; font: inherit; font-size: 13px; padding: 8px 12px; cursor: pointer;
   border-radius: 7px; background: var(--studio-field); border: 1px solid var(--studio-line);
 }
@@ -51,7 +50,7 @@
 .crop-controls h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
 .crop-controls p, .crop-meta { margin: 0; line-height: 1.55; color: var(--studio-muted); }
 .crop-controls label { display: grid; gap: 6px; }
-.crop-controls :is(input, select) { min-width: 0; width: 100%; margin: 0; }
+.crop-controls :is(input, .ui-select) { min-width: 0; width: 100%; margin: 0; }
 .crop-controls .controls__row {
   margin-top: auto; display: flex; gap: 8px; flex-wrap: nowrap; position: sticky;
   bottom: 0; background: var(--studio-panel); box-shadow: 0 0 0 8px var(--studio-panel);

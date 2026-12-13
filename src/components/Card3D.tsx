@@ -74,7 +74,7 @@ export default function Card3D({
       }
     }
     motion.update(group, cardSize.height, dt, state.clock.elapsedTime, flipped,
-      active, pitch, yaw, wallpaperIdleMotion !== false);
+      active, pitch, yaw, wallpaperIdleMotion !== false, drag.isHovering.current);
 
     // Test the rotated card against the canvas in local space. Only shrink
     // when a corner would cross an edge, keeping the pivot fixed.

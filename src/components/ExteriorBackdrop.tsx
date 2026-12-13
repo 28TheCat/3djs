@@ -1,4 +1,3 @@
-import './exterior-backdrop.css';
 
 export default function ExteriorBackdrop() {
   return (

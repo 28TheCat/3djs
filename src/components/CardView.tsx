@@ -1,3 +1,5 @@
+import { useEdit } from '../workbench/edit';
+import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import type { StandStyle } from '../data/standStyles';
 import { loadImage, readDataUrl } from '../utils/imageIO';
 import { LightingPicker, useLighting } from './Lighting';
@@ -33,6 +35,8 @@ const DEFAULT_INTENSITY: IntensitySettings = {
  * and re-initialises cleanly every time you switch modes.
  */
 export default function CardView() {
+  const edit = useEdit();
+  const [physical, setPhysical] = useState<{ depth: number; edge: string }>();
   const { rig } = useLighting();
   const { t, locale } = useLocale();
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
@@ -56,6 +60,10 @@ export default function CardView() {
   const [exporting, setExporting] = useState(false);
   const [page, setPage] = useState<'preview' | 'edit' | 'export'>('preview');
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
+  // Activity disconnects refs temporarily. Keep the designer portal and its draft mounted.
+  const attachStage = useCallback((node: HTMLDivElement | null) => {
+    if (node) setStage(node);
+  }, []);
   const [editing, setEditing] = useState(() => new URLSearchParams(location.search).get('view') === 'design');
   const [draft, setDraft] = useState<Design>();
   const [session, setSession] = useState<Design>();
@@ -214,7 +222,7 @@ export default function CardView() {
     <div className={`studio-layout card-workspace--${page}`}>
       <StudioStage sidebar={sidebar} title="卡牌预览" stand={editing ? 'none' : stand} onStandChange={editing ? undefined : setStand}
         flipped={flipped} onFlip={editing ? undefined : toggleFlip}>
-      <div className="scene-host studio-stage" ref={setStage}>
+      <div className="scene-host studio-stage" ref={attachStage}>
         <div className="card-render-surface" ref={sceneHostRef}>
           {!editing && <CardViewer
             flipped={flipped}
@@ -224,7 +232,7 @@ export default function CardView() {
             intensity={intensity}
             frontUrl={front}
             backUrl={back}
-            cardSize={cardSize}
+            cardSize={physical && cardChoice === "custom" ? {...cardSize, ...physical} : cardSize}
             cornerRadius={cornerRadius}
             exterior={page === 'preview' && exterior}
             stand={stand}
@@ -271,19 +279,27 @@ export default function CardView() {
         <nav className="card-preview-actions studio-panel" aria-label={t('卡牌操作')}>
           <h1>{t('卡牌展示')}</h1>
           <h2>{t('展示场景')}</h2>
-          <div className="card-preview-scenes" role="group" aria-label={t('展示场景')}>
-            <button type="button" className="controls__btn controls__btn--ghost" aria-pressed={!exterior} onClick={() => setExterior(false)}>
-              {t('默认')}
-            </button>
-            <button type="button" className="controls__btn controls__btn--ghost" aria-pressed={exterior} onClick={() => setExterior(true)}>
-              {t('外景')}
-            </button>
-          </div>
+          <ToggleGroup.Root type="single" className="card-preview-scenes flex gap-2" aria-label={t('展示场景')}
+            value={exterior ? 'outside' : 'studio'} onValueChange={scene => { if (scene) setExterior(scene === 'outside'); }}>
+            <ToggleGroup.Item className="controls__btn flex-1" value="studio">{t('默认')}</ToggleGroup.Item>
+            <ToggleGroup.Item className="controls__btn flex-1" value="outside">{t('外景')}</ToggleGroup.Item>
+          </ToggleGroup.Root>
           <LightingPicker />
           <div className="stage-controls" ref={setSidebar} />
-          <button type="button" className="controls__btn controls__btn--primary" onClick={() => setPage('edit')}>
+          <button type="button" className="controls__btn controls__btn--primary" onClick={() => edit({front,back,aspect:frontAspect,apply:({project:p,front,back})=>{
+              resetTemplate();
+              setDraft(undefined);
+              setCardChoice('custom');
+              setCustomCardUrl(front); setFrontSource(front);
+              setCustomBack(back); setBackSource(back); setBackAspectOverride(false);
+              setCustomAspect(p.width/p.height);
+              setCornerRadius(p.radius/Math.min(p.width,p.height));
+              setPhysical({depth:p.depth/p.width,edge:p.edge});
+              setPresetId('normal'); setFlipped(false);
+            }})}>
             <Pencil />{t('卡片编辑')}
           </button>
+          <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('edit')}>{t('快速套框与裁剪')}</button>
           <button type="button" className="controls__btn controls__btn--ghost" onClick={openLayers}><Layers />{t('多图层制卡')}</button>
           <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('export')}>
             <Download />{t('导出壁纸 →')}

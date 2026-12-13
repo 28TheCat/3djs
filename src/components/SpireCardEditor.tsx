@@ -1,3 +1,6 @@
+import { useEdit, type Print } from '../workbench/edit';
+import { Select, SelectItem } from '@/components/ui/select';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { preload } from 'react-dom';
 import { LightingPicker } from './Lighting';
 import type { StandStyle } from '../data/standStyles';
@@ -25,14 +28,16 @@ import {
 } from '../data/spireCards';
 import { layerUrls } from '../data/spireLibrary';
 import { useSpireCardEditor } from '../hooks/useSpireCardEditor';
-import './spire-card-editor.css';
 
 export default function SpireCardEditor() {
   const [revision, setRevision] = useState(0);
   return <SpireWorkspace key={revision} reset={() => setRevision((value) => value + 1)} />;
 }
 
-function SpireWorkspace({ reset }: { reset: () => void }) {
+function SpireWorkspace({reset}:{reset:()=>void}) {
+  const edit=useEdit();
+  const [design,setDesign]=useState<Print>();
+  const physical=design?.project;
   const { t } = useLocale();
   const editor = useSpireCardEditor();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -80,30 +85,30 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
   return (
     <main className="spire-editor">
       <div className="spire-editor__layout studio-layout">
-        <StudioStage sidebar={sidebar} title="卡牌预览" stand={face ? stand : 'none'} onStandChange={face ? setStand : undefined}
-          flipped={flipped} onFlip={face ? toggleFlip : undefined}>
+        <StudioStage sidebar={sidebar} title="卡牌预览" stand={(face||design) ? stand : 'none'} onStandChange={(face||design) ? setStand : undefined}
+          flipped={flipped} onFlip={(face||design) ? toggleFlip : undefined}>
           <section className="scene-host studio-stage" aria-label={t('卡牌预览') + ' ' + card.title}>
-            <div ref={hostRef} className="card-render-surface" hidden={!face}>
-              {face && (
+            <div ref={hostRef} className="card-render-surface" hidden={!face&&!design}>
+              {(face||design) && (
                 <CardViewer
                   flipped={flipped}
                   onRequestFlip={toggleFlip}
                   drag={drag}
                   preset={PRESETS.normal}
                   intensity={{ foilScale: 1, speedScale: 1 }}
-                  frontUrl={face.texture}
+                  frontUrl={design?.front??face!.texture}
                   loadingLabel={loadingArt || loadingLayers ? loadingLabel : undefined}
-                  backUrl={backUrl}
-                  backWidthScale={0.95}
-                  cardSize={{ ...getCardSize(face.surface.width / face.surface.height, 1), outline: face.outline }}
-                  cornerRadius={0}
+                  backUrl={design?.back??backUrl}
+                  backWidthScale={design?1:0.95}
+                  cardSize={physical?{...getCardSize(physical.width/physical.height,1),depth:physical.depth/physical.width,edge:physical.edge}:{ ...getCardSize(face!.surface.width / face!.surface.height, 1), outline: face!.outline }}
+                  cornerRadius={physical?physical.radius/Math.min(physical.width,physical.height):0}
                   exterior={false}
                   stand={stand}
                   wallpaperIdleMotion={false}
                 />
               )}
             </div>
-            <div className="spire-editor__stage" hidden={!!face}>
+            <div className="spire-editor__stage" hidden={!!face||!!design}>
               <SceneLoader active={loadingArt || loadingLayers} label={loadingLabel} />
               {!art && !loadingArt && !usingLayers && <span>{t('请选择插画')}</span>}
               {!art && !loadingArt && usingLayers && imageError && <span>{t('请导入缺失的图层')}</span>}
@@ -131,30 +136,36 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
               {t('重置')}
             </button>
           </h1>
+          <button className="controls__btn controls__btn--primary" disabled={loadingArt||loadingLayers} onClick={()=>{
+            const c=face?.surface??canvasRef.current;
+            edit({front:c?.toDataURL(),back:backUrl,aspect:c?c.width/c.height:undefined,apply:result=>{setDesign(result);setFlipped(false)}});
+          }}>{t('编辑')}</button>
+          {design&&<button className="controls__btn" onClick={()=>setDesign(undefined)}>{t('返回原卡')}</button>}
           <LightingPicker />
           <div className="stage-controls" ref={setSidebar} />
 
-          <details open className="studio-section">
-            <summary>{t('基础设置')}</summary>
+          <Collapsible defaultOpen className="studio-section">
+            <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">{t('基础设置')}</CollapsibleTrigger>
+      <CollapsibleContent>
             <fieldset className="spire-editor__fields">
               <label>
                 {t('版本')}
-                <select
+                <Select
                   value={card.edition}
-                  onChange={(event) => changeEdition(event.target.value as SpireCard['edition'])}
+                  onValueChange={next => changeEdition(next as SpireCard['edition'])}
                 >
-                  <option value="1">{t('杀戮尖塔 1')}</option>
-                  <option value="2">{t('杀戮尖塔 2')}</option>
-                </select>
+                  <SelectItem value="1">{t('杀戮尖塔 1')}</SelectItem>
+                  <SelectItem value="2">{t('杀戮尖塔 2')}</SelectItem>
+                </Select>
               </label>
               <label>
                 {t('角色')}
-                <select
+                <Select
                   value={card.character}
-                  onChange={(event) => changeDeck(card.edition, event.target.value as SpireCard['character'])}
+                  onValueChange={next => changeDeck(card.edition, next as SpireCard['character'])}
                 >
                   {charactersFor(card.edition).map((id) => (
-                    <option key={id} value={id}>
+                    <SelectItem key={id} value={id}>
                       {
                         {
                           Ironclad: t('红色'),
@@ -167,9 +178,9 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
                         }[id]
                       }
                       {id !== 'Colorless' && ' · ' + t(CLASSES[id].label)}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
+                </Select>
               </label>
               <label>
                 {t('卡名')}
@@ -205,29 +216,29 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
               </div>
               <label>
                 {t('类型')}
-                <select
+                <Select
                   value={card.type}
-                  onChange={(event) => updateCard('type', event.target.value as SpireCard['type'])}
+                  onValueChange={next => updateCard('type', next as SpireCard['type'])}
                 >
                   {Object.entries(TYPES).map(([id, label]) => (
-                    <option key={id} value={id}>
+                    <SelectItem key={id} value={id}>
                       {t(label)}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
+                </Select>
               </label>
               <label>
                 {t('稀有度')}
-                <select
+                <Select
                   value={card.rarity}
-                  onChange={(event) => updateCard('rarity', event.target.value as SpireCard['rarity'])}
+                  onValueChange={next => updateCard('rarity', next as SpireCard['rarity'])}
                 >
                   {Object.entries(RARITIES).map(([id, label]) => (
-                    <option key={id} value={id}>
+                    <SelectItem key={id} value={id}>
                       {t(label)}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
+                </Select>
               </label>
 
               <label className="spire-editor__full">
@@ -240,7 +251,7 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
                 />
               </label>
             </fieldset>
-          </details>
+          </CollapsibleContent></Collapsible>
           <SpireLibrary
             key={card.edition + card.character}
             card={card}
@@ -278,8 +289,9 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
                 {t('Wiki 素材页 ↗')}
               </a>
             </div>
-            <details open={missingLocal.length > 0 || imageError || undefined}>
-              <summary>{t('查看图层 / 导入 PNG')}</summary>
+            <Collapsible key={String(!!(missingLocal.length || imageError))} defaultOpen={!!(missingLocal.length || imageError)}>
+              <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">{t('查看图层 / 导入 PNG')}</CollapsibleTrigger>
+      <CollapsibleContent>
               {missingLocal.length > 0 && (
                 <p>{t('在线图层可预览。导出时，请打开下方链接保存原图，再一次选中对应的 PNG 导入。')}</p>
               )}
@@ -313,7 +325,7 @@ function SpireWorkspace({ reset }: { reset: () => void }) {
                   }}
                 />
               </label>
-            </details>
+            </CollapsibleContent></Collapsible>
           </fieldset>
 
           <footer className="spire-footer">

@@ -1,7 +1,9 @@
+import { Select, SelectItem } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import LightingControls from './LightingControls';
 import { GifButton } from './CardGif';
 import { useLocale } from '../i18n';
-import { useEffect, useRef, useState } from 'react';
+
 import { PRESET_ORDER, PRESETS, type PresetId } from '../data/cardPresets';
 import { Slider, type IntensitySettings } from './ControlsPanel';
 
@@ -28,44 +30,6 @@ type WallpaperExportPanelProps = {
 
 export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
   const { t } = useLocale();
-  const [presetMenuOpen, setPresetMenuOpen] = useState(false);
-  const [activePresetIndex, setActivePresetIndex] = useState(PRESET_ORDER.indexOf(props.presetId));
-  const presetMenuRef = useRef<HTMLDivElement>(null);
-  const selectedPresetIndex = PRESET_ORDER.indexOf(props.presetId);
-
-  useEffect(() => {
-    if (!presetMenuOpen) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!presetMenuRef.current?.contains(event.target as Node)) setPresetMenuOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPresetMenuOpen(false);
-    };
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [presetMenuOpen]);
-
-  function handlePresetKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const direction = event.key === 'ArrowDown' ? 1 : -1;
-      const next = (activePresetIndex + direction + PRESET_ORDER.length) % PRESET_ORDER.length;
-      setActivePresetIndex(next);
-      setPresetMenuOpen(true);
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      if (!presetMenuOpen) setPresetMenuOpen(true);
-      else {
-        props.onPresetChange(PRESET_ORDER[activePresetIndex]);
-        setPresetMenuOpen(false);
-      }
-    }
-  }
-
   return (
     <aside className="wallpaper-export studio-panel" aria-labelledby="wallpaper-export-title">
       <button type="button" className="controls__btn controls__btn--ghost" onClick={props.onBack}>
@@ -85,25 +49,12 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
       <Slider label={t('圆角')} min={0} max={0.2} step={0.01}
         value={props.cornerRadius} displayValue={Math.round(props.cornerRadius * 100) + '%'}
         onChange={props.onCornerRadiusChange} />
-      <div className="wallpaper-export__field wallpaper-export__select-field" ref={presetMenuRef}>
-        {t('卡面效果')}
-        <button type="button" className="wallpaper-export__select-trigger" aria-haspopup="listbox"
-          aria-expanded={presetMenuOpen} onClick={() => {
-            setActivePresetIndex(selectedPresetIndex);
-            setPresetMenuOpen((open) => !open);
-          }} onKeyDown={handlePresetKeyDown}>
-          <span>{t(PRESETS[props.presetId].label)}</span><span className="wallpaper-export__select-chevron" aria-hidden="true" />
-        </button>
-        {presetMenuOpen && <div className="wallpaper-export__options" role="listbox" aria-label={t('卡面效果')}>
-          {PRESET_ORDER.map((id, index) => <button type="button" role="option" aria-selected={id === props.presetId}
-            className={'wallpaper-export__option' + (index === activePresetIndex ? ' is-active' : '')}
-            key={id} onMouseEnter={() => setActivePresetIndex(index)} onClick={() => {
-              props.onPresetChange(id);
-              setActivePresetIndex(index);
-              setPresetMenuOpen(false);
-            }}>{t(PRESETS[id].label)}</button>)}
-        </div>}
-      </div>
+      <label className="wallpaper-export__field">
+        {t('材质')}
+        <Select value={props.presetId} onValueChange={id => props.onPresetChange(id as PresetId)}>
+          {PRESET_ORDER.map(id => <SelectItem key={id} value={id}>{t(PRESETS[id].label)}</SelectItem>)}
+        </Select>
+      </label>
       <LightingControls value={props.intensity} onChange={patch => props.onIntensityChange({ ...props.intensity, ...patch })} />
       {props.presetId !== 'normal' && (
         <>
@@ -115,14 +66,14 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
       )}
       <label className="wallpaper-export__field">
         {t('初始卡面')}
-        <select value={props.flipped ? 'back' : 'front'} onChange={props.onFlip}>
-          <option value="front">{t('正面')}</option>
-          <option value="back">{t('背面')}</option>
-        </select>
+        <Select value={props.flipped ? 'back' : 'front'} onValueChange={props.onFlip}>
+          <SelectItem value="front">{t('正面')}</SelectItem>
+          <SelectItem value="back">{t('背面')}</SelectItem>
+        </Select>
       </label>
       <label className="wallpaper-export__check">
-        <input type="checkbox" checked={props.idleMotion}
-          onChange={(event) => props.onIdleMotionChange(event.currentTarget.checked)} />
+        <Switch checked={props.idleMotion}
+          onCheckedChange={props.onIdleMotionChange} />
         {t('待机漂浮和摇晃')}
       </label>
       {props.aspectWarning && <p className="controls__hint controls__hint--warning">{props.aspectWarning}</p>}

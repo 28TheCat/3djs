@@ -1,3 +1,5 @@
+import { Slider as RangeSlider } from '@/components/ui/slider';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useObjectUrl } from '../hooks/useObjectUrl';
 import { useLocale } from '../i18n';
 import { useState, type FormEvent } from 'react';
@@ -74,7 +76,7 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
         {t('效果描述（可选）')}
         <input value={description} onChange={(event) => onChange({ ...settings, description: event.currentTarget.value })} maxLength={64} />
       </label>
-      <button type="button" className="controls__btn controls__btn--ghost" aria-expanded={layered}
+      <button type="button" className="controls__btn controls__btn--ghost" aria-pressed={layered}
         onClick={() => onChange({ ...settings, layered: !layered })}>
         {layered ? t('切回单卡框') : t('多图层素材')}
       </button>
@@ -84,13 +86,14 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
             const layer = layers[id] ?? DEFAULT_LAYER;
             const file = layer.source === 'default' ? undefined : layer.source;
             return (
-              <details className="card-template__layer" key={id}>
-                <summary>
+              <Collapsible className="card-template__layer" key={id}>
+                <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">
                   {!layer.hidden && <LayerThumbnail file={file} fallback={source} />}
                   <strong>{t(label)}</strong>
                   <small>{required ? t('必需') : t('可选')} · {target === 'front' ? t('正面') : t('背面')}</small>
                   <span title={file?.name}>{layer.hidden ? t('已隐藏') : file?.name ?? (source ? t('默认素材') : t('待设置'))}</span>
-                </summary>
+                </CollapsibleTrigger>
+      <CollapsibleContent>
                 <div className="card-template__layer-actions">
                   <label className="controls__btn controls__btn--ghost card-controls__upload">
                     {t('上传')}{t(label)}
@@ -114,13 +117,13 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
                     {placements.map(({ key, label: axis, min, max }) => (
                       <label key={key}>
                         <span>{t(axis)} {layer[key]}%</span>
-                        <input type="range" min={min} max={max} value={layer[key]} aria-label={`${t(label)} ${t(axis)}`}
-                          onChange={(event) => updateLayer(id, { ...layer, [key]: Number(event.currentTarget.value) })} />
+                        <RangeSlider min={min} max={max} value={layer[key]} aria-label={`${t(label)} ${t(axis)}`}
+                          onValueChange={next => updateLayer(id, { ...layer, [key]: next })} />
                       </label>
                     ))}
                   </div>
                 )}
-              </details>
+              </CollapsibleContent></Collapsible>
             );
           })}
         </div>

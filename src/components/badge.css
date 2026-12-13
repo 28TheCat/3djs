@@ -5,7 +5,7 @@
 .badge-panel p { font-size: 13px; }
 .badge-panel label { display: grid; gap: 7px; font-size: 13px; }
 .badge-panel button,
-.badge-panel select,
+.badge-panel .ui-select,
 .badge-upload { padding: 10px; cursor: pointer; }
 .badge-upload { position: relative; text-align: center; }
 .badge-upload input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }

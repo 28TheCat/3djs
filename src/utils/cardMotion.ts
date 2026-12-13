@@ -5,6 +5,11 @@ export class Spring {
   value = 0;
   velocity = 0;
 
+  // From rest, a step in mouse position reaches 90% of its angle in ~100 ms.
+  followMouse(target: number, dt: number) {
+    return this.step(target, dt, 28, 16.5);
+  }
+
   step(target: number, dt: number, decay: number, frequency: number) {
     const offset = this.value - target;
     const c = Math.cos(frequency * dt);
@@ -41,7 +46,7 @@ export class CardMotion {
   }
 
   update(card: Object3D, height: number, dt: number, time: number, flipped: boolean,
-    active: boolean, x: number, y: number, idle: boolean) {
+    active: boolean, x: number, y: number, idle: boolean, mouse: boolean) {
     dt = Math.min(dt, .1);
     this.phase = Math.max(0, Math.min(1, this.phase + (flipped ? dt : -dt) / .64));
     const drift = idle && !active;
@@ -50,8 +55,8 @@ export class CardMotion {
     const decay = active ? 32 : 13;
     const frequency = active ? 19 : 12;
     pose(card, height, this.phase,
-      this.pitch.step(pitch, dt, decay, frequency),
-      this.yaw.step(yaw, dt, decay, frequency),
+      active && mouse ? this.pitch.followMouse(pitch, dt) : this.pitch.step(pitch, dt, decay, frequency),
+      active && mouse ? this.yaw.followMouse(yaw, dt) : this.yaw.step(yaw, dt, decay, frequency),
       this.hover.step(Number(active), dt, 17, 11),
       this.float.step(drift ? .009 * Math.sin(time * 1.21) : 0, dt, 10, 5));
   }

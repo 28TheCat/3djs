@@ -1,5 +1,9 @@
+import { useEdit, type Print } from '../workbench/edit';
+import { Select, SelectItem } from '@/components/ui/select';
+import { Slider as RangeSlider } from '@/components/ui/slider';
 import { CropGuide, useCropGuide } from './CropGuide';
 import { loadImage } from '../utils/imageIO';
+import { Spring } from '../utils/cardMotion';
 import { LightingPicker, useLighting } from './Lighting';
 import { Upload } from 'lucide-react';
 import SceneLoader from './SceneLoader';
@@ -12,7 +16,6 @@ import { Environment, Lightformer } from '@react-three/drei';
 import * as T from 'three';
 import { foilVertex, foilFragment, stampFragment, auroraFragment } from '../shaders/badgeFoil';
 import SurfaceFinishControls from './SurfaceFinishControls';
-import './badge.css';
 
 type Foil = 'aurora' | 'stars' | 'glitter' | 'stamp' | 'none';
 
@@ -94,11 +97,21 @@ function makeFace() {
   return geometry;
 }
 
-function Badge({ artwork, mask, foil, strength, matte, back, zoom, offset, aim }: {
-  artwork: HTMLImageElement | null; mask: T.Texture | null; foil: Foil; strength: number; matte: boolean; back: boolean; zoom: number;
-  offset: number[]; aim: { current: number[] };
+type BadgeAim = { x: number; y: number; mouse: boolean };
+
+function followTilt(axis: Spring, target: number, mouse: boolean, dt: number) {
+  if (mouse) return axis.followMouse(target, dt);
+  axis.velocity = 0;
+  axis.value = T.MathUtils.damp(axis.value, target, 8, dt);
+  return axis.value;
+}
+
+function Badge({ design, artwork, mask, foil, strength, matte, back, zoom, offset, aim }: {
+  design?:Print; artwork: HTMLImageElement | null; mask: T.Texture | null; foil: Foil; strength: number; matte: boolean; back: boolean; zoom: number;
+  offset: number[]; aim: { current: BadgeAim };
 }) {
   const group = useRef<T.Group>(null);
+  const motion = useRef({ pitch: new Spring(), yaw: new Spring(), turn: 0 });
   const face = useMemo(makeFace, []);
   const microGrain = useMemo(makeMicroGrainTexture, []);
   const pressedBack = useMemo(makePressedBack, []);
@@ -141,16 +154,28 @@ function Badge({ artwork, mask, foil, strength, matte, back, zoom, offset, aim }
     if (!group.current) return;
     const rot = group.current.rotation;
     // The first frame after idle includes all the time spent asleep.
-    const dt = Math.min(delta, 0.05);
-    const x = aim.current[1] * 0.42;
-    const y = (back ? Math.PI : 0) + aim.current[0] * 0.52;
-    rot.x = T.MathUtils.damp(rot.x, x, 8, dt);
-    rot.y = T.MathUtils.damp(rot.y, y, 8, dt);
-    if (Math.abs(rot.x - x) + Math.abs(rot.y - y) > 0.0001) invalidate();
-    else rot.set(x, y, 0);
+    const dt = Math.min(delta, .05);
+    const { pitch, yaw } = motion.current;
+    const { x, y, mouse } = aim.current;
+    const turn = back ? Math.PI : 0;
+    const tiltDt = mouse && delta > .1 ? 1 / 60 : dt;
+    motion.current.turn = T.MathUtils.damp(motion.current.turn, turn, 8, dt);
+    rot.x = followTilt(pitch, y, mouse, tiltDt);
+    rot.y = motion.current.turn + followTilt(yaw, x, mouse, tiltDt);
+    const error = Math.abs(pitch.value - y) + Math.abs(yaw.value - x) + Math.abs(motion.current.turn - turn);
+    if (error > .0001 || Math.abs(pitch.velocity) + Math.abs(yaw.velocity) > .001) invalidate();
+    else rot.set(y, turn + x, 0);
   });
   const filmShader = { aurora: auroraFragment, stamp: stampFragment, stars: foilFragment, glitter: foilFragment };
-  return <group ref={group}>
+  const printedBack=useMemo(()=>{
+    if(!design?.project.back.layers.length)return;
+    return new T.TextureLoader().load(design.back,t=>{t.colorSpace=T.SRGBColorSpace;invalidate()});
+  },[design,invalidate]);
+  useEffect(()=>()=>printedBack?.dispose(),[printedBack]);
+  return <group ref={group} scale-z={design ? design.project.depth*58/(4*design.project.width) : 1}>
+    {printedBack && <mesh rotation-y={Math.PI} position-z={-.045}>
+      <circleGeometry args={[.75,128]}/><meshStandardMaterial map={printedBack}/>
+    </mesh>}
     <mesh geometry={face}><meshPhysicalMaterial map={texture} roughness={matte ? .84 : .36} roughnessMap={matte ? microGrain : undefined} bumpMap={matte ? microGrain : undefined} bumpScale={matte ? .0012 : 0} clearcoat={matte ? .06 : 1} clearcoatRoughness={matte ? .72 : .075}/></mesh>
     {foil !== 'none' && <mesh geometry={face} position-z={.0006}>
       <shaderMaterial vertexShader={foilVertex} key={foil} fragmentShader={filmShader[foil]}
@@ -167,11 +192,13 @@ function Badge({ artwork, mask, foil, strength, matte, back, zoom, offset, aim }
 }
 
 export default function BadgeView() {
+  const edit=useEdit();
+  const [design,setDesign]=useState<Print>();
   const { rig } = useLighting();
   const { t } = useLocale();
   const defaultArt = import.meta.env.BASE_URL + 'shikishi/pink-heart.png';
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
-  const [artFile, setArtFile] = useState<File>();
+  const [artFile, setArtFile] = useState<File|string>();
   const [art,setArt] = useState<HTMLImageElement|null>(null);
   const [loadingArt, setLoadingArt] = useState(true);
   const [error,setError] = useState('');
@@ -203,9 +230,11 @@ export default function BadgeView() {
     };
   }, [maskFile]);
   const isStamp = foil === 'stamp';
-  const aim = useRef([0,0]);
+  const aim = useRef<BadgeAim>({ x: 0, y: 0, mouse: false });
   const wake = useRef<() => void>(() => {});
+  const loadedFile = useRef<File | string | null | undefined>(null);
   useEffect(() => {
+    if (loadedFile.current === artFile) return;
     let active = true;
     setLoadingArt(true);
     setError('');
@@ -215,6 +244,7 @@ export default function BadgeView() {
     void image.then((img) => {
       if (!active || !img) return;
       const useDefaultCrop = !artFile && img.src.endsWith(defaultArt);
+      loadedFile.current = artFile;
       setArt(img);
       setZoom(useDefaultCrop ? 1.32 : 1);
       setOffset(useDefaultCrop ? [0, 0] : [.5, .5]);
@@ -230,9 +260,13 @@ export default function BadgeView() {
 
   return <main className="studio-layout">
     <StudioStage sidebar={sidebar} flipped={back} onFlip={art ? toggleFlip : undefined} title="吧唧预览">
-      <div className="badge-stage studio-stage" onPointerEnter={guide.dismiss} onPointerLeave={() => {aim.current=[0,0]; wake.current();}} onPointerMove={e=>{
+      <div className="badge-stage studio-stage" onPointerEnter={guide.dismiss} onPointerLeave={() => {aim.current={ x: 0, y: 0, mouse: false }; wake.current();}} onPointerMove={e=>{
     const b=e.currentTarget.getBoundingClientRect();
-    aim.current=[2*(e.clientX-b.left)/b.width-1,2*(e.clientY-b.top)/b.height-1];
+    aim.current = {
+      x: (2 * (e.clientY - b.top) / b.height - 1) * .42,
+      y: (2 * (e.clientX - b.left) / b.width - 1) * .52,
+      mouse: e.pointerType === 'mouse',
+    };
     wake.current();
   }}>
     <PreviewCanvas frameloop="demand" onCreated={({ invalidate }) => { wake.current = invalidate; }} camera={{position:[0,0,3.7],fov:39}}>
@@ -240,7 +274,7 @@ export default function BadgeView() {
       <directionalLight color={rig.key} position={rig.id ? [...rig.direction] : [2,4,5]} intensity={rig.id ? 2.4 : 1.6}/>
       {rig.id !== 0 && <directionalLight color={rig.fill} position={[-rig.direction[0], -.4, .5]} intensity={rig.id === 4 ? 2.4 : .8}/>}
       <Environment resolution={128}><Lightformer color={rig.key} position={[-2,2,4]} scale={[1,5,1]} intensity={4}/><Lightformer color={rig.id ? rig.fill : "#ffffff"} position={[2,-1,-4]} scale={[3,5,1]} intensity={3} rotation={[0,Math.PI,0]}/></Environment>
-      {art && <Badge artwork={art} mask={mask} foil={foil} strength={finishStrength} matte={matte || isStamp} back={back} zoom={zoom} offset={offset} aim={aim}/>}
+      {art && <Badge design={design} artwork={art} mask={mask} foil={foil} strength={finishStrength} matte={matte || isStamp} back={back} zoom={zoom} offset={offset} aim={aim}/>}
     </PreviewCanvas>
     {!art && error && <span role="alert" style={{ position: 'absolute' }}>{t(error)}</span>}
     <SceneLoader active={loadingArt} label={t('正在加载图案')} />
@@ -250,10 +284,13 @@ export default function BadgeView() {
   </div>
       </StudioStage><section className="badge-panel studio-panel"><h1>{t('吧唧工坊')}</h1><p>{t('圆形马口铁徽章')}</p>
     <div className="stage-controls" ref={setSidebar} />
+          <button className="controls__btn controls__btn--primary" onClick={()=>edit({front:art?.src,apply:result=>{
+      setDesign(result);setArtFile(result.front);setFoil('none');setMatte(result.project.front.finish===0);
+    }})}>{t('编辑')}</button>
           <LightingPicker />
-    <label className="badge-upload"><Upload />{t('更换图案')}<input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0]; if(f)setArtFile(f); e.target.value='';}}/></label>
+    <label className="badge-upload"><Upload />{t('更换图案')}<input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0]; if(f){setDesign(undefined);setArtFile(f);} e.target.value='';}}/></label>
     {art && error && <span role="alert">{t(error)}</span>}
-    <label>{t('底材覆膜')}<select disabled={isStamp} value={matte || isStamp?'matte':'gloss'} onChange={e=>setMatte(e.target.value==='matte')}><option value="gloss">{t('亮膜')}</option><option value="matte">{t('哑膜')}</option></select></label>
+    <label>{t('底材覆膜')}<Select disabled={isStamp} value={matte || isStamp?'matte':'gloss'} onValueChange={next =>setMatte(next==='matte')}><SelectItem value="gloss">{t('亮膜')}</SelectItem><SelectItem value="matte">{t('哑膜')}</SelectItem></Select></label>
     <SurfaceFinishControls kind="badge" finish={foil} onFinishChange={value => setFoil(value as Foil)} strength={finishStrength} onStrengthChange={setFinishStrength} />
     {isStamp && <div className="badge-mask">
       <label className="badge-upload">{mask ? t('更换烫箔蒙版') : t('上传烫箔蒙版')}<input type="file" accept="image/*" onChange={e => {
@@ -267,8 +304,8 @@ export default function BadgeView() {
     </div>}
     <div className="badge-placement" {...guide.controls}>
     <h2>{t('图案调整')}</h2>
-    <label>{t('图案缩放')}<input type="range" min="1" max="3" step=".01" value={zoom} onChange={e=>setZoom(+e.target.value)}/></label>
-    {[t('水平位置'),t('垂直位置')].map((s,i)=><label key={s}>{s}<input type="range" min="0" max="1" step=".01" value={offset[i]} onChange={e=>setOffset(offset.map((n,j)=>j===i?+e.target.value:n))}/></label>)}
+    <label>{t('图案缩放')}<RangeSlider aria-label={t('图案缩放')} min={1} max={3} step={.01} value={zoom} onValueChange={next =>setZoom(next)}/></label>
+    {[t('水平位置'),t('垂直位置')].map((s,i)=><label key={s}>{s}<RangeSlider aria-label={s} min={0} max={1} step={.01} value={offset[i]} onValueChange={next =>setOffset(offset.map((n,j)=>j===i?next:n))}/></label>)}
     </div>
     <button className="controls__btn--primary" onClick={toggleFlip}>{back?t('查看正面'):t('翻看背面')}</button></section></main>;
 }

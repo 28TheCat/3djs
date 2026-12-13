@@ -26,14 +26,7 @@ body {
   color: var(--studio-text);
 }
 
-.app-shell {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  background: radial-gradient(ellipse at 50% 28%, rgba(174, 184, 255, 0.1), transparent 52%);
-}
+
 
 .scene-host {
   position: relative;
@@ -242,48 +235,6 @@ body {
   color: rgba(232, 236, 255, 0.55);
 }
 
-.slider input[type='range'] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    var(--studio-accent) var(--slider-pct, 50%),
-    rgba(255, 255, 255, 0.12) var(--slider-pct, 50%)
-  );
-  cursor: pointer;
-  transition: opacity 160ms ease;
-}
-
-.slider input[type='range']:disabled {
-  cursor: not-allowed;
-}
-
-.slider input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #ffffff 0%, #c9d4ff 100%);
-  border: 2px solid rgba(0, 0, 0, 0.3);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  cursor: grab;
-  margin-top: 0;
-}
-
-.slider input[type='range']::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #ffffff 0%, #c9d4ff 100%);
-  border: 2px solid rgba(0, 0, 0, 0.3);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  cursor: grab;
-}
-
 .controls--expanded {
   /* Slightly more breathing room when sliders are visible. */
   padding: 16px 18px;
@@ -320,13 +271,7 @@ body {
   white-space: nowrap;
 }
 
-.card-controls__select select {
-  padding: 0;
-  border: 0;
-  color: inherit;
-  background: var(--studio-field);
-  font: inherit;
-}
+
 
 .card-controls__upload {
   position: relative;
@@ -398,7 +343,7 @@ body {
   border-radius: 8px;
 }
 
-.card-template__layer summary {
+.card-template__layer .section-trigger {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -406,7 +351,7 @@ body {
   font-size: 12px;
 }
 
-.card-template__layer summary img {
+.card-template__layer .section-trigger img {
   width: 24px;
   height: 24px;
   object-fit: contain;
@@ -414,10 +359,10 @@ body {
   border-radius: 4px;
 }
 
-.card-template__layer summary strong { flex: none; }
-.card-template__layer summary span { margin-inline-start: auto; overflow-wrap: anywhere; }
-.card-template__layer summary::after { content: '▸'; }
-.card-template__layer[open] summary::after { content: '▾'; }
+.card-template__layer .section-trigger strong { flex: none; }
+.card-template__layer .section-trigger span { margin-inline-start: auto; overflow-wrap: anywhere; }
+.card-template__layer .section-trigger::after { content: '▸'; }
+.card-template__layer[data-state=open] .section-trigger::after { content: '▾'; }
 
 .card-template__layer-actions {
   display: flex;
@@ -433,7 +378,7 @@ body {
   margin-top: 8px;
 }
 
-.card-template__placements input[type="range"] { width: 100%; margin: 0; }
+
 
 .card-workspace--preview > .scene-host {
   overflow: hidden;
@@ -481,92 +426,6 @@ body {
 .wallpaper-export .controls__hint { text-align: left; }
 .wallpaper-export__field, .wallpaper-export__check { font-size: 13px; }
 .wallpaper-export__field { display: grid; gap: 5px; }
-.wallpaper-export__select-field { position: relative; z-index: 3; }
-.wallpaper-export__select-trigger {
-  width: 100%;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
-  border: 1px solid rgba(153, 170, 255, 0.2);
-  border-radius: 12px;
-  color: inherit;
-  background: var(--studio-field);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
-}
-.wallpaper-export__select-trigger:hover,
-.wallpaper-export__select-trigger[aria-expanded="true"] {
-  border-color: rgba(145, 163, 255, 0.75);
-  background: var(--studio-field);
-}
-.wallpaper-export__select-trigger:focus-visible,
-.wallpaper-export__option:focus-visible {
-  outline: 2px solid #8293ff;
-  outline-offset: 2px;
-}
-.wallpaper-export__select-chevron {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-right: 1.5px solid #c8d0f2;
-  border-bottom: 1.5px solid #c8d0f2;
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform 140ms ease;
-}
-.wallpaper-export__select-trigger[aria-expanded="true"] .wallpaper-export__select-chevron {
-  transform: rotate(225deg) translate(-2px, -1px);
-}
-.wallpaper-export__options {
-  position: absolute;
-  z-index: 30;
-  top: calc(100% + 7px);
-  left: 0;
-  right: 0;
-  display: grid;
-  gap: 0;
-  max-height: min(240px, 40vh);
-  overflow-y: auto;
-  padding: 6px 10px;
-  border: 1px solid rgba(153, 170, 255, 0.2);
-  border-radius: 12px;
-  background: var(--studio-panel);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 3px 10px rgba(0, 0, 0, 0.24);
-  animation: wallpaper-options-in 120ms ease-out;
-}
-.wallpaper-export__option {
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 10px;
-  border: 0;
-  border-bottom: 1px solid rgba(190, 200, 255, 0.08);
-  border-radius: 0;
-  color: #e6e9f7;
-  background: transparent;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: color 120ms ease, background 120ms ease;
-}
-.wallpaper-export__option:last-child { border-bottom: 0; }
-.wallpaper-export__option:hover,
-.wallpaper-export__option.is-active {
-  color: #fff;
-  background: rgba(119, 137, 255, 0.2);
-}
-.wallpaper-export__option[aria-selected="true"] {
-  color: #dce2ff;
-  background: rgba(119, 137, 255, 0.3);
-}
-@keyframes wallpaper-options-in {
-  from { opacity: 0; transform: translateY(-4px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 .wallpaper-export__check { display: flex; align-items: center; gap: 7px; }
 
 .scene-loader {
@@ -654,7 +513,7 @@ body {
 
   .mode-switcher__btn { flex: none; min-height: 44px; }
   .controls__btn, .card-controls .controls__btn,
-  .card-template__layer summary, .crop-controls select { min-height: 44px; }
+  .card-template__layer .section-trigger, .crop-controls .ui-select { min-height: 44px; }
 
   button, .controls__btn { touch-action: manipulation; }
   .card-crop-overlay { min-height: 0; padding: 10px; }

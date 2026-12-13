@@ -69,7 +69,7 @@ body:has(.spire-editor),
 }
 
 .spire-editor input:not([type='file']),
-.spire-editor select,
+.spire-editor .ui-select,
 .spire-editor textarea {
   width: 100%;
   min-width: 0;
@@ -150,14 +150,14 @@ body:has(.spire-editor),
   white-space: nowrap;
 }
 
-.spire-editor summary,
+.spire-editor .section-trigger,
 .spire-editor__filename,
 .spire-editor p {
   color: var(--studio-muted);
   font-size: 12px;
 }
 
-.spire-editor summary {
+.spire-editor .section-trigger {
   padding-block: 5px;
   cursor: pointer;
 }

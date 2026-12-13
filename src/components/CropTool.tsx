@@ -1,13 +1,13 @@
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useObjectUrl } from '../hooks/useObjectUrl';
 import { downloadPng } from '../utils/download';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Crop, ImagePlus, X } from 'lucide-react';
 import { useLocale } from '../i18n';
 import ImageCropper from './ImageCropper';
 
 export default function CropTool({ onClose }: { onClose: () => void }) {
   const { t } = useLocale();
-  const dialog = useRef<HTMLDialogElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File>();
   const source = useObjectUrl(file);
@@ -17,23 +17,16 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
     if (image) setFile(image);
   }
 
-  useEffect(() => {
-    const modal = dialog.current!;
-    modal.showModal();
-    return () => modal.close();
-  }, []);
-
   function download(canvas: HTMLCanvasElement) {
     const name = file?.name.replace(/\.[^.]+$/, '') || 'image';
     return downloadPng(canvas, name + '-crop');
   }
 
   return (
-    <dialog
+    <Dialog open onOpenChange={open => { if (!open) onClose(); }}>
+    <DialogContent
       className="crop-tool"
-      ref={dialog}
       aria-label={t('图片裁剪')}
-      onCancel={onClose}
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {
         event.preventDefault();
@@ -41,6 +34,7 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
       }}
       onPaste={(event) => choose(event.clipboardData.files)}
     >
+      <DialogTitle className="sr-only">{t('图片裁剪')}</DialogTitle>
       <header>
         <Crop size={19} />
         <strong>{t('图片裁剪')}</strong>
@@ -74,6 +68,7 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
           <span>{t('拖入图片，或直接粘贴')}</span>
         </button>
       )}
-    </dialog>
+    </DialogContent>
+    </Dialog>
   );
 }

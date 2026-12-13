@@ -1,6 +1,8 @@
 import { spireFiles } from './spireFiles.mjs';
 import { build, defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath, URL } from 'node:url';
 
 function wallpaperBundle(): Plugin {
   const id = '\0virtual:wallpaper-runtime';
@@ -35,7 +37,8 @@ export default defineConfig({
   // Served from https://28thecat.github.io/3djs/ on GitHub Pages.
   base: '/3djs/',
   define: { __SPIRE_FILES__: JSON.stringify(spireFiles) },
-  plugins: [react(), wallpaperBundle()],
+  plugins: [react(), tailwindcss(), wallpaperBundle()],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: {
     host: true,
     port: 5173,

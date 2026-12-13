@@ -41,6 +41,8 @@ export function useSpireCardEditor() {
   }), [draft, t, locale, selectedInfo]);
   const [art, setArt] = useState<ArtImage>();
   useEffect(() => {
+    // Resuming a draft must not replace an uploaded or intentionally removed illustration.
+    if (artRequest.current !== 0) return;
     const request = ++artRequest.current;
     const url = import.meta.env.BASE_URL + 'cards/front/sts1/artworks/normal/ironclad/Attack/Red-Strike-Art.png';
     loadImage(url).then((image) => request === artRequest.current && setArt({ name: 'Red-Strike-Art.png', image })).catch(() => undefined);

@@ -18,7 +18,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState(initialLocale);
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = locale === 'en' ? 'Premium 3D Card Renderer' : '3D 卡牌展示与编辑';
+    document.title = locale === 'en' ? 'Merch Studio' : '周边设计工作台';
     try { localStorage.setItem(storageKey, locale); } catch { /* Keep the session preference. */ }
   }, [locale]);
   return <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>;

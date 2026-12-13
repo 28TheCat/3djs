@@ -1,4 +1,8 @@
-import { lazy, Suspense, useState } from 'react';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { playSfx } from './audio/sfx';
+import { Activity, lazy, Suspense, useState } from 'react';
+import { EditContext, MaterialContext, type MaterialAction, type EditRequest } from './workbench/edit';
+import { PreviewSession } from './previewSession';
 import { preload } from 'react-dom';
 import { useLocale } from './i18n';
 import { COMMON_CARD, asset } from './data/cardAssets';
@@ -7,30 +11,39 @@ import { GifProvider } from './components/CardGif';
 import ModeSwitcher, { type AppMode } from './components/ModeSwitcher';
 import SceneLoader from './components/SceneLoader';
 
-// Keep component styles before the shared studio overrides, regardless of navigation order.
-import './components/exterior-backdrop.css';
-import './components/lighting.css';
-import './components/rolling-draw.css';
-import './components/crop-guide.css';
-import './components/badge.css';
-import './components/shikishi.css';
-import './components/spire-card-editor.css';
-import './components/image-cropper.css';
 
 const loaders = {
   card: () => import('./components/CardView'),
   badge: () => import('./components/BadgeView'),
-  pack: () => import('./components/RollingDraw'),
   shikishi: () => import('./components/ShikishiView'),
   spire: () => import('./components/SpireCardEditor'),
   crop: () => import('./components/CropTool'),
 };
 const CardView = lazy(loaders.card);
 const BadgeView = lazy(loaders.badge);
-const RollingDraw = lazy(loaders.pack);
 const ShikishiView = lazy(loaders.shikishi);
 const SpireCardEditor = lazy(loaders.spire);
 const CropTool = lazy(loaders.crop);
+
+const Workbench = lazy(() => import('./workbench/Workbench'));
+const editors = {
+  card: <GifProvider><CardView /></GifProvider>,
+  badge: <BadgeView />,
+  shikishi: <ShikishiView />,
+  spire: <GifProvider><SpireCardEditor /></GifProvider>,
+} satisfies Record<AppMode, React.ReactNode>;
+
+function Product({ mode, visit }: { mode: AppMode; visit: number | null }) {
+  const [request, edit] = useState<EditRequest>();
+  return (
+    <EditContext value={edit}>
+      <Activity mode={request ? 'hidden' : 'visible'}>
+        <PreviewSession value={request ? null : visit}>{editors[mode]}</PreviewSession>
+      </Activity>
+      {request && <Workbench mode={mode} request={request} close={() => edit(undefined)} />}
+    </EditContext>
+  );
+}
 
 function warmMode(mode: keyof typeof loaders) {
   if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
@@ -38,6 +51,8 @@ function warmMode(mode: keyof typeof loaders) {
 }
 
 export default function App() {
+  const [material, setMaterial] = useState<MaterialAction>();
+  const [grid, setGrid] = useState(true);
   const [cropping, setCropping] = useState<'standalone' | 'overlay' | null>(() =>
     new URLSearchParams(location.search).get('view') === 'crop' ? 'standalone' : null,
   );
@@ -51,11 +66,16 @@ export default function App() {
   }
   const [mode, setMode] = useState<AppMode>(() => {
     const view = new URLSearchParams(window.location.search).get('view');
-    return view === 'pack' || view === 'badge' || view === 'shikishi' || view === 'spire' ? view : 'card';
+    return view === 'badge' || view === 'shikishi' || view === 'spire' ? view : 'card';
   });
+
+  const [visited, setVisited] = useState<AppMode[]>([mode]);
+  const [visit, setVisit] = useState(0);
 
   function changeMode(next: AppMode) {
     if (next !== mode) {
+      setVisited(previous => previous.includes(next) ? previous : [...previous, next]);
+      setVisit(previous => previous + 1);
       const url = new URL(window.location.href);
       if (next === 'card') url.searchParams.delete('view');
       else url.searchParams.set('view', next);
@@ -75,18 +95,22 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
-      <ModeSwitcher mode={mode} onIntent={warmMode} onModeChange={changeMode} onCrop={() => setCropping('overlay')} />
-      {cropping && <Suspense fallback={loading}><CropTool onClose={closeCrop} /></Suspense>}
+    <Tabs value={mode} onValueChange={next => { playSfx('mode_switch'); changeMode(next as AppMode); }}
+      data-grid={grid} className="app-shell fixed inset-0 flex flex-col items-stretch bg-studio-base text-studio-text">
       <LightingProvider>
-        <Suspense fallback={loading} key={mode}>
-          {mode === 'badge' && <BadgeView />}
-          {mode === 'card' && cropping !== 'standalone' && <GifProvider><CardView /></GifProvider>}
-          {mode === 'pack' && <RollingDraw />}
-          {mode === 'shikishi' && <ShikishiView />}
-          {mode === 'spire' && <GifProvider><SpireCardEditor /></GifProvider>}
-        </Suspense>
+      <ModeSwitcher onMaterial={material?.open} mode={mode} onIntent={warmMode} grid={grid} onGridChange={setGrid} onCrop={() => setCropping('overlay')} />
+      {cropping && <Suspense fallback={loading}><CropTool onClose={closeCrop} /></Suspense>}
+      <MaterialContext value={setMaterial}>
+      <TabsContent value={mode} className="flex min-h-0 flex-1 flex-col pt-0">
+        {/* Keep each visited draft and its undo stack, pausing effects while hidden. */}
+        {visited.map(id => id === 'card' && cropping === 'standalone' ? null : (
+          <Activity key={id} mode={id === mode ? 'visible' : 'hidden'}>
+            <Suspense fallback={loading}><Product mode={id} visit={id === mode ? visit : null} /></Suspense>
+          </Activity>
+        ))}
+      </TabsContent>
+      </MaterialContext>
       </LightingProvider>
-    </div>
+    </Tabs>
   );
 }

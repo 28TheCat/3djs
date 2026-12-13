@@ -1,7 +1,8 @@
+import { Select, SelectItem } from '@/components/ui/select';
 import { createPortal } from 'react-dom';
 import { standLabels, type StandStyle } from '../data/standStyles';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { FlipHorizontal, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Scan } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { FlipHorizontal, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Scan, PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { useLocale } from '../i18n';
 
 type StageProps = {
@@ -9,20 +10,20 @@ type StageProps = {
   sidebar: HTMLDivElement | null;
   children: ReactNode;
   stand?: StandStyle;
-  zoomContentOnly?: boolean;
   defaultZoom?: number;
   onStandChange?: (style: StandStyle) => void;
   flipped?: boolean;
   onFlip?: () => void;
 };
 
-export default function StudioStage({ sidebar, title, children, stand, onStandChange, zoomContentOnly, defaultZoom = 90, flipped, onFlip }: StageProps) {
-  const { t } = useLocale();
+export default function StudioStage({ sidebar, title, children, stand, onStandChange, defaultZoom = 90, flipped, onFlip }: StageProps) {
+  const { t, locale } = useLocale();
   const frame = useRef<HTMLDivElement>(null);
   const [normalZoom, setNormalZoom] = useState(defaultZoom);
   const [expandedZoom, setExpandedZoom] = useState(100);
   const [expanded, setExpanded] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const zoom = fullscreen || expanded ? expandedZoom : normalZoom;
   const setZoom = fullscreen || expanded ? setExpandedZoom : setNormalZoom;
   useEffect(() => {
@@ -98,19 +99,19 @@ export default function StudioStage({ sidebar, title, children, stand, onStandCh
         {onStandChange && (
           <label className="stand-picker">
             <span>{t('底座')}</span>
-            <select aria-label={t('底座')} value={stand} onChange={e => onStandChange(e.target.value as StandStyle)}>
+            <Select aria-label={t('底座')} value={stand ?? 'none'} onValueChange={next => onStandChange(next as StandStyle)}>
               {Object.entries(standLabels).map(([id, label]) => (
-                <option key={id} value={id}>{t(label)}</option>
+                <SelectItem key={id} value={id}>{t(label)}</SelectItem>
               ))}
-            </select>
+            </Select>
           </label>
         )}
       </div>
   );
   return (
     <div ref={frame} className={expanded ? 'preview-frame is-expanded' : 'preview-frame'}>
-      <div className={stand && stand !== 'none' ? 'preview-content with-stand' : 'preview-content'}
-        style={zoomContentOnly ? { '--content-zoom': zoom / 100 } as CSSProperties : { scale: zoom / 100 }}>
+      <div className="preview-content origin-center"
+        style={{ scale: zoom / 100 }}>
         {children}
       </div>
       <div className="preview-caption">
@@ -119,6 +120,13 @@ export default function StudioStage({ sidebar, title, children, stand, onStandCh
       </div>
       {(fullscreen || expanded) && expandButton}
       {sidebar && createPortal(tools, sidebar)}
+      {!fullscreen && !expanded && (
+        <button type="button" className="panel-toggle absolute top-2 right-2 z-10 size-8 cursor-pointer rounded border border-solid border-studio-line bg-studio-panel text-studio-muted hover:text-studio-accent max-[720px]:size-11"
+          aria-label={locale === 'en' ? 'Parameter panel' : '参数面板'}
+          aria-expanded={!collapsed} onClick={() => setCollapsed(current => !current)}>
+          {collapsed ? <PanelRightOpen /> : <PanelRightClose />}
+        </button>
+      )}
       {onFlip && <FloatingFlip flipped={!!flipped} onFlip={onFlip} />}
     </div>
   );

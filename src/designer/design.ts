@@ -243,7 +243,7 @@ export function pickLayer(design: Design, images: Map<string, HTMLImageElement>,
   }
 }
 
-function drawLayer(c: Context, l: Layer, images: Map<string, HTMLImageElement>) {
+export function drawLayer(c: Context, l: Layer, images: Map<string, HTMLImageElement>) {
   if (l.hidden || l.opacity <= 0) return;
   const { w, h, color, value } = l;
   c.save();

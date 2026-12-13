@@ -19,7 +19,7 @@
   border-bottom: 1px solid var(--studio-line);
   padding: 0 18px;
 }
-.ds :is(button, input, textarea, select, .ds-upload) {
+.ds :is(button, input, textarea, .ui-select, .ds-upload) {
   min-width: 0;
   color: inherit;
   font: inherit;
@@ -133,7 +133,7 @@
   flex: none;
   color: var(--studio-muted);
 }
-.ds aside :is(select, textarea) {
+.ds aside :is(.ui-select, textarea) {
   display: block;
   width: 100%;
 }
@@ -143,9 +143,7 @@
   line-height: 1.6;
   margin: 12px 0;
 }
-.ds aside select {
-  flex: auto;
-}
+
 .ds aside label {
   justify-content: space-between;
   margin: 12px 0;
@@ -168,13 +166,7 @@
   font-size: 12px;
   color: var(--studio-muted);
 }
-.ds input[type='range'] {
-  width: 100%;
-  margin: 0;
-  cursor: pointer;
-  padding: 0;
-  height: 15px;
-}
+
 .ds input[type='color'] {
   width: 65px;
   padding: 2px;
@@ -320,7 +312,7 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.ds aside .ds-row:has(select) button {
+.ds aside .ds-row:has(.ui-select) button {
   flex: 0 0 36px;
 }
 
@@ -419,8 +411,7 @@
   padding: 16px; border: 1px solid var(--studio-line); border-radius: 14px;
   background: var(--studio-panel); color: var(--studio-text);
 }
-.ds-crop[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
-.ds-crop::backdrop { background: #050510bf; }
+.ds-crop[data-state=open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; }
 .ds-crop p { margin: 0; color: var(--studio-muted); font-size: 13px; }
 .ds-crop-stage { container-type: size; display: grid; place-items: center; overflow: hidden; background: #11121a; }
 .ds-crop-image {
@@ -437,4 +428,3 @@
 .ds-crop-box i { position: absolute; width: 16px; height: 16px; background: white; border: 1px solid #333; border-radius: 4px; transform: translate(-50%,-50%); }
 .ds-crop footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ds-crop output { margin-right: auto; font-variant-numeric: tabular-nums; }
-.ds .ds-crop .ds-primary { background: var(--studio-primary); color: #191629; }

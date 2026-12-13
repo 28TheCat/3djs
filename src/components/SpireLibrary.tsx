@@ -1,3 +1,5 @@
+import { Select, SelectItem } from '@/components/ui/select';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Check, Search, SlidersHorizontal, Upload } from 'lucide-react';
 import { useLocale } from '../i18n';
 import { CLASSES, type SpireCard } from '../data/spireCards';
@@ -46,10 +48,11 @@ export default function SpireLibrary({
   );
 
   return (
-    <details open className="studio-section">
-      <summary>
+    <Collapsible defaultOpen className="studio-section">
+      <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">
         {t('插画素材')} <span title={group}>{matches.length}</span>
-      </summary>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
       <label className="badge-upload library-upload">
         <Upload />
         {t('上传')}
@@ -63,27 +66,26 @@ export default function SpireLibrary({
           }}
         />
       </label>
+      <Collapsible open={filters} onOpenChange={setFilters} asChild>
       <fieldset className="spire-editor__fields" onChange={() => setLimit(24)}>
-        {filters && (
-          <>
-            <select aria-label={t('卡牌类型')} value={type} onChange={(event) => setType(event.target.value)}>
-              <option value="">{t('全部牌型')}</option>
+        <CollapsibleContent className="contents">
+            <Select aria-label={t('卡牌类型')} value={type} onValueChange={next => { setType(next); setLimit(24); }}>
+              <SelectItem value="">{t('全部牌型')}</SelectItem>
               {Object.entries(typeLabels).map(([key, label]) => (
-                <option key={key} value={key}>
+                <SelectItem key={key} value={key}>
                   {t(label)}
-                </option>
+                </SelectItem>
               ))}
-            </select>
-            <select
+            </Select>
+            <Select
               aria-label={t('插画版本')}
               value={variant}
-              onChange={(event) => setVariant(event.target.value)}
+              onValueChange={next => { setVariant(next); setLimit(24); }}
             >
-              <option value="release">{t('正式版')}</option>
-              <option>Beta</option>
-            </select>
-          </>
-        )}
+              <SelectItem value="release">{t('正式版')}</SelectItem>
+              <SelectItem value="Beta">Beta</SelectItem>
+            </Select>
+        </CollapsibleContent>
         <div className="spire-editor__full library-search">
           <Search size={16} />
           <input
@@ -93,15 +95,12 @@ export default function SpireLibrary({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <button
-            type="button"
+          <CollapsibleTrigger
             title={t('筛选')}
-            aria-expanded={filters}
             aria-pressed={!!type || variant === 'Beta'}
-            onClick={() => setFilters(!filters)}
           >
             <SlidersHorizontal />
-          </button>
+          </CollapsibleTrigger>
         </div>
         <div
           className="spire-editor__full spire-library"
@@ -140,6 +139,7 @@ export default function SpireLibrary({
             : '选图会替换当前卡名、费用、描述、牌型和稀有度。'}
         </small>
       </fieldset>
-    </details>
+      </Collapsible>
+    </CollapsibleContent></Collapsible>
   );
 }

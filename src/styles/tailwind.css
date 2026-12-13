@@ -1,0 +1,39 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "../components/exterior-backdrop.css" layer(components);
+@import "../components/lighting.css" layer(components);
+@import "../components/crop-guide.css" layer(components);
+@import "../components/badge.css" layer(components);
+@import "../components/shikishi.css" layer(components);
+@import "../components/spire-card-editor.css" layer(components);
+@import "../components/image-cropper.css" layer(components);
+@import "./globals.css" layer(components);
+@import "./studio.css" layer(components);
+@import "../designer/designer.css" layer(components);
+@import "tailwindcss/utilities" layer(utilities) source(none);
+
+@source "../";
+
+@theme inline {
+  --color-studio-base: var(--studio-base);
+  --color-studio-panel: var(--studio-panel);
+  --color-studio-field: var(--studio-field);
+  --color-studio-line: var(--studio-line);
+  --color-studio-text: var(--studio-text);
+  --color-studio-muted: var(--studio-muted);
+  --color-studio-accent: var(--studio-accent);
+  --color-studio-primary: var(--studio-primary);
+}
+
+@layer components {
+  .app-shell[data-grid=false] { --studio-grid: transparent; }
+  .app-shell .studio-layout:has(.panel-toggle[aria-expanded=false]) {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .app-shell .studio-layout:has(.panel-toggle[aria-expanded=false]) > .studio-panel,
+  .preview-frame:has(.card-crop-overlay) .panel-toggle { display: none; }
+  .app-shell .studio-panel button.ui-select { @apply justify-between; }
+  .ds-crop button { @apply cursor-pointer rounded border border-solid border-studio-line bg-studio-field px-2 py-1 text-studio-text; }
+  .ds-crop button.ds-primary { @apply bg-studio-primary text-studio-base; }
+  .card-lighting > label > [data-orientation], .controls__sliders label > [data-orientation] { flex: 1; }
+}

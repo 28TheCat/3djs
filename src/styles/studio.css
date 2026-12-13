@@ -1,13 +1,5 @@
-.app-shell > :is(.shikishi-view, .spire-editor) {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  overflow: hidden;
-  background: transparent;
-  color: inherit;
+.app-shell > [role=tabpanel] > :is(.shikishi-view, .spire-editor) {
+  @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-transparent p-0 text-inherit;
 }
 
 :root {
@@ -22,8 +14,7 @@
   --studio-grid: #ffffff20;
   font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
 }
-.app-shell { background: var(--studio-base); accent-color: var(--studio-accent); }
-.app-shell:has(#studio-options input:not(:checked)) { --studio-grid: transparent; }
+.app-shell { accent-color: var(--studio-accent); }
 .app-shell svg.lucide { width: 18px; height: 18px; stroke-width: 1.7; flex: none; }
 .app-shell :focus-visible { outline: 2px solid var(--studio-accent); outline-offset: -2px; }
 .mode-switcher, .mode-tabs, .studio-brand, .mode-switcher button,
@@ -37,9 +28,7 @@
   flex: none;
   background: #191a20;
   border-bottom: 1px solid var(--studio-line);
-  height: 48px;
-  padding: 0 clamp(12px, 2vw, 36px);
-  gap: clamp(10px, 1.7vw, 30px);
+  @apply h-10 gap-2.5 px-3.5;
 }
 .studio-brand {
   white-space: nowrap;
@@ -68,19 +57,10 @@
 .mode-tabs .mode-switcher__btn--active { color: var(--studio-accent); box-shadow: inset 0 -3px var(--studio-accent); }
 .locale-toggle, .studio-settings { order: 1; height: 36px; }
 .mode-switcher .studio-settings { border-left: 1px solid var(--studio-line); padding-left: 1.5vw; }
-#studio-options {
-  margin: 0; inset: 55px 10px auto auto; background: var(--studio-panel);
-  color: var(--studio-text); border-radius: 10px; border: 1px solid var(--studio-line);
-  box-shadow: 0 12px 32px #0006; font-size: 14px;
-}
+
 .app-shell .studio-layout {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 25vw, 380px);
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-  width: 100%;
-  overflow: hidden;
+  @apply grid min-h-0 min-w-0 w-full flex-1 overflow-hidden;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(290px, 24vw, 340px);
 }
 .preview-frame {
   position: relative;
@@ -118,19 +98,7 @@
   white-space: nowrap;
   color: var(--studio-muted);
 }
-.stand-picker select {
-  color-scheme: dark;
-  background: #30313c;
-  color: var(--studio-accent);
-  font: inherit;
-  border: none;
-  border-radius: 5px;
-  padding: 5px;
-  cursor: pointer;
-}
-.preview-frame:not(:fullscreen, .is-expanded) > .preview-content.with-stand:not(:has(.card-crop-overlay)) {
-  inset: 12px 0 46px;
-}
+
 .preview-frame:has(.card-crop-overlay) :is(.preview-caption,.preview-expand,.preview-tools,.flip-toggle) { display: none; }
 .preview-frame:has(.card-crop-overlay) .preview-content { scale: none !important; }
 .badge-stage > div { max-width: min(100cqw, 100cqh); max-height: min(100cqw, 100cqh); }
@@ -146,45 +114,27 @@
 .spire-heading button:first-of-type { margin-left: auto; }
 
 .app-shell .studio-layout > .studio-panel {
-  --inset: clamp(16px, 1.55vw, 28px);
+  @apply m-0 flex min-h-0 min-w-0 w-full max-h-none flex-col flex-nowrap items-stretch justify-start self-stretch gap-2.5 overflow-auto rounded-none border-0 bg-studio-panel text-left text-sm text-studio-text shadow-none;
+  --inset: 12px;
   grid-area: 1 / 2;
-  align-self: stretch;
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 16px;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  max-height: none;
-  margin: 0;
   padding: 0 var(--inset) var(--inset);
-  overflow: auto;
-  border: 0;
   border-left: 1px solid var(--studio-line);
-  border-radius: 0;
-  background: var(--studio-panel);
-  color: var(--studio-text);
-  box-shadow: none;
-  text-align: left;
-  font-size: 14px;
   scrollbar-width: thin;
   scrollbar-color: #51525e transparent;
 }
 .studio-panel > * { flex-shrink: 0; min-width: 0; }
 .app-shell .studio-panel h1 {
   margin: 0 calc(-1 * var(--inset));
-  padding: 18px var(--inset);
+  padding: 10px var(--inset);
   border-bottom: 1px solid var(--studio-line);
   font-family: inherit;
   font-weight: 650;
-  font-size: 21px;
+  font-size: 14px;
   line-height: 1.3;
   letter-spacing: 0;
   text-indent: 0;
 }
-.studio-panel h2, .studio-panel .studio-section > summary {
+.studio-panel h2, .studio-panel .studio-section > .section-trigger {
   font-size: 16px; line-height: 1.4; color: var(--studio-text); font-weight: 600; margin: 0;
 }
 .studio-panel h2 span { float: right; color: var(--studio-muted); font-size: 13px; }
@@ -193,29 +143,20 @@
   color: var(--studio-muted); margin: 14px 0 0; font-size: 13px; line-height: 1.7; max-width: none;
 }
 .studio-panel > p { margin: 0; }
-.app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn,select,textarea,input[type=search],input:not([type]),input[type=text],input[type=number]) {
-  background: var(--studio-field);
-  color: var(--studio-text);
-  border: 1px solid #474854;
-  border-radius: 6px;
-  min-height: 35px;
-  min-width: 0;
+.app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn,.ui-select,textarea,input[type=search],input:not([type]),input[type=text],input[type=number]) {
+  @apply min-h-8 min-w-0 rounded border border-solid border-[#474854] bg-studio-field px-2 py-1 text-xs text-studio-text shadow-none;
   font-family: inherit;
-  font-size: 13px;
   line-height: 1.35;
-  padding: 7px 10px;
-  box-shadow: none;
   letter-spacing: normal;
 }
 .app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn) {
-  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-  min-height: 39px; cursor: pointer; font-weight: 550;
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 font-[550];
   transition: background .16s, border-color .16s, color .16s;
 }
 .app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn):hover:not(:disabled) {
   background: #32333d; border-color: var(--studio-accent);
 }
-.app-shell .studio-panel :is(button[aria-pressed=true],.controls__btn--active) {
+.app-shell .studio-panel :is(button[aria-pressed=true],button[data-state=on],.controls__btn--active) {
   background: #383348; color: #d5cbff; border-color: #8f7ce0;
 }
 .app-shell .studio-panel button.controls__btn--primary,
@@ -224,13 +165,12 @@
 }
 .app-shell .studio-panel :is(.controls__btn--primary,.spire-editor__export):hover:not(:disabled) { background: #c0b4ff; color: #161420; }
 .app-shell .studio-panel button:disabled { opacity: .45; cursor: not-allowed; }
-.studio-panel input[type=range] { min-width: 0; margin-inline: 0; cursor: pointer; }
+
 .studio-panel .shikishi-controls { display: grid; gap: 16px; padding: 0; grid-template-columns: minmax(0,1fr); }
 .studio-panel .surface-finish-controls { display: grid; gap: 14px; }
 .studio-panel .badge-mask, .badge-panel h2 { border-top: 1px solid var(--studio-line); padding-top: 16px; }
 .app-shell .studio-panel .badge-upload { min-height: 74px; border: 1px dashed #676777; color: var(--studio-accent); }
-.card-preview-scenes button { flex: 1; }
-.card-preview-scenes { background: transparent; gap: 8px; padding: 0; }
+
 .app-shell .studio-panel .card-edit-heading h1 { margin: 0; padding: 0; border: 0; }
 .card-edit-heading, .wallpaper-export > button:first-child { margin-top: 16px; }
 
@@ -239,14 +179,14 @@
 .studio-section + .studio-section, .spire-editor .studio-panel .spire-editor__assets {
   border-top: 1px solid var(--studio-line); padding-top: 14px;
 }
-.studio-panel .studio-section > summary { cursor: pointer; list-style: none; }
-.studio-section > summary::before {
+.studio-panel .studio-section > .section-trigger { cursor: pointer; list-style: none; }
+.studio-section > .section-trigger::before {
   content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 14px 3px 3px;
   border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
 }
-.studio-section[open] > summary::before { transform: rotate(45deg); }
-.studio-section > summary span { color: var(--studio-muted); font-size: 13px; font-weight: 400; margin-left: 6px; }
-.studio-section[open] > summary { margin-bottom: 14px; }
+.studio-section[data-state=open] > .section-trigger::before { transform: rotate(45deg); }
+.studio-section > .section-trigger span { color: var(--studio-muted); font-size: 13px; font-weight: 400; margin-left: 6px; }
+.studio-section[data-state=open] > .section-trigger { margin-bottom: 14px; }
 .spire-editor .studio-panel .library-upload.badge-upload {
   position: absolute; top: 10px; right: 0; padding: 4px; background: none;
   color: var(--studio-text); border: none; min-height: 30px;
@@ -291,20 +231,23 @@
   .mode-tabs button { flex: 1 0 auto; }
   .mode-tabs { justify-content: flex-start; }
 }
-@media (min-width: 721px) {
-  .app-shell .spire-editor__layout > .studio-panel {
-    --inset: 16px;
-  }
-}
+
 @media (max-width: 720px) {
-  .app-shell .studio-layout { grid-template: minmax(0,1fr) minmax(0,1fr) / minmax(0,1fr); }
-  .app-shell .studio-layout > .studio-panel { grid-area: 2 / 1; border: none; border-top: 1px solid var(--studio-line); gap: 12px; }
-  .app-shell .studio-panel h1 { font-size: 18px; padding-block: 12px; }
+  .app-shell .studio-layout { grid-template: minmax(60dvh, 1.35fr) minmax(0, .9fr) / minmax(0,1fr); }
+  .app-shell .studio-layout > .studio-panel { grid-area: 2 / 1; border: none; border-top: 1px solid var(--studio-line); gap: 9px; --inset: 12px; }
+  .app-shell .studio-panel { font-size: 12px; }
+  .app-shell .studio-panel h1 { font-size: 15px; padding-block: 8px; }
+  .app-shell .studio-panel h2 { font-size: 14px; }
+  .app-shell .studio-panel :is(p, label, small) { font-size: 12px; }
+  .app-shell .studio-panel :is(.studio-section > .section-trigger, .studio-panel-title) { font-size: 13px; }
+  .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) { font-size: 12px; }
+  .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) { min-height: 40px; }
+  .app-shell .studio-layout > .studio-panel { padding-inline: 12px; }
   .app-shell .studio-layout:has(.card-crop-overlay) { grid-template-rows: minmax(0,1fr); }
   .app-shell .studio-layout:has(.card-crop-overlay) .studio-panel { display: none; }
   .mode-switcher { gap: 0 6px; }
   .studio-brand svg.lucide { width: 22px; }
-  .preview-caption { font-size: 12px; top: 10px; left: 12px; gap: 5px; }
+  .preview-caption { font-size: 11px; top: 10px; left: 12px; gap: 5px; }
   .preview-expand { top: 2px; right: 6px; }
   .studio-stage .spire-editor__stage canvas { max-height: 85cqh; }
 
@@ -329,20 +272,16 @@
 .studio-panel.card-controls, .studio-panel.wallpaper-export { max-width: none; }
 .card-edit-heading { display: flex; align-items: center; gap: 16px; }
 .app-shell .studio-panel .card-controls__select { padding: 0; border: 0; }
-.app-shell .studio-panel .card-controls__select select { min-height: 39px; }
+.app-shell .studio-panel .card-controls__select .ui-select { min-height: 39px; }
 .card-controls .controls__row { gap: 7px; }
 .studio-panel .controls__sliders label { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-.studio-panel .controls__sliders input { flex: 1; }
+
 .studio-panel .controls__sliders .slider { align-items: stretch; gap: 5px; }
 .app-shell .studio-panel .controls__btn:disabled { background: var(--studio-field); color: var(--studio-muted); }
-@media (max-width:720px), (max-height:650px) {
-  .preview-content:has(.scene-host, .badge-stage, .shikishi-stage) { inset: 12px 0 35px; }
-  .preview-content:has(.card-crop-overlay) { inset: 0; }
-}
 @media (max-height:800px) and (min-width:721px) {
   .spire-editor .studio-layout > .studio-panel { gap: 12px; }
   .spire-editor .studio-panel h1 { padding-block: 12px; }
-  .spire-editor .studio-section > summary { padding-block: 0; margin-bottom: 10px; }
+  .spire-editor .studio-section > .section-trigger { padding-block: 0; margin-bottom: 10px; }
   .spire-editor .spire-editor__fields { row-gap: 7px; }
   .spire-editor .studio-panel .library-upload { top: 9px; }
 }
@@ -350,8 +289,6 @@
 .studio-panel .card-template { gap: 10px; }
 .studio-panel .card-template label:not(.controls__btn) { font-size: 13px; color: var(--studio-muted); }
 .app-shell .studio-panel .controls__btn.card-controls__select { border: 0; padding: 0; }
-.app-shell .studio-panel .wallpaper-export__option:is(.is-active,[aria-selected=true]) { background: #393449; color: var(--studio-accent); }
-.app-shell .studio-panel .wallpaper-export__select-trigger { justify-content: space-between; }
 @media (max-width: 360px) {
   .mode-switcher { padding-inline: 7px; }
   .spire-editor .studio-panel .spire-library { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -421,52 +358,12 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .app-shell .studio-panel :is(button, select, input[type="text"], input[type="search"], input[type="number"]) {
+  .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) {
     min-height: 44px;
   }
 }
 
-/* One consistent dark select across the editor, crop tool and studio panels. */
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select) {
-  appearance: none;
-  -webkit-appearance: none;
-  color-scheme: dark;
-  min-height: 40px;
-  padding: 8px 38px 8px 12px;
-  border: 1px solid #474854;
-  border-radius: 8px;
-  background-color: var(--studio-field);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b6b7c5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
-}
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select):hover:not(:disabled) {
-  border-color: #777386;
-  background-color: #2b2c35;
-}
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select):focus-visible {
-  outline: none;
-  border-color: var(--studio-accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--studio-accent) 24%, transparent);
-}
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select):disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select) option {
-  color: var(--studio-text);
-  background: var(--studio-field);
-}
-:is(.app-shell .studio-panel :is(select), .app-shell .ds select, .crop-tool select) option:checked {
-  color: var(--studio-text);
-  background: #393449;
-}
-
-.studio-panel > .lighting-picker {
+.lighting-picker {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
@@ -474,7 +371,7 @@
   font-size: 14px;
   font-weight: 600;
 }
-.studio-panel > .lighting-picker select {
+.lighting-picker .ui-select {
   min-width: 0;
   width: 100%;
   font-weight: 400;
@@ -510,7 +407,7 @@
   font-weight: 600;
 }
 .stage-controls .stand-picker span { display: inline; }
-.stage-controls .stand-picker select { flex: 1; font-weight: 400; }
+.stage-controls .stand-picker .ui-select { flex: 1; font-weight: 400; }
 .preview-frame > button.flip-toggle {
   position: absolute;
   left: calc(100% - 46px);
@@ -532,3 +429,19 @@
 .preview-frame > button.flip-toggle:active { cursor: grabbing; }
 .preview-frame > button.flip-toggle[aria-pressed="true"] { background: #39344c; }
 .preview-frame > .preview-expand { z-index: 3; }
+
+/* Dense desktop workbench sizing. Keep the larger touch targets in the mobile rules above. */
+@media (min-width: 721px) {
+  .studio-brand {
+    font-size: 15px;
+    padding-right: 12px;
+  }
+  .studio-brand svg.lucide { width: 19px; height: 19px; }
+  .mode-tabs { justify-content: flex-start; gap: 2px; }
+  .mode-tabs button { padding-inline: 12px; font-size: 13px; }
+  .mode-switcher button, .preview-frame > button, .preview-tools button { font-size: 13px; }
+  .studio-panel h2, .studio-panel .studio-section > .section-trigger { font-size: 13px; }
+  .studio-panel .shikishi-intro p, .studio-panel > p { margin-top: 6px; font-size: 12px; line-height: 1.45; }
+  .studio-section + .studio-section, .spire-editor .studio-panel .spire-editor__assets { padding-top: 9px; }
+  .preview-caption { top: 12px; left: 14px; font-size: 12px; }
+}

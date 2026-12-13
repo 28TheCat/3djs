@@ -1,3 +1,6 @@
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Select, SelectItem } from '@/components/ui/select';
+import { Slider as RangeSlider } from '@/components/ui/slider';
 import LayerCrop from './LayerCrop';
 import { loadImage, readDataUrl } from '../utils/imageIO';
 import { downloadPng } from '../utils/download';
@@ -48,7 +51,6 @@ import {
 } from './design';
 import { library, type Saved } from './library';
 import { createPortal } from 'react-dom';
-import './designer.css';
 
 const labels = { text: '文字', image: '插画', panel: '色块', frame: '卡框', star: '星芒' };
 const symbols = { text: Type, image: Image, panel: Square, frame: LayoutTemplate, star: Star };
@@ -319,12 +321,11 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
           {Math.round(value)}
           {unit}
         </output>
-        <input
-          type="range"
+        <RangeSlider aria-label={t(label)}
           min={min}
           max={max}
           value={Math.round(value)}
-          onChange={(e) => set(+e.target.value)}
+          onValueChange={next => set(next)}
         />
       </label>
     );
@@ -386,15 +387,15 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
             ))}
           </div>
         )}
-        <nav>
+        <Tabs value={String(tab)} onValueChange={value => setTab(Number(value))} className="grid gap-2">
+        <TabsList asChild><nav aria-label={t('多图层制卡')}>
           {['模板库', '素材库', '图层'].map((s, i) => (
-            <button key={s} aria-pressed={tab === i} onClick={() => setTab(i)}>
+            <TabsTrigger key={s} value={String(i)} className="data-[state=active]:bg-studio-line">
               {t(s)}
-            </button>
+            </TabsTrigger>
           ))}
-        </nav>
-        {tab === 0 && (
-          <>
+        </nav></TabsList>
+        <TabsContent value="0">
             {!!saved.length && (
               <>
                 <h3>{t('我的模板')}</h3>
@@ -428,10 +429,8 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 </button>
               ))}
             </div>
-          </>
-        )}
-        {tab === 1 && (
-          <>
+        </TabsContent>
+        <TabsContent value="1">
             <h3>{t('添加素材')}</h3>
             {upload('上传图片', 'add')}
           {source && !active.locked && icon('框选裁剪', Crop, () => setCropping(true))}
@@ -452,8 +451,8 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
               ))}
             </div>
             <small>{t('选中插画可替换素材')}</small>
-          </>
-        )}
+        </TabsContent>
+        <TabsContent value="2">
         <h3>
           <Layers />
           {t('图层')} · {design.layers.length}
@@ -518,6 +517,8 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
             </div>
           );
         })}
+        </TabsContent>
+        </Tabs>
       </aside>
       {createPortal(<section className="ds-stage" inert={busy || !ready}>
         <div
@@ -584,17 +585,17 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                       }
                     />
                     <div className="ds-row">
-                      <select
+                      <Select
                         aria-label={t('字体')}
                         value={active.font}
-                        onChange={(e) => update({ font: e.target.value })}
+                        onValueChange={next => update({ font: next })}
                       >
                         {['serif', 'sans-serif', 'monospace', 'KaiTi, serif', 'SimSun, serif'].map((f, i) => (
-                          <option key={f} value={f}>
+                          <SelectItem key={f} value={f}>
                             {t(['衬线体', '无衬线体', '等宽体', '楷体', '宋体'][i])}
-                          </option>
+                          </SelectItem>
                         ))}
-                      </select>
+                      </Select>
                       <button aria-pressed={active.bold} onClick={() => update({ bold: !active.bold })}>
                         <b>B</b>
                       </button>
@@ -643,19 +644,19 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
         )}
         <h3>
           <Sparkles />
-          {t('闪卡效果')}
+          {t('材质')}
         </h3>
-        <select
-          aria-label={t('闪卡效果')}
+        <Select
+          aria-label={t('材质')}
           value={design.foil}
-          onChange={(e) => change({ ...design, foil: e.target.value as Design['foil'] })}
+          onValueChange={next => change({ ...design, foil: next as Design['foil'] })}
         >
           {Object.values(PRESETS).map((p) => (
-            <option key={p.id} value={p.id}>
+            <SelectItem key={p.id} value={p.id}>
               {t(p.label)}
-            </option>
+            </SelectItem>
           ))}
-        </select>
+        </Select>
         {design.foil !== 'normal' &&
           slider('强度', design.strength * 100, 0, 200, '%', (v) =>
             change({ ...design, strength: v / 100 }, 'foil'),

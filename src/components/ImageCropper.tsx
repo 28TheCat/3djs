@@ -1,10 +1,11 @@
+import { Select, SelectItem } from '@/components/ui/select';
+import { Slider as RangeSlider } from '@/components/ui/slider';
 import { loadImage } from '../utils/imageIO';
 import { drawGuide } from './CropGuide';
 import { useLocale } from '../i18n';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { cropBounds, drawCrop, type CropSettings } from '../data/cropCardImage';
 
-import './image-cropper.css';
 
 type Props = {
   source: string;
@@ -162,50 +163,47 @@ function CropSession({
         {options.length > 1 && (
           <label>
             {t('比例')}
-            <select
+            <Select
               value={settings.aspect}
-              onChange={(event) => {
+              onValueChange={next => {
                 drag.current = null;
-                setSettings({ ...defaults, aspect: Number(event.currentTarget.value) });
+                setSettings({ ...defaults, aspect: Number(next) });
               }}
             >
               {options.map((option) => (
-                <option key={option.label} value={option.value}>
+                <SelectItem key={option.label} value={option.value}>
                   {option.label}
-                </option>
+                </SelectItem>
               ))}
-            </select>
+            </Select>
           </label>
         )}
         <label>
           {t('缩放')} {Math.round(settings.zoom * 100)}%
-          <input
-            type="range"
-            min="1"
-            max="5"
-            step="0.01"
+          <RangeSlider aria-label={t('缩放')}
+            min={1}
+            max={5}
+            step={0.01}
             value={settings.zoom}
-            onChange={(event) => setSettings({ ...settings, zoom: Number(event.currentTarget.value) })}
+            onValueChange={next => setSettings({ ...settings, zoom: next })}
           />
         </label>
         <label>
           {t('水平位置')}
-          <input
-            type="range"
-            min="0"
-            max="100"
+          <RangeSlider aria-label={t('水平位置')}
+            min={0}
+            max={100}
             value={settings.x}
-            onChange={(event) => setSettings({ ...settings, x: Number(event.currentTarget.value) })}
+            onValueChange={next => setSettings({ ...settings, x: next })}
           />
         </label>
         <label>
           {t('垂直位置')}
-          <input
-            type="range"
-            min="0"
-            max="100"
+          <RangeSlider aria-label={t('垂直位置')}
+            min={0}
+            max={100}
             value={settings.y}
-            onChange={(event) => setSettings({ ...settings, y: Number(event.currentTarget.value) })}
+            onValueChange={next => setSettings({ ...settings, y: next })}
           />
         </label>
         <div className="crop-meta">

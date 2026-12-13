@@ -79,10 +79,12 @@ async function start() {
   let tiltX = 0;
   let tiltY = 0;
   let hovering = false;
+  let mouse = false;
   let flipped = config.flipped;
   const motion = new CardMotion(flipped);
   const canvas = renderer.domElement;
   canvas.addEventListener('pointermove', (event) => {
+    mouse = event.pointerType === 'mouse';
     const bounds = canvas.getBoundingClientRect();
     const visibleHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const x = ((event.clientX - bounds.left) / bounds.width * 2 - 1)
@@ -112,7 +114,7 @@ async function start() {
     previous = now;
     uniforms.uTime.value += dt;
     const time = uniforms.uTime.value;
-    motion.update(card, cardHeight, dt, time, flipped, hovering, tiltX, tiltY, config.idleMotion);
+    motion.update(card, cardHeight, dt, time, flipped, hovering, tiltX, tiltY, config.idleMotion, mouse);
     renderer.render(scene, camera);
   });
 }

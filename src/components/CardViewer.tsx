@@ -28,15 +28,12 @@ function FitCamera({ width, height, exterior, stand }: CardSize & { exterior: bo
     const radius = solid ? base.radius : 0;
     const pedestalDrop = solid ? base.drop : flat ? 0.22 : 0;
     const halfWidth = Math.max(width * (flat ? 0.62 : 0.5), radius) + 0.12;
-    const halfHeight = (height + pedestalDrop) / 2 + 0.08;
+    // Fit the stand below the card while keeping the card at the stage origin.
+    const halfHeight = height / 2 + pedestalDrop + 0.08;
     const requiredHalfHeight = Math.max(halfHeight, halfWidth / Math.max(aspect, 0.01));
     const distance = Math.max(3.2, requiredHalfHeight / Math.tan(halfFov) + radius * 0.75);
-    // Keep the base near the same screen position as the card floats higher.
-    // Keep a fixed lower resting position with room above for the flip.
-    const offset = flat ? Math.min(height * 0.095, 0.14) : 0;
-    const centerY = offset - pedestalDrop / 2 - (solid ? base.gap * 0.25 : 0);
-    camera.position.set(0, centerY + (exterior ? distance * 0.16 : solid ? distance * 0.05 : 0), distance);
-    camera.lookAt(0, centerY, 0);
+    camera.position.set(0, exterior ? distance * 0.16 : solid ? distance * 0.05 : 0, distance);
+    camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
   }, [camera, size.width, size.height, width, height, exterior, stand]);
   return null;
