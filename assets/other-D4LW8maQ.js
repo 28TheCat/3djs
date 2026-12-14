@@ -1,0 +1,1 @@
+var e={cards:{},entries:[[`sts2/artworks/normal/other/Other/StS2 Beta-Art.png`,`8a5de0a394276c44`,0]]};export{e as default};

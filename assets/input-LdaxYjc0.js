@@ -1,0 +1,1 @@
+import{U as e,at as t}from"./index-spCRV25_.js";var n=t();function r({className:t,type:r,...i}){return(0,n.jsx)(`input`,{"data-slot":`input`,type:r,className:e(r!==`color`&&r!==`file`&&r!==`hidden`&&`ui-field`,t),...i})}export{r as t};

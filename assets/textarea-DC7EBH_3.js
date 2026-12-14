@@ -1,0 +1,1 @@
+import{U as e,at as t}from"./index-spCRV25_.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`textarea`,{"data-slot":`textarea`,className:e(`ui-field resize-y`,t),...r})}export{r as t};
