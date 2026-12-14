@@ -106,6 +106,7 @@ export default function CardMesh({
         uBackUvScale: { value: new THREE.Vector2(1, 1) },
         uCustomFaces: { value: new THREE.Vector2() },
         uFoilMask: { value: foilMask },
+        uCoating: { value: new THREE.Vector4(-1, 0, -1, 0) },
         uTime: { value: 0 },
         uRig: { value: 0 },
         uKey: { value: new THREE.Vector3() },
@@ -143,6 +144,7 @@ export default function CardMesh({
     // On a shaped back, extend the plain margin onto the projecting parts, clear of the gold trim.
     material.uniforms.uBackUvScale.value.set(u * backWidthScale, outline ? 0.92 : v);
     material.uniforms.uFoilMask.value = foilMask;
+    material.uniforms.uCoating.value.fromArray(uniforms.coating?.values ?? [-1, 0, -1, 0]);
     material.uniforms.uEdgeColor.value.set(cardSize?.edge ?? '#0d1736');
     material.uniforms.uExposure.value = exposure;
     material.uniforms.uMode.value = uniforms.mode;

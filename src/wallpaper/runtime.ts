@@ -36,6 +36,7 @@ async function start() {
       : new THREE.Vector2(...getCoverUvScale(cardWidth / cardHeight, backImage.width / backImage.height)) },
     uCustomFaces: { value: new THREE.Vector2(Number(config.customFront), Number(config.customBack)) },
     uFoilMask: { value: mask },
+    uCoating: { value: new THREE.Vector4().fromArray(settings.coating?.values ?? [-1, 0, -1, 0]) },
     uTime: { value: 0 },
     uRig: { value: config.lighting.id },
     uKey: { value: new THREE.Vector3().fromArray(config.lighting.direction) },
@@ -46,12 +47,12 @@ async function start() {
     uRainbowScale: { value: settings.rainbowScale },
     uGlintStrength: { value: settings.glintStrength * config.foilScale },
     uSparkleStrength: { value: config.sparkles ? 0.85 * config.foilScale : 0 },
-    uEdgeColor: { value: new THREE.Color('#0d1736') },
+    uEdgeColor: { value: new THREE.Color(config.cardSize.edge ?? '#0d1736') },
   };
   const geometry = buildCardGeometry({
     width: cardWidth,
     height: cardHeight,
-    depth: CARD_DEPTH,
+    depth: config.cardSize.depth ? config.cardSize.depth * cardWidth : CARD_DEPTH,
     cornerRadius: Math.min(cardWidth, cardHeight) * config.cornerRadius,
     cornerSegments: 12,
   });
@@ -82,6 +83,7 @@ async function start() {
   let mouse = false;
   let flipped = config.flipped;
   const motion = new CardMotion(flipped);
+  const playback = { follow: true, float: config.idleMotion, spin: false, flip: true, speed: 1, amount: 1 };
   const canvas = renderer.domElement;
   canvas.addEventListener('pointermove', (event) => {
     mouse = event.pointerType === 'mouse';
@@ -114,7 +116,8 @@ async function start() {
     previous = now;
     uniforms.uTime.value += dt;
     const time = uniforms.uTime.value;
-    motion.update(card, cardHeight, dt, time, flipped, hovering, tiltX, tiltY, config.idleMotion, mouse);
+    motion.step(dt, flipped, hovering, tiltX, tiltY, mouse, playback, time);
+    motion.apply(card, cardHeight);
     renderer.render(scene, camera);
   });
 }

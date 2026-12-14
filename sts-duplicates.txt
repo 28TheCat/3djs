@@ -1,0 +1,11 @@
+﻿sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Chaos-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Energized-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Wisdom-Art.png
+
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Choking-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Sapping-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Violence-Art.png
+
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Curious-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Expertise-Art.png
+sts2\artworks\normal\colorless\StS2 Colorless-MadScience-Improvement-Art.png

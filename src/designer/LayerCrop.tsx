@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useRef, useState, type PointerEvent } from 'react';
 import { useLocale } from '../i18n';
@@ -67,9 +68,9 @@ export default function LayerCrop({ image, initial, onCancel, onApply }: Props) 
       </div>
       <footer>
         <output>{width} × {height} px</output>
-        <button onClick={() => setBox(full)}>{t('恢复原图')}</button>
-        <button onClick={onCancel}>{t('取消')}</button>
-        <button className="ds-primary" onClick={() => onApply(box)}>{t('应用裁剪')}</button>
+        <Button onClick={() => setBox(full)}>{t('恢复原图')}</Button>
+        <Button onClick={onCancel}>{t('取消')}</Button>
+        <Button variant="default" className="ds-primary" onClick={() => onApply(box)}>{t('应用裁剪')}</Button>
       </footer>
     </DialogContent>
     </Dialog>

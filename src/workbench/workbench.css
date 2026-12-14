@@ -130,7 +130,7 @@
   color: var(--studio-accent);
   font-variant-numeric: tabular-nums;
 }
-.wb-range input {
+.wb-range > [data-slot="slider"] {
   grid-column: 1/-1;
   margin: 0;
   cursor: pointer;
@@ -146,7 +146,7 @@
   height: 34px;
   cursor: pointer;
 }
-.wb select,
+.wb .ui-select,
 .wb textarea {
   width: 100%;
   background: var(--studio-field);

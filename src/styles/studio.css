@@ -54,7 +54,12 @@
 }
 .mode-tabs button { height: 100%; padding: 0 clamp(9px, 1.1vw, 22px); }
 .mode-switcher button:hover, .preview-tools button:hover, .preview-expand:hover { color: white; background: #ffffff0b; }
-.mode-tabs .mode-switcher__btn--active { color: var(--studio-accent); box-shadow: inset 0 -3px var(--studio-accent); }
+.mode-tabs button:focus-visible {
+  outline: 2px solid transparent;
+  background: #bbacff30;
+}
+/* Keep the underline when the shared TabsTrigger focus ring applies. */
+.mode-tabs .mode-switcher__btn--active { color: var(--studio-accent); box-shadow: inset 0 -3px var(--studio-accent) !important; }
 .locale-toggle, .studio-settings { order: 1; height: 36px; }
 .mode-switcher .studio-settings { border-left: 1px solid var(--studio-line); padding-left: 1.5vw; }
 
@@ -111,7 +116,7 @@
 }
 .studio-stage .spire-editor__stage canvas { width: min(100cqw, 96cqh, 1000px); height: auto; max-height: 96cqh; }
 .app-shell .studio-panel h1.spire-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.spire-heading button:first-of-type { margin-left: auto; }
+.spire-heading .reset-editor { margin-left: auto; }
 
 .app-shell .studio-layout > .studio-panel {
   @apply m-0 flex min-h-0 min-w-0 w-full max-h-none flex-col flex-nowrap items-stretch justify-start self-stretch gap-2.5 overflow-auto rounded-none border-0 bg-studio-panel text-left text-sm text-studio-text shadow-none;
@@ -143,7 +148,7 @@
   color: var(--studio-muted); margin: 14px 0 0; font-size: 13px; line-height: 1.7; max-width: none;
 }
 .studio-panel > p { margin: 0; }
-.app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn,.ui-select,textarea,input[type=search],input:not([type]),input[type=text],input[type=number]) {
+.app-shell .studio-panel :is(button,.badge-upload,.spire-editor__upload,.controls__btn,.ui-select,.ui-field) {
   @apply min-h-8 min-w-0 rounded border border-solid border-[#474854] bg-studio-field px-2 py-1 text-xs text-studio-text shadow-none;
   font-family: inherit;
   line-height: 1.35;
@@ -159,11 +164,18 @@
 .app-shell .studio-panel :is(button[aria-pressed=true],button[data-state=on],.controls__btn--active) {
   background: #383348; color: #d5cbff; border-color: #8f7ce0;
 }
-.app-shell .studio-panel button.controls__btn--primary,
-.app-shell .studio-panel button.spire-editor__export {
+.app-shell .studio-panel button.ui-ghost:not([aria-pressed=true]) {
+  background: transparent;
+  border-color: transparent;
+}
+.app-shell .studio-panel button.ui-ghost:hover:not(:disabled) {
+  background: var(--studio-field);
+  border-color: var(--studio-line);
+}
+.app-shell .studio-panel button.ui-primary {
   background: var(--studio-primary); color: #181526; border-color: transparent; font-weight: 650;
 }
-.app-shell .studio-panel :is(.controls__btn--primary,.spire-editor__export):hover:not(:disabled) { background: #c0b4ff; color: #161420; }
+.app-shell .studio-panel button.ui-primary:hover:not(:disabled) { background: #c0b4ff; color: #161420; }
 .app-shell .studio-panel button:disabled { opacity: .45; cursor: not-allowed; }
 
 .studio-panel .shikishi-controls { display: grid; gap: 16px; padding: 0; grid-template-columns: minmax(0,1fr); }
@@ -172,7 +184,7 @@
 .app-shell .studio-panel .badge-upload { min-height: 74px; border: 1px dashed #676777; color: var(--studio-accent); }
 
 .app-shell .studio-panel .card-edit-heading h1 { margin: 0; padding: 0; border: 0; }
-.card-edit-heading, .wallpaper-export > button:first-child { margin-top: 16px; }
+.card-edit-heading, .wallpaper-export > button:first-of-type { margin-top: 16px; }
 
 .spire-editor .studio-panel fieldset { margin: 0; padding: 0; border: none; }
 .studio-section { position: relative; }
@@ -235,12 +247,16 @@
 @media (max-width: 720px) {
   .app-shell .studio-layout { grid-template: minmax(60dvh, 1.35fr) minmax(0, .9fr) / minmax(0,1fr); }
   .app-shell .studio-layout > .studio-panel { grid-area: 2 / 1; border: none; border-top: 1px solid var(--studio-line); gap: 9px; --inset: 12px; }
-  .app-shell .studio-panel { font-size: 12px; }
-  .app-shell .studio-panel h1 { font-size: 15px; padding-block: 8px; }
-  .app-shell .studio-panel h2 { font-size: 14px; }
-  .app-shell .studio-panel :is(p, label, small) { font-size: 12px; }
-  .app-shell .studio-panel :is(.studio-section > .section-trigger, .studio-panel-title) { font-size: 13px; }
-  .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) { font-size: 12px; }
+  :root { --text-xs: 11px; --text-sm: 12px; }
+  .studio-brand { font-size: 13px; }
+  .mode-switcher button { font-size: 11px; }
+  .app-shell .studio-panel,
+  .app-shell .studio-panel :is(p, label, small, output, button, input, textarea, .lighting-picker),
+  .app-shell .studio-panel .preview-tools .stand-picker,
+  .app-shell .studio-panel .section-trigger span,
+  .app-shell .studio-panel h2 span { font-size: 11px; }
+  .app-shell .studio-panel h1 { font-size: 13px; padding-block: 8px; }
+  .app-shell .studio-panel :is(h2, .studio-section > .section-trigger, .studio-panel-title) { font-size: 12px; }
   .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) { min-height: 40px; }
   .app-shell .studio-layout > .studio-panel { padding-inline: 12px; }
   .app-shell .studio-layout:has(.card-crop-overlay) { grid-template-rows: minmax(0,1fr); }
@@ -294,6 +310,7 @@
   .spire-editor .studio-panel .spire-library { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 
+.app-shell .studio-panel :is(.mobile-heading, button.mobile-panel-toggle) { display: none; }
 @media (max-width: 720px) and (orientation: portrait) {
   .mode-switcher {
     flex: none;
@@ -308,7 +325,6 @@
   .studio-brand {
     min-height: 44px;
     padding: 0;
-    font-size: 15px;
   }
 
   .studio-brand svg.lucide { width: 20px; height: 20px; }
@@ -342,23 +358,58 @@
     padding-inline: 12px;
   }
 
-  .app-shell .studio-layout {
-    grid-template: minmax(180px, 42dvh) minmax(0, 1fr) / minmax(0, 1fr);
-  }
 
+  .app-shell .studio-layout:not(:has(.card-crop-overlay)) {
+    grid-template: minmax(0, 1fr) calc(44px + env(safe-area-inset-bottom, 0px)) / minmax(0, 1fr);
+  }
+  .app-shell .studio-layout:not(:has(.card-crop-overlay)):has(.mobile-panel-toggle[aria-expanded=true]) {
+    grid-template-rows: minmax(0, 1fr) max(35%, 160px);
+  }
   .app-shell .studio-layout > .studio-panel {
     grid-area: 2 / 1;
-  }
-
-  .app-shell .studio-layout > .studio-panel {
-    --inset: 16px;
-    gap: 14px;
-    padding-bottom: max(var(--inset), env(safe-area-inset-bottom, 0px));
+    --inset: 10px;
+    gap: 8px;
+    padding: 0 var(--inset) env(safe-area-inset-bottom, 0px);
+    border: none;
     overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
   }
-
   .app-shell .studio-panel :is(button, .ui-select, input[type="text"], input[type="search"], input[type="number"]) {
+    min-height: 44px;
+  }
+  .app-shell .studio-panel h1:not(.panel-heading),
+  .app-shell .studio-layout .panel-toggle,
+  .panel-heading > span { display: none; }
+  .app-shell .studio-panel h1.panel-heading {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--studio-panel);
+    padding-block: 0;
+    border: 0;
+    box-shadow: inset 0 1px var(--studio-line);
+  }
+  .app-shell .studio-panel .panel-heading button.mobile-panel-toggle {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    font-size: 12px;
+    padding-inline: 0;
+  }
+  .mobile-panel-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+  .app-shell .studio-panel .card-edit-heading { margin-top: 0; }
+  .app-shell .ds.studio-panel header { position: static; }
+  .spire-editor .spire-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    bottom: 0;
+    margin-bottom: 0;
+    padding-block: 5px;
+  }
+  .spire-footer p { grid-column: 1 / -1; }
+  .app-shell .spire-editor .studio-panel button.spire-editor__export {
+    font-size: 11px;
+    padding-inline: 4px;
     min-height: 44px;
   }
 }

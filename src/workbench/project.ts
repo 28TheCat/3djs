@@ -1,9 +1,10 @@
+import type { Coating } from '../shaders/surfaceFinish';
 import type { AppMode } from '../components/ModeSwitcher';
 import { asset, COMMON_CARD } from '../data/cardAssets';
 import { drawLayer, layer, starter, W, H, type Layer } from '../designer/design';
 
 export type Side = 'front' | 'back';
-export const finishes = ['哑光', '亮膜', '镭射', '烫金'] as const;
+export { finishes } from '../shaders/surfaceFinish';
 export type Face = {
   layers: Layer[];
   background: string;
@@ -145,11 +146,31 @@ export function paint(
   if (p.rim > 0) {
     c.beginPath();
     c.roundRect(0, 0, W, h, r);
-    c.strokeStyle = mask ? 'transparent' : p.edge;
+    if (mask) c.globalCompositeOperation = 'destination-out';
+    c.strokeStyle = mask ? 'white' : p.edge;
     c.lineWidth = (2 * p.rim * W) / p.width;
     c.stroke();
   }
   return canvas;
+}
+
+// Stack the two alpha masks in one texture, so a flip never needs another texture load.
+export function makeCoating(p: Project, round: boolean, images: Map<string, HTMLImageElement>): Coating {
+  const { front, back } = p;
+  const atlas = document.createElement('canvas');
+  const sides = [front, back];
+  const detailed = p.rim > 0 || sides.some(face => face.mask);
+  const width = detailed ? Math.round(1536 * p.width / Math.max(p.width, p.height)) : 1;
+  const height = detailed ? Math.round(1536 * p.height / Math.max(p.width, p.height)) : 1;
+  atlas.width = width;
+  atlas.height = height * 2;
+  const ctx = atlas.getContext('2d')!;
+  if (detailed) {
+    sides.forEach((face, i) => ctx.drawImage(paint(p, face, round, images, true), 0, i * height, width, height));
+  } else {
+    ctx.fillRect(0, 0, width, height * 2);
+  }
+  return { mask: atlas.toDataURL(), values: [front.finish, front.strength, back.finish, back.strength] };
 }
 
 export async function draft(mode: AppMode, value?: Project) {

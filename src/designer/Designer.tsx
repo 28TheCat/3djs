@@ -1,3 +1,8 @@
+import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Slider as RangeSlider } from '@/components/ui/slider';
@@ -228,10 +233,10 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
   }
   function upload(label: string, mode: 'add' | 'replace' | 'back') {
     return (
-      <label className="ds-upload">
+      <Label className="ds-upload">
         <ImagePlus />
         {t(label)}
-        <input
+        <Input
           hidden
           type="file"
           accept="image/png,image/jpeg,image/webp"
@@ -259,7 +264,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
             }
           }}
         />
-      </label>
+      </Label>
     );
   }
   function point(e: PointerEvent) {
@@ -315,7 +320,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
     set: (n: number) => void,
   ) {
     return (
-      <label className="ds-range">
+      <Label className="ds-range">
         {t(label)}
         <output>
           {Math.round(value)}
@@ -327,14 +332,14 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
           value={Math.round(value)}
           onValueChange={next => set(next)}
         />
-      </label>
+      </Label>
     );
   }
   function icon(label: string, Icon: typeof Type, click: () => void, disabled = false) {
     return (
-      <button title={t(label)} aria-label={t(label)} disabled={disabled} onClick={click}>
+      <Button size="icon" title={t(label)} aria-label={t(label)} disabled={disabled} onClick={click}>
         <Icon />
-      </button>
+      </Button>
     );
   }
   return (
@@ -344,6 +349,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
       onBlur={() => (group.current = '')}
       onPointerUp={() => (group.current = '')}
     >
+      <MobilePanelHeading title={t('多图层制卡')} />
       {cropping && source && (
         <LayerCrop image={source} initial={active.crop} onCancel={() => setCropping(false)}
           onApply={box => {
@@ -352,38 +358,38 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
           }} />
       )}
       <header>
-        <button onClick={onCancel}>{t('取消')}</button>
-        <button className="ds-primary" disabled={!ready} onClick={() => onDone(design, canvas.current!.toDataURL())}>
+        <Button onClick={onCancel}>{t('取消')}</Button>
+        <Button variant="default" className="ds-primary" disabled={!ready} onClick={() => onDone(design, canvas.current!.toDataURL())}>
           <Check />{t('完成编辑')}
-        </button>
+        </Button>
         {icon('撤销', Undo2, () => undo(), !past.current.length)}
         {icon('重做', Redo2, () => undo(true), !future.current.length)}
-        <input
+        <Input
           aria-label={t('模板名称')}
           placeholder={t('未命名卡片')}
           value={name}
           maxLength={60}
           onChange={(e) => setName(e.target.value)}
         />
-        <button disabled={!ready} onClick={save}>
+        <Button disabled={!ready} onClick={save}>
           <Save />
           {t('保存模板')}
-        </button>
-        <button disabled={!ready} onClick={download}>
+        </Button>
+        <Button disabled={!ready} onClick={download}>
           <Download />
           {t('导出 PNG')}
-        </button>
+        </Button>
       </header>
       <div className="stage-controls" ref={toolsRef} />
       <aside>
         {design.layers.some(l => l.kind === 'text' && l.label) && (
           <div className="ds-fields">
             {design.layers.filter(l => l.kind === 'text' && l.label).map(l => (
-              <label key={l.id}>{t(l.label!)}
-                <input value={l.value} disabled={l.locked} onFocus={() => select(l.id)}
+              <Label key={l.id}>{t(l.label!)}
+                <Input value={l.value} disabled={l.locked} onFocus={() => select(l.id)}
                   onChange={e => change({ ...design, layers: design.layers.map(item =>
                     item === l ? { ...item, value: e.target.value } : item) }, l.id + 'text')} />
-              </label>
+              </Label>
             ))}
           </div>
         )}
@@ -401,10 +407,10 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 <h3>{t('我的模板')}</h3>
                 {saved.map((s) => (
                   <div className="ds-row" key={s.name}>
-                    <button className="ds-item" onClick={() => load(s.design, s.name)}>
+                    <Button className="ds-item" onClick={() => load(s.design, s.name)}>
                       <img width="26" src={s.preview} />
                       <span>{s.name}</span>
-                    </button>
+                    </Button>
                     {icon('删除模板', Trash2, async () => {
                       if (confirm(t('删除模板？') + s.name))
                         try {
@@ -423,10 +429,10 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
             </h3>
             <div className="ds-grid">
               {[2, 0, 1, 3].map(i => (
-                <button key={styles[i]} onClick={() => load(starter(i))}>
+                <Button key={styles[i]} onClick={() => load(starter(i))}>
                   <img src={presets[i] ?? strikePreview} />
                   {t(styles[i])}
-                </button>
+                </Button>
               ))}
             </div>
         </TabsContent>
@@ -436,7 +442,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
           {source && !active.locked && icon('框选裁剪', Crop, () => setCropping(true))}
             <div className="ds-grid">
               {scenes.map((s, i) => (
-                <button
+                <Button
                   key={s}
                   onClick={() => {
                     if (active?.kind === 'image' && !active.locked) {
@@ -447,7 +453,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 >
                   <img src={gallery[i]} alt="" />
                   {t(s)} {i + 1}
-                </button>
+                </Button>
               ))}
             </div>
             <small>{t('选中插画可替换素材')}</small>
@@ -485,7 +491,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 setDropIndex(undefined);
               }}
             >
-              <button
+              <Button
                 className="ds-item"
                 draggable={!l.locked}
                 onDragStart={e => {
@@ -501,7 +507,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
               >
                 <Icon />
                 <span>{t('图层')} {l.number} · {l.label && t(l.label)}{l.kind === 'text' ? (l.label ? ' · ' : '') + l.value : !l.label && t(labels[l.kind])}</span>
-              </button>
+              </Button>
               {icon(l.hidden ? '显示' : '隐藏', l.hidden ? EyeOff : Eye, () =>
                 change({
                   ...design,
@@ -539,12 +545,12 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 transform: 'translate(-50%,-50%) rotate(' + active.angle + 'deg)',
               }}
             >
-              <button data-action="rotate" title={t('旋转')}>
+              <Button size="icon" data-action="rotate" title={t('旋转')}>
                 <RotateCw />
-              </button>
-              <button data-action="scale" title={t('缩放')}>
+              </Button>
+              <Button size="icon" data-action="scale" title={t('缩放')}>
                 <Maximize2 />
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -564,17 +570,17 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
               {icon('删除', Trash2, remove, active.locked)}
             </div>
             {active.locked ? (
-              <button onClick={() => update({ locked: false })}>
+              <Button onClick={() => update({ locked: false })}>
                 <Unlock />
                 {t('解锁')}
-              </button>
+              </Button>
             ) : (
               <>
-                {source && <button onClick={() => setCropping(true)}><Crop />{t('框选裁剪')}</button>}
+                {source && <Button onClick={() => setCropping(true)}><Crop />{t('框选裁剪')}</Button>}
                 {active.kind === 'image' && upload('替换插画', 'replace')}
                 {active.kind === 'text' && (
                   <>
-                    <textarea
+                    <Textarea
                       aria-label={t('文字')}
                       value={active.value}
                       onChange={(e) =>
@@ -596,9 +602,9 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                           </SelectItem>
                         ))}
                       </Select>
-                      <button aria-pressed={active.bold} onClick={() => update({ bold: !active.bold })}>
+                      <Button aria-pressed={active.bold} onClick={() => update({ bold: !active.bold })}>
                         <b>B</b>
-                      </button>
+                      </Button>
                     </div>
                     {slider('字号', active.size, 10, 160, ' px', (size) =>
                       update({ size, h: active.value.split('\n').length * size * 1.4 }, 'size'),
@@ -606,14 +612,14 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                   </>
                 )}
                 {active.kind !== 'image' && (
-                  <label>
+                  <Label>
                     {t('颜色')}
-                    <input
+                    <Input
                       type="color"
                       value={active.color}
                       onChange={(e) => update({ color: e.target.value }, 'color')}
                     />
-                  </label>
+                  </Label>
                 )}
                 {slider('不透明度', active.opacity * 100, 0, 100, '%', (v) =>
                   update({ opacity: v / 100 }, 'opacity'),
@@ -625,16 +631,16 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                     {(['w', 'h'] as const)
                       .filter((k) => k === 'w' || active.kind !== 'text')
                       .map((k) => (
-                        <label key={k}>
+                        <Label key={k}>
                           {t(k === 'w' ? '宽' : '高')}
-                          <input
+                          <Input
                             type="number"
                             min={32}
                             max={2500}
                             value={Math.round(active[k])}
                             onChange={(e) => update({ [k]: clamp(+e.target.value, 32, 2500) }, k)}
                           />
-                        </label>
+                        </Label>
                       ))}
                   </div>
                 )}
@@ -664,17 +670,17 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
         <LightingControls value={design} onChange={patch => change({ ...design, ...patch })} />
         <small>{t('动态效果仅在 3D 预览中显示')}</small>
         <h3>{t('卡片设置')}</h3>
-          <label>
+          <Label>
             {t('背景色')}
-            <input
+            <Input
               type="color"
               value={design.background}
               onChange={(e) => change({ ...design, background: e.target.value }, 'bg')}
             />
-          </label>
+          </Label>
         {upload('上传背面', 'back')}
         {design.back && (
-          <button onClick={() => change({ ...design, back: undefined })}>{t('恢复默认背面')}</button>
+          <Button onClick={() => change({ ...design, back: undefined })}>{t('恢复默认背面')}</Button>
         )}
       </aside>
       {message && <div role="status">{message}</div>}

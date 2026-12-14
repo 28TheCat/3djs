@@ -1,3 +1,4 @@
+import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { Sun } from 'lucide-react';
@@ -25,11 +26,11 @@ export function LightingProvider({ children }: { children: ReactNode }) {
 export function LightingPicker() {
   const { t } = useLocale();
   const { rig, select } = useLighting();
-  return <label className="lighting-picker">
+  return <Label className="lighting-picker">
     <Sun size={16} color={rig.key} aria-hidden />
     {t('环境打光')}
     <Select aria-label={t('环境打光')} value={rig.id} onValueChange={next => select(Number(next))}>
       {rigs.map(item => <SelectItem value={item.id} key={item.id}>{t(item.name)}</SelectItem>)}
     </Select>
-  </label>;
+  </Label>;
 }

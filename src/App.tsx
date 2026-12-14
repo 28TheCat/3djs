@@ -7,6 +7,7 @@ import { preload } from 'react-dom';
 import { useLocale } from './i18n';
 import { COMMON_CARD, asset } from './data/cardAssets';
 import { LightingProvider } from './components/Lighting';
+import { DisplayMotionProvider } from './components/DisplayMotion';
 import { GifProvider } from './components/CardGif';
 import ModeSwitcher, { type AppMode } from './components/ModeSwitcher';
 import SceneLoader from './components/SceneLoader';
@@ -16,7 +17,10 @@ const loaders = {
   card: () => import('./components/CardView'),
   badge: () => import('./components/BadgeView'),
   shikishi: () => import('./components/ShikishiView'),
-  spire: () => import('./components/SpireCardEditor'),
+  spire: () => {
+    void import('./data/spirePreview').then(m => m.warmSpire()).catch(() => {});
+    return import('./components/SpireCardEditor');
+  },
   crop: () => import('./components/CropTool'),
 };
 const CardView = lazy(loaders.card);
@@ -98,6 +102,7 @@ export default function App() {
     <Tabs value={mode} onValueChange={next => { playSfx('mode_switch'); changeMode(next as AppMode); }}
       data-grid={grid} className="app-shell fixed inset-0 flex flex-col items-stretch bg-studio-base text-studio-text">
       <LightingProvider>
+      <DisplayMotionProvider paused={!!cropping}>
       <ModeSwitcher onMaterial={material?.open} mode={mode} onIntent={warmMode} grid={grid} onGridChange={setGrid} onCrop={() => setCropping('overlay')} />
       {cropping && <Suspense fallback={loading}><CropTool onClose={closeCrop} /></Suspense>}
       <MaterialContext value={setMaterial}>
@@ -110,6 +115,7 @@ export default function App() {
         ))}
       </TabsContent>
       </MaterialContext>
+      </DisplayMotionProvider>
       </LightingProvider>
     </Tabs>
   );

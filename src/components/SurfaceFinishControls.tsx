@@ -1,4 +1,5 @@
-import * as ToggleGroup from '@radix-ui/react-toggle-group';
+import { Label } from '@/components/ui/label';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Slider as RangeSlider } from '@/components/ui/slider';
 import { useLocale } from '../i18n';
@@ -10,20 +11,20 @@ type BadgeProps = { kind: 'badge'; finish: string; onFinishChange: (finish: stri
 export default function SurfaceFinishControls(props: CardProps | BadgeProps) {
   const { t } = useLocale();
   if (props.kind === 'card') return <section className="surface-finish-controls">
-    <ToggleGroup.Root type="single" value={props.presetId} onValueChange={id => { if (id) props.onPresetChange(id as PresetId); }} className="controls__row" aria-label={t('材质')}>
-      {PRESET_ORDER.map(id => <ToggleGroup.Item key={id} value={id}
+    <ToggleGroup type="single" value={props.presetId} onValueChange={id => { if (id) props.onPresetChange(id as PresetId); }} className="controls__row" aria-label={t('材质')}>
+      {PRESET_ORDER.map(id => <ToggleGroupItem key={id} value={id}
         title={t(PRESETS[id].short)} className="controls__btn"
-        >{t(PRESETS[id].label)}</ToggleGroup.Item>)}
-    </ToggleGroup.Root>
+        >{t(PRESETS[id].label)}</ToggleGroupItem>)}
+    </ToggleGroup>
     <div className="controls__sliders">
-      <label>{t('材质强度')} <RangeSlider aria-label={t('材质强度')} min={0} max={2} step={.05} value={props.intensity.foilScale} disabled={props.presetId==='normal'} onValueChange={next =>props.onIntensityChange({...props.intensity,foilScale:next})}/></label>
-      <label>{t('流光速度')} <RangeSlider aria-label={t('流光速度')} min={0} max={2} step={.05} value={props.intensity.speedScale} disabled={props.presetId==='normal'} onValueChange={next =>props.onIntensityChange({...props.intensity,speedScale:next})}/></label>
+      <Label>{t('材质强度')} <RangeSlider aria-label={t('材质强度')} min={0} max={2} step={.05} value={props.intensity.foilScale} disabled={props.presetId==='normal'} onValueChange={next =>props.onIntensityChange({...props.intensity,foilScale:next})}/></Label>
+      <Label>{t('流光速度')} <RangeSlider aria-label={t('流光速度')} min={0} max={2} step={.05} value={props.intensity.speedScale} disabled={props.presetId==='normal'} onValueChange={next =>props.onIntensityChange({...props.intensity,speedScale:next})}/></Label>
     </div>
   </section>;
   return <section className="surface-finish-controls">
-    <label>{t('材质')} <Select value={props.finish} onValueChange={next =>props.onFinishChange(next)}>
+    <Label>{t('材质')} <Select value={props.finish} onValueChange={next =>props.onFinishChange(next)}>
       <SelectItem value="aurora">{t('极光覆膜')}</SelectItem><SelectItem value="stamp">{t('哑面＋局部全息烫箔')}</SelectItem><SelectItem value="stars">{t('星星全息膜')}</SelectItem><SelectItem value="glitter">{t('碎闪全息膜')}</SelectItem><SelectItem value="none">{t('无纹样')}</SelectItem>
-    </Select></label>
-    <label>{t('材质强度')} <RangeSlider aria-label={t('材质强度')} min={0} max={1.5} step={.05} value={props.strength} onValueChange={next =>props.onStrengthChange(next)}/></label>
+    </Select></Label>
+    <Label>{t('材质强度')} <RangeSlider aria-label={t('材质强度')} min={0} max={1.5} step={.05} value={props.strength} onValueChange={next =>props.onStrengthChange(next)}/></Label>
   </section>;
 }

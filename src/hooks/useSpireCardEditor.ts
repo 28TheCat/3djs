@@ -9,20 +9,11 @@ import {
   loadSpireFonts, needsFullFont,
   paintSpireCard,
   partNames,
-  wikiPartUrl,
   type SpireCard,
 } from '../data/spireCards';
-import { artworks, layerUrls, type Artwork } from '../data/spireLibrary';
+import { loadDeck, layerUrls, type Artwork } from '../data/spireLibrary';
 
-export const DEFAULT_SPIRE_CARD: SpireCard = {
-  title: '打击',
-  description: '造成6点伤害。',
-  cost: '1',
-  type: 'Attack',
-  rarity: 'Common',
-  character: 'Ironclad',
-  edition: '1',
-};
+import { DEFAULT_SPIRE_CARD, previewImage, strike, loadPart } from '../data/spirePreview';
 
 type ArtImage = { name: string; image: HTMLImageElement };
 type LayerImages = Record<string, HTMLImageElement>;
@@ -44,8 +35,7 @@ export function useSpireCardEditor() {
     // Resuming a draft must not replace an uploaded or intentionally removed illustration.
     if (artRequest.current !== 0) return;
     const request = ++artRequest.current;
-    const url = import.meta.env.BASE_URL + 'cards/front/sts1/artworks/normal/ironclad/Attack/Red-Strike-Art.png';
-    loadImage(url).then((image) => request === artRequest.current && setArt({ name: 'Red-Strike-Art.png', image })).catch(() => undefined);
+    previewImage(strike).then((image) => request === artRequest.current && setArt({ name: 'Red-Strike-Art.png', image })).catch(() => undefined);
   }, []);
   const [usingLayers, setUsingLayers] = useState(true);
   const [localParts, setLocalParts] = useState<LayerImages>({});
@@ -87,7 +77,7 @@ export function useSpireCardEditor() {
     let active = true;
     const unloaded = parts.filter(([, name]) => !localParts[name]);
     Promise.allSettled(unloaded.map(async ([, name]) => {
-      const image = await loadImage(layerUrls.get(name) ?? wikiPartUrl(name), 'no-referrer');
+      const image = await loadPart(name);
       return [name, image] as const;
     })).then((results) => {
       if (!active) return;
@@ -176,17 +166,39 @@ export function useSpireCardEditor() {
   }
 
   function chooseArtwork(item: Artwork) {
-    return loadArtwork(item.name, () => loadImage(item.src), item);
+    return loadArtwork(item.name, () => previewImage(item.src), item);
   }
 
+  const [artworks, setArtworks] = useState<Artwork[]>([]);
+  const autoPick = useRef<number | null>(null);
+  useEffect(() => {
+    let active = true;
+    const request = autoPick.current;
+    loadDeck(card.edition, card.character).then(items => {
+      if (!active) return;
+      setArtworks(items);
+      if (request === null || request !== artRequest.current) return;
+      autoPick.current = null;
+      const pool = items.filter(item => !item.beta);
+      const next = pool.find(item => item.type === card.type && item.title === 'Strike')
+        ?? pool.find(item => item.type === card.type) ?? pool[0];
+      if (next) void chooseArtwork(next);
+      else setLoadingArt(false);
+    }).catch(() => {
+      if (!active) return;
+      if (request === artRequest.current) setLoadingArt(false);
+      setStatus(t('插画读取失败，请重新选择。'));
+    });
+    return () => { active = false; };
+  }, [card.edition, card.character]);
+
   function changeDeck(edition: SpireCard['edition'], character: SpireCard['character']) {
+    if (edition === card.edition && character === card.character) return;
     removeArtwork();
+    autoPick.current = artRequest.current;
+    setLoadingArt(true);
+    setArtworks([]);
     setCard(previous => ({ ...previous, edition, character }));
-    const pool = artworks.filter(item => item.edition === edition && item.character === character && !item.beta);
-    const next = pool.find(item => item.type === card.type && item.title === 'Strike')
-      ?? pool.find(item => item.type === card.type)
-      ?? pool[0];
-    if (next) void chooseArtwork(next);
   }
 
   function uploadArtwork(file: File) {
@@ -237,7 +249,7 @@ export function useSpireCardEditor() {
   return {
     face: usingLayers && localLayers && !imageError && preview?.shapes.length
       ? { ...face, outline: preview } : null,
-    canvasRef, card, changeDeck, art, usingLayers, setUsingLayers, localParts, remoteParts,
+    artworks, canvasRef, card, changeDeck, art, usingLayers, setUsingLayers, localParts, remoteParts,
     parts, missingLocal, ready, loadingArt, fontError, imageError, setImageError, status, setStatus,
     exporting, chooseArtwork, uploadArtwork, uploadParts, removeArtwork, updateCard, exportCard,
   };

@@ -1,0 +1,25 @@
+/* Layout-specific rules in the components layer can override these defaults. */
+.ui-button, .ui-field {
+  @apply box-border min-w-0 rounded-md border border-solid border-studio-line bg-studio-field text-sm text-studio-text transition-colors;
+  font-family: inherit;
+}
+.ui-button {
+  @apply inline-flex cursor-pointer items-center justify-center gap-1.5 font-medium;
+}
+.ui-regular { @apply min-h-8 px-3 py-1; }
+.ui-icon { @apply size-8 p-0; }
+.ui-compact { @apply p-0; }
+.ui-outline:hover:not(:disabled) { @apply border-studio-accent bg-studio-line; }
+.ui-primary { @apply border-transparent bg-studio-primary text-studio-base; }
+.ui-primary:hover:not(:disabled) { @apply bg-studio-accent; }
+.ui-ghost, .ui-link { @apply border-transparent bg-transparent; }
+.ui-ghost:hover:not(:disabled) { @apply bg-studio-field; }
+.ui-link { @apply inline text-studio-accent underline-offset-4; }
+.ui-link:hover { @apply underline; }
+.ui-field { @apply px-2 py-1.5 placeholder:text-studio-muted; }
+.ui-field:focus-visible, .ui-button:focus-visible, [data-slot="label"]:has(input[type=file]:focus-visible) {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 1px;
+}
+:is(.ui-button,.ui-field):disabled { @apply cursor-not-allowed opacity-50; }
+:is(.ui-button,.ui-field)[aria-invalid=true] { @apply border-red-400; }

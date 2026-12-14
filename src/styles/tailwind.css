@@ -1,5 +1,6 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme" layer(theme);
+@import "../components/ui/controls.css" layer(base);
 @import "../components/exterior-backdrop.css" layer(components);
 @import "../components/lighting.css" layer(components);
 @import "../components/crop-guide.css" layer(components);
@@ -13,6 +14,13 @@
 @import "tailwindcss/utilities" layer(utilities) source(none);
 
 @source "../";
+
+@layer utilities {
+  @media (max-width: 720px) and (orientation: portrait) {
+    .studio-panel > .panel-heading:has(.mobile-panel-toggle[aria-expanded=false]) ~ *,
+    .studio-panel .mobile-panel-toggle[aria-expanded=false] ~ * { display: none; }
+  }
+}
 
 @theme inline {
   --color-studio-base: var(--studio-base);
@@ -28,9 +36,11 @@
 @layer components {
   .app-shell[data-grid=false] { --studio-grid: transparent; }
   .app-shell .studio-layout:has(.panel-toggle[aria-expanded=false]) {
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    @media (width > 720px), (orientation: landscape) {
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      > .studio-panel { display: none; }
+    }
   }
-  .app-shell .studio-layout:has(.panel-toggle[aria-expanded=false]) > .studio-panel,
   .preview-frame:has(.card-crop-overlay) .panel-toggle { display: none; }
   .app-shell .studio-panel button.ui-select { @apply justify-between; }
   .ds-crop button { @apply cursor-pointer rounded border border-solid border-studio-line bg-studio-field px-2 py-1 text-studio-text; }

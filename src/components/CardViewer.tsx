@@ -40,6 +40,7 @@ function FitCamera({ width, height, exterior, stand }: CardSize & { exterior: bo
 }
 
 type CardViewerProps = {
+  onReady?: () => void;
   flipped: boolean;
   onRequestFlip: () => void;
   drag: DragRotationHandle;
@@ -57,6 +58,7 @@ type CardViewerProps = {
 };
 
 export default function CardViewer({
+  onReady,
   flipped,
   onRequestFlip,
   drag,
@@ -117,6 +119,7 @@ export default function CardViewer({
             />
           )}
           <Card3D
+            onReady={onReady}
             flipped={flipped}
             onRequestFlip={onRequestFlip}
             drag={drag}

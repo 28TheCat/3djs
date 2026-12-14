@@ -1,4 +1,4 @@
-import { surfaceFinishOptics } from './surfaceFinish';
+import { surfaceFinishOptics, printOptics } from './surfaceFinish';
 
 export const cardFragmentShader = /* glsl */ `
 ${surfaceFinishOptics}
@@ -8,7 +8,7 @@ uniform sampler2D uFrontTex;
 uniform sampler2D uBackTex;
 uniform vec2 uBackUvScale;
 uniform vec2 uCustomFaces;
-uniform sampler2D uFoilMask;
+${printOptics}
 
 uniform float uRig;
 uniform vec3 uKey;
@@ -141,6 +141,9 @@ void main() {
       : texture2D(uFrontTex, vUv);
     vec3 lit = applyLighting(baseTex.rgb, N, V);
 
+    if (uCoating.x >= 0.) {
+      lit = applyCoating(lit, N, V, normalize(uKey), vUv, isBack);
+    } else {
     // Reflected studio strip moves with the card, even when animation speed is zero.
     vec2 ray = reflect(-V, N).xy;
     float strip = dot(ray, vec2(.86, .51)) + dot(vUv - .5, vec2(.48, .32)) - .21;
@@ -215,6 +218,7 @@ void main() {
 
     }
 
+    }
     outCol = vec4(lit, baseTex.a);
   }
 

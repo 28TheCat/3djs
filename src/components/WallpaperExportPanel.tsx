@@ -1,3 +1,6 @@
+import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import LightingControls from './LightingControls';
@@ -32,9 +35,10 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
   const { t } = useLocale();
   return (
     <aside className="wallpaper-export studio-panel" aria-labelledby="wallpaper-export-title">
-      <button type="button" className="controls__btn controls__btn--ghost" onClick={props.onBack}>
+      <MobilePanelHeading title={t('导出 Windows 壁纸')} />
+      <Button variant="ghost" type="button" className="controls__btn" onClick={props.onBack}>
         {t('← 返回编辑')}
-      </button>
+      </Button>
       <h1 id="wallpaper-export-title">{t('导出 Windows 壁纸')}</h1>
       <div className="stage-controls" ref={props.toolsRef} />
       <Slider
@@ -49,12 +53,12 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
       <Slider label={t('圆角')} min={0} max={0.2} step={0.01}
         value={props.cornerRadius} displayValue={Math.round(props.cornerRadius * 100) + '%'}
         onChange={props.onCornerRadiusChange} />
-      <label className="wallpaper-export__field">
+      <Label className="wallpaper-export__field">
         {t('材质')}
         <Select value={props.presetId} onValueChange={id => props.onPresetChange(id as PresetId)}>
           {PRESET_ORDER.map(id => <SelectItem key={id} value={id}>{t(PRESETS[id].label)}</SelectItem>)}
         </Select>
-      </label>
+      </Label>
       <LightingControls value={props.intensity} onChange={patch => props.onIntensityChange({ ...props.intensity, ...patch })} />
       {props.presetId !== 'normal' && (
         <>
@@ -64,22 +68,22 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
             onChange={(speedScale) => props.onIntensityChange({ ...props.intensity, speedScale })} />
         </>
       )}
-      <label className="wallpaper-export__field">
+      <Label className="wallpaper-export__field">
         {t('初始卡面')}
         <Select value={props.flipped ? 'back' : 'front'} onValueChange={props.onFlip}>
           <SelectItem value="front">{t('正面')}</SelectItem>
           <SelectItem value="back">{t('背面')}</SelectItem>
         </Select>
-      </label>
-      <label className="wallpaper-export__check">
+      </Label>
+      <Label className="wallpaper-export__check">
         <Switch checked={props.idleMotion}
           onCheckedChange={props.onIdleMotionChange} />
         {t('待机漂浮和摇晃')}
-      </label>
+      </Label>
       {props.aspectWarning && <p className="controls__hint controls__hint--warning">{props.aspectWarning}</p>}
-      <button type="button" className="controls__btn controls__btn--primary" onClick={props.onExport} disabled={props.exporting}>
+      <Button variant="default" type="button" className="controls__btn" onClick={props.onExport} disabled={props.exporting}>
         {props.exporting ? t('正在打包…') : t('下载壁纸 ZIP')}
-      </button>
+      </Button>
       <GifButton />
       <p className="controls__hint" role="status">{t(props.status) || t('解压后，将 index.html 导入壁纸软件。')}</p>
     </aside>

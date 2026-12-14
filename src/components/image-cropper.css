@@ -56,7 +56,7 @@
   bottom: 0; background: var(--studio-panel); box-shadow: 0 0 0 8px var(--studio-panel);
 }
 .crop-controls .controls__row button { flex: 1; padding-inline: 5px; }
-.crop-controls button.controls__btn--primary { background: var(--studio-primary); color: #181526; }
+.crop-controls button.ui-primary { background: var(--studio-primary); color: #181526; }
 .crop-controls button:disabled { opacity: .45; }
 .crop-controls [role=alert] { color: #ffa9a9; }
 @container (max-width: 620px) {

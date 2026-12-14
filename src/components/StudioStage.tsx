@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { createPortal } from 'react-dom';
 import { standLabels, type StandStyle } from '../data/standStyles';
@@ -66,45 +68,45 @@ export default function StudioStage({ sidebar, title, children, stand, onStandCh
   }
 
   const expandButton = (
-      <button
+      <Button variant="ghost" size="icon"
         className="preview-expand"
         title={t(fullscreen ? '退出全屏' : expanded ? '退出预览' : '展开预览')}
         aria-pressed={expanded || fullscreen}
         onClick={toggleExpanded}
       >
         {expanded || fullscreen ? <Minimize2 /> : <Maximize2 />}
-      </button>
+      </Button>
   );
   const tools = (
       <div className="preview-tools" role="group" aria-label={t('显示比例')}>
-        <button title={t('缩小')} disabled={zoom <= 50} onClick={() => setZoom(Math.max(50, zoom - 10))}>
+        <Button variant="ghost" size="icon" title={t('缩小')} disabled={zoom <= 50} onClick={() => setZoom(Math.max(50, zoom - 10))}>
           <Minus />
-        </button>
+        </Button>
         <output>{zoom}%</output>
-        <button title={t('放大')} disabled={zoom >= 200} onClick={() => setZoom(Math.min(200, zoom + 10))}>
+        <Button variant="ghost" size="icon" title={t('放大')} disabled={zoom >= 200} onClick={() => setZoom(Math.min(200, zoom + 10))}>
           <Plus />
-        </button>
-        <button
+        </Button>
+        <Button variant="ghost" size="icon"
           title={t(fullscreen ? '退出全屏' : '全屏展示')}
           aria-label={t(fullscreen ? '退出全屏' : '全屏展示')}
           aria-pressed={fullscreen}
           onClick={toggleFullscreen}
         >
           <Scan />
-        </button>
-        <button title={t('重置视图')} onClick={() => setZoom(fullscreen || expanded ? 100 : defaultZoom)}>
+        </Button>
+        <Button variant="ghost" size="icon" title={t('重置视图')} onClick={() => setZoom(fullscreen || expanded ? 100 : defaultZoom)}>
           <RotateCcw />
-        </button>
+        </Button>
         {!expanded && !fullscreen && expandButton}
         {onStandChange && (
-          <label className="stand-picker">
+          <Label className="stand-picker">
             <span>{t('底座')}</span>
             <Select aria-label={t('底座')} value={stand ?? 'none'} onValueChange={next => onStandChange(next as StandStyle)}>
               {Object.entries(standLabels).map(([id, label]) => (
                 <SelectItem key={id} value={id}>{t(label)}</SelectItem>
               ))}
             </Select>
-          </label>
+          </Label>
         )}
       </div>
   );
@@ -121,11 +123,11 @@ export default function StudioStage({ sidebar, title, children, stand, onStandCh
       {(fullscreen || expanded) && expandButton}
       {sidebar && createPortal(tools, sidebar)}
       {!fullscreen && !expanded && (
-        <button type="button" className="panel-toggle absolute top-2 right-2 z-10 size-8 cursor-pointer rounded border border-solid border-studio-line bg-studio-panel text-studio-muted hover:text-studio-accent max-[720px]:size-11"
+        <Button variant="ghost" size="icon" type="button" className="panel-toggle absolute top-2 right-2 z-10 size-8 cursor-pointer rounded border border-solid border-studio-line bg-studio-panel text-studio-muted hover:text-studio-accent max-[720px]:size-11"
           aria-label={locale === 'en' ? 'Parameter panel' : '参数面板'}
           aria-expanded={!collapsed} onClick={() => setCollapsed(current => !current)}>
           {collapsed ? <PanelRightOpen /> : <PanelRightClose />}
-        </button>
+        </Button>
       )}
       {onFlip && <FloatingFlip flipped={!!flipped} onFlip={onFlip} />}
     </div>
@@ -140,7 +142,7 @@ function FloatingFlip({ flipped, onFlip }: { flipped: boolean; onFlip: () => voi
   const label = t(flipped ? '显示正面' : '翻看背面');
 
   return (
-    <button
+    <Button variant="ghost" size="icon"
       type="button"
       className="flip-toggle"
       title={label}
@@ -176,6 +178,6 @@ function FloatingFlip({ flipped, onFlip }: { flipped: boolean; onFlip: () => voi
       }}
     >
       <FlipHorizontal />
-    </button>
+    </Button>
   );
 }

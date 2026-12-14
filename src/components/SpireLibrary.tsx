@@ -1,10 +1,13 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Check, Search, SlidersHorizontal, Upload } from 'lucide-react';
 import { useLocale } from '../i18n';
 import { CLASSES, type SpireCard } from '../data/spireCards';
 import { useState } from 'react';
-import { artworks, type Artwork } from '../data/spireLibrary';
+import type { Artwork } from '../data/spireLibrary';
 
 export type { Artwork } from '../data/spireLibrary';
 const typeLabels = {
@@ -19,11 +22,13 @@ const typeLabels = {
 } as const;
 
 export default function SpireLibrary({
+  artworks,
   card,
   selected,
   choose,
   upload,
 }: {
+  artworks: Artwork[];
   card: SpireCard;
   selected?: string;
   upload: (file: File) => void;
@@ -53,10 +58,10 @@ export default function SpireLibrary({
         {t('插画素材')} <span title={group}>{matches.length}</span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-      <label className="badge-upload library-upload">
+      <Label className="badge-upload library-upload">
         <Upload />
         {t('上传')}
-        <input
+        <Input
           type="file"
           accept="image/png,image/jpeg,image/webp"
           onChange={(event) => {
@@ -65,7 +70,7 @@ export default function SpireLibrary({
             event.target.value = '';
           }}
         />
-      </label>
+      </Label>
       <Collapsible open={filters} onOpenChange={setFilters} asChild>
       <fieldset className="spire-editor__fields" onChange={() => setLimit(24)}>
         <CollapsibleContent className="contents">
@@ -88,7 +93,7 @@ export default function SpireLibrary({
         </CollapsibleContent>
         <div className="spire-editor__full library-search">
           <Search size={16} />
-          <input
+          <Input
             type="search"
             aria-label={t('搜索插画')}
             placeholder={locale === 'en' ? 'Search card names' : '搜索中文或英文卡名'}
@@ -107,7 +112,7 @@ export default function SpireLibrary({
           key={card.edition + card.character + variant + type + query}
         >
           {matches.slice(0, limit).map((item) => (
-            <button
+            <Button
               key={item.src}
               type="button"
               title={displayName(item) + ' · ' + t(typeLabels[item.type])}
@@ -122,12 +127,12 @@ export default function SpireLibrary({
               ) : <img loading="lazy" src={item.src} alt="" />}
               {selected === item.name && <Check aria-hidden="true" />}
               <span>{displayName(item)}</span>
-            </button>
+            </Button>
           ))}
           {limit < matches.length && (
-            <button type="button" className="spire-editor__full" onClick={() => setLimit(limit + 36)}>
+            <Button type="button" className="spire-editor__full" onClick={() => setLimit(limit + 36)}>
               {t('加载更多')}
-            </button>
+            </Button>
           )}
           {!matches.length && (
             <small className="spire-editor__full">{t('没有匹配的插画，请更换筛选条件。')}</small>

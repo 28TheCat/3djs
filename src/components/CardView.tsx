@@ -1,5 +1,7 @@
-import { useMaterialShortcut, useEdit } from '../workbench/edit';
-import * as ToggleGroup from '@radix-ui/react-toggle-group';
+import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { Button } from '@/components/ui/button';
+import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import type { StandStyle } from '../data/standStyles';
 import { loadImage, readDataUrl } from '../utils/imageIO';
 import { LightingPicker, useLighting } from './Lighting';
@@ -36,7 +38,7 @@ const DEFAULT_INTENSITY: IntensitySettings = {
  */
 export default function CardView() {
   const edit = useEdit();
-  const [physical, setPhysical] = useState<{ depth: number; edge: string }>();
+  const [print, setPrint] = useState<Print>();
   const { rig } = useLighting();
   const { t, locale } = useLocale();
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
@@ -78,7 +80,7 @@ export default function CardView() {
   const sceneHostRef = useRef<HTMLDivElement | null>(null);
   const drag = useDragRotation({ hostRef: sceneHostRef, mouseHover: true, onTouchTap: toggleFlip });
 
-  const preset = PRESETS[presetId];
+
   const builtInCard = cardChoice === 'rare' ? ULTRARARE_CARD : COMMON_CARD;
   const rawFront = cardChoice === 'custom' && customCardUrl
     ? customCardUrl
@@ -88,8 +90,15 @@ export default function CardView() {
   const back = template?.back ?? customBack ?? DEFAULT_CARD_BACK;
   const frontAspect = template?.aspect ?? (cardChoice === 'custom' ? customAspect
     : cardChoice === 'ember' ? 750 / 960 : builtInCard.frontAspect);
+  const coating = print && presetId === 'normal' && print.front === front && print.back === back
+    ? print.coating : undefined;
+  const preset = coating ? { ...PRESETS.normal, uniforms: { ...PRESETS.normal.uniforms, coating } } : PRESETS[presetId];
   const backAspect = customBack && backAspectOverride ? customBackAspect : frontAspect;
   const cardSize = getCardSize(frontAspect, cardScale);
+  if (print && print.front === front) {
+    cardSize.depth = print.project.depth / print.project.width;
+    cardSize.edge = print.project.edge;
+  }
   const aspectWarning = Math.abs(Math.log(frontAspect / backAspect)) > 0.001
     ? t('正面与背面的宽高比不同（正面 {front}，背面 {back}）。背面会居中裁切以贴合卡片。')
       .replace('{front}', frontAspect.toFixed(3)).replace('{back}', backAspect.toFixed(3))
@@ -196,7 +205,7 @@ export default function CardView() {
       await exportWallpaper({
         front,
         back,
-        mask: COMMON_CARD.foilMask,
+        mask: coating?.mask ?? COMMON_CARD.foilMask,
         flipped,
         idleMotion,
         cardSize,
@@ -218,7 +227,9 @@ export default function CardView() {
     }
   }
 
-  const openEditor = (materials = false) => edit({materials, front,back,aspect:frontAspect,apply:({project:p,front,back})=>{
+  const openEditor = (materials = false) => edit({materials, reverse: materials && flipped, front,back,aspect:frontAspect,apply:result=>{
+              setPrint(result);
+              const {project:p,front,back}=result;
               resetTemplate();
               setDraft(undefined);
               setCardChoice('custom');
@@ -226,7 +237,6 @@ export default function CardView() {
               setCustomBack(back); setBackSource(back); setBackAspectOverride(false);
               setCustomAspect(p.width/p.height);
               setCornerRadius(p.radius/Math.min(p.width,p.height));
-              setPhysical({depth:p.depth/p.width,edge:p.edge});
               setPresetId('normal'); setFlipped(false);
             }});
   useMaterialShortcut(() => openEditor(true), !editing);
@@ -245,11 +255,11 @@ export default function CardView() {
             intensity={intensity}
             frontUrl={front}
             backUrl={back}
-            cardSize={physical && cardChoice === "custom" ? {...cardSize, ...physical} : cardSize}
+            cardSize={cardSize}
             cornerRadius={cornerRadius}
             exterior={page === 'preview' && exterior}
             stand={stand}
-            wallpaperIdleMotion={page === 'export' ? idleMotion : undefined}
+            wallpaperIdleMotion={page === 'export' ? idleMotion : page === 'edit' ? false : undefined}
           />}
         </div>
         {page === 'edit' && cropSide && (cropSide === 'front' ? frontSource : backSource) && (
@@ -290,23 +300,24 @@ export default function CardView() {
       )}
       {!editing && page === 'preview' && (
         <nav className="card-preview-actions studio-panel" aria-label={t('卡牌操作')}>
+          <MobilePanelHeading title={t('卡牌展示')} />
           <h1>{t('卡牌展示')}</h1>
           <h2>{t('展示场景')}</h2>
-          <ToggleGroup.Root type="single" className="card-preview-scenes flex gap-2" aria-label={t('展示场景')}
+          <ToggleGroup type="single" className="card-preview-scenes flex gap-2" aria-label={t('展示场景')}
             value={exterior ? 'outside' : 'studio'} onValueChange={scene => { if (scene) setExterior(scene === 'outside'); }}>
-            <ToggleGroup.Item className="controls__btn flex-1" value="studio">{t('默认')}</ToggleGroup.Item>
-            <ToggleGroup.Item className="controls__btn flex-1" value="outside">{t('外景')}</ToggleGroup.Item>
-          </ToggleGroup.Root>
+            <ToggleGroupItem className="controls__btn flex-1" value="studio">{t('默认')}</ToggleGroupItem>
+            <ToggleGroupItem className="controls__btn flex-1" value="outside">{t('外景')}</ToggleGroupItem>
+          </ToggleGroup>
           <LightingPicker />
           <div className="stage-controls" ref={setSidebar} />
-          <button type="button" className="controls__btn controls__btn--primary" onClick={() => openEditor()}>
+          <Button variant="default" type="button" className="controls__btn" onClick={() => openEditor()}>
             <Pencil />{t('卡片编辑')}
-          </button>
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('edit')}>{t('快速套框与裁剪')}</button>
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={openLayers}><Layers />{t('多图层制卡')}</button>
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={() => setPage('export')}>
+          </Button>
+          <Button variant="ghost" type="button" className="controls__btn" onClick={() => setPage('edit')}>{t('快速套框与裁剪')}</Button>
+          <Button variant="ghost" type="button" className="controls__btn" onClick={openLayers}><Layers />{t('多图层制卡')}</Button>
+          <Button variant="ghost" type="button" className="controls__btn" onClick={() => setPage('export')}>
             <Download />{t('导出壁纸 →')}
-          </button>
+          </Button>
           <GifButton />
         </nav>
       )}

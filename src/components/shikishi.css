@@ -84,8 +84,12 @@
     inset 0 0 0 5px #fff4d288,
     1px 5px 0 #574536,
     0 23px 55px #010812cf;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform: translateY(var(--rise, 0%)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(var(--roll, 0rad));
 }
+
+.shikishi-window[data-blank=true] { background: linear-gradient(125deg, #f5eedb, #ded3b9); }
+.shikishi-window[data-blank=true] > * { visibility: hidden; }
+.shikishi-window[data-blank=true]::after { content: none; }
 
 .shikishi-window {
   position: relative;
@@ -122,3 +126,9 @@
   box-shadow: inset 0 0 13px #020918c7, inset 0 0 0 2px #b6edff2c;
 }
 
+
+.shikishi-print { position:absolute; inset:0; pointer-events:none; }
+.shikishi-window[data-printed=true]::after { content:none; }
+/* The board already scales the entire WebGL layer with its CSS transform. */
+.shikishi-print canvas { width:100% !important; height:100% !important; }
+.shikishi-print > div { pointer-events:none !important; }

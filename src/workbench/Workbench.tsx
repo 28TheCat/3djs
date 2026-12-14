@@ -1,3 +1,10 @@
+import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectItem } from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
+import { Textarea } from '@/components/ui/textarea';
 import { useMaterialShortcut } from './edit';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -27,6 +34,7 @@ import { loadImage, readDataUrl } from '../utils/imageIO';
 import { downloadPng } from '../utils/download';
 import {
   createProject,
+  makeCoating,
   finishes,
   paint,
   products,
@@ -69,7 +77,7 @@ export default function Workbench({ mode, request, close }: Props) {
   const { state, status, change, undo, end } = useProject(mode, request);
   const [step, setStep] = useState(request.materials ? 3 : 1);
 
-  const [side, setSide] = useState<Side>('front');
+  const [side, setSide] = useState<Side>(request.reverse ? 'back' : 'front');
   const [selected, select] = useState('');
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
   const [error, setError] = useState('');
@@ -78,7 +86,7 @@ export default function Workbench({ mode, request, close }: Props) {
   const editor = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ x: number; y: number; l: Layer } | null>(null);
   const round = mode === 'badge';
-  const steps = ['选择模板', '编辑图案', '实体属性', mode === 'spire' ? '表面工艺' : '材质', '导出'];
+  const steps = ['选择模板', '编辑图案', '实体属性', '材质', '导出'];
   const project = state?.current;
   const { images, ready, failed } = useImages(project);
   const print = useMemo(
@@ -135,10 +143,10 @@ export default function Workbench({ mode, request, close }: Props) {
   }
   function fileButton(replace = false) {
     return (
-      <label className="wb-upload controls__btn">
+      <Label className="wb-upload controls__btn">
         <ImagePlus />
         {t(replace ? '替换图片' : '上传素材')}
-        <input
+        <Input
           type="file"
           accept="image/*"
           onChange={(e) => {
@@ -147,7 +155,7 @@ export default function Workbench({ mode, request, close }: Props) {
             if (file) void upload(file, replace);
           }}
         />
-      </label>
+      </Label>
     );
   }
   function range(
@@ -160,31 +168,30 @@ export default function Workbench({ mode, request, close }: Props) {
     increment = 1,
   ) {
     return (
-      <label className="wb-range">
+      <Label className="wb-range">
         <span>{t(name)}</span>
         <output>
           {+value.toFixed(2)}
           {unit}
         </output>
-        <input
+        <Slider
           aria-label={t(name)}
-          type="range"
           min={min}
           max={max}
           step={increment}
           value={value}
-          onChange={(e) => update(+e.target.value)}
-          onKeyUp={end}
+          onValueChange={update}
+          onValueCommit={end}
         />
-      </label>
+      </Label>
     );
   }
   function color(name: string, value: string, update: (v: string) => void) {
     return (
-      <label className="wb-color">
+      <Label className="wb-color">
         {t(name)}
-        <input type="color" value={value} onChange={(e) => update(e.target.value)} onBlur={end} />
-      </label>
+        <Input type="color" value={value} onChange={(e) => update(e.target.value)} onBlur={end} />
+      </Label>
     );
   }
   function go(i: number) {
@@ -210,8 +217,8 @@ export default function Workbench({ mode, request, close }: Props) {
         : t({ image: '图片', star: '星形', panel: '色块', frame: '边框' }[l.kind]);
   function finish() {
     try {
-      const url = (s: Side) => paint(p, p[s], round, images, false, false, true).toDataURL();
-      request.apply({ project: p, front: url('front'), back: url('back') });
+      const url = (s: Side) => paint(p, p[s], round, images).toDataURL();
+      request.apply({ project: p, coating: makeCoating(p, round, images), front: url('front'), back: url('back') });
       close();
     } catch {
       setError('导出失败');
@@ -281,37 +288,38 @@ export default function Workbench({ mode, request, close }: Props) {
         </div>
       </StudioStage>
       <aside className="studio-panel wb">
+        <MobilePanelHeading title={t('编辑')} />
         <div className="wb-row">
-          <button className="controls__btn" disabled={busy} onClick={close}>
+          <Button className="controls__btn" disabled={busy} onClick={close}>
             {t('← 返回展示')}
-          </button>
-          <button className="controls__btn controls__btn--primary" disabled={busy || !ready} onClick={finish}>
+          </Button>
+          <Button variant="default" className="controls__btn" disabled={busy || !ready} onClick={finish}>
             <Check />
             {t('完成编辑')}
-          </button>
+          </Button>
         </div>
         <div className="stage-controls" ref={setSidebar} />
         <div className="wb-row">
-          <button title={t('撤销')} disabled={!state.past.length || busy} onClick={() => undo()}>
+          <Button size="icon" title={t('撤销')} disabled={!state.past.length || busy} onClick={() => undo()}>
             <Undo2 />
-          </button>
-          <button title={t('重做')} disabled={!state.future.length || busy} onClick={() => undo(true)}>
+          </Button>
+          <Button size="icon" title={t('重做')} disabled={!state.future.length || busy} onClick={() => undo(true)}>
             <Redo2 />
-          </button>
+          </Button>
           {(['front', 'back'] as const).map((s) => (
-            <button key={s} aria-pressed={s === side} disabled={busy} onClick={() => flip(s)}>
+            <Button key={s} aria-pressed={s === side} disabled={busy} onClick={() => flip(s)}>
               {t(s === 'front' ? '正面' : '背面')}
-            </button>
+            </Button>
           ))}
         </div>
         <nav aria-label={t('设计步骤')} className="wb-steps">
           {steps.map((name, i) => {
             const Icon = icons[i];
             return (
-              <button key={name} aria-pressed={step === i} disabled={busy} onClick={() => go(i)}>
+              <Button key={name} aria-pressed={step === i} disabled={busy} onClick={() => go(i)}>
                 <Icon />
                 <span>{t(name)}</span>
-              </button>
+              </Button>
             );
           })}
         </nav>
@@ -322,20 +330,20 @@ export default function Workbench({ mode, request, close }: Props) {
         <fieldset disabled={busy} key={step}>
           {step === 0 && (
             <>
-              <button className="controls__btn controls__btn--primary" onClick={() => choose(-1)}>
+              <Button variant="default" className="controls__btn" onClick={() => choose(-1)}>
                 <Plus />
                 {t('空白创建')}
-              </button>
-              <button onClick={() => choose(-2)}>{t('载入当前展示')}</button>
+              </Button>
+              <Button onClick={() => choose(-2)}>{t('载入当前展示')}</Button>
               <h3>
                 {t(products[mode])} · {t('模板库')}
               </h3>
               <div className="wb-tiles">
                 {templates[mode].map((name, i) => (
-                  <button key={name} onClick={() => choose(i)}>
+                  <Button key={name} onClick={() => choose(i)}>
                     <Tile mode={mode} index={i} />
                     {t(name)}
-                  </button>
+                  </Button>
                 ))}
               </div>
               <small>{t('选择模板会替换双面设计，可撤销。')}</small>
@@ -345,7 +353,7 @@ export default function Workbench({ mode, request, close }: Props) {
             <>
               <div className="wb-row">
                 {fileButton()}
-                <button
+                <Button
                   onClick={() =>
                     add(
                       layer('text', {
@@ -361,27 +369,27 @@ export default function Workbench({ mode, request, close }: Props) {
                 >
                   <Type />
                   {t('文字')}
-                </button>
-                <button title={t('星形')} onClick={() => add(layer('star', { w: 120, h: 120, y: h / 2 }))}>
+                </Button>
+                <Button size="icon" title={t('星形')} onClick={() => add(layer('star', { w: 120, h: 120, y: h / 2 }))}>
                   <Sparkles />
-                </button>
+                </Button>
               </div>
               {color('底色', f.background, (v) => face({ background: v }, 'base'))}
               <div className="wb-list">
                 {ls
                   .map((l, i) => (
                     <div className="wb-row" key={l.id} data-active={l === active}>
-                      <button onClick={() => select(l.id)}>
+                      <Button onClick={() => select(l.id)}>
                         <span>
                           {i + 1}　{label(l)}
                         </span>
-                      </button>
-                      <button title={t('锁定')} onClick={() => adjust({ locked: !l.locked }, '', l)}>
+                      </Button>
+                      <Button size="icon" title={t('锁定')} onClick={() => adjust({ locked: !l.locked }, '', l)}>
                         {l.locked ? <Lock /> : <Unlock />}
-                      </button>
-                      <button title={t('显示 / 隐藏')} onClick={() => adjust({ hidden: !l.hidden }, '', l)}>
+                      </Button>
+                      <Button size="icon" title={t('显示 / 隐藏')} onClick={() => adjust({ hidden: !l.hidden }, '', l)}>
                         {l.hidden ? <EyeOff /> : <Eye />}
-                      </button>
+                      </Button>
                     </div>
                   ))
                   .reverse()}
@@ -389,20 +397,20 @@ export default function Workbench({ mode, request, close }: Props) {
               {active && (
                 <>
                   <div className="wb-row">
-                    <button
+                    <Button size="icon"
                       title={t('上移')}
                       disabled={index === ls.length - 1 || active.locked}
                       onClick={() => move(1)}
                     >
                       <ArrowUp />
-                    </button>
-                    <button title={t('下移')} disabled={!index || active.locked} onClick={() => move(-1)}>
+                    </Button>
+                    <Button size="icon" title={t('下移')} disabled={!index || active.locked} onClick={() => move(-1)}>
                       <ArrowDown />
-                    </button>
-                    <button disabled={active.locked} onClick={() => adjust({ x: W / 2, y: h / 2 })}>
+                    </Button>
+                    <Button disabled={active.locked} onClick={() => adjust({ x: W / 2, y: h / 2 })}>
                       {t('居中')}
-                    </button>
-                    <button
+                    </Button>
+                    <Button size="icon"
                       title={t('删除')}
                       disabled={active.locked}
                       onClick={() =>
@@ -413,7 +421,7 @@ export default function Workbench({ mode, request, close }: Props) {
                       }
                     >
                       <Trash2 />
-                    </button>
+                    </Button>
                   </div>
                   {!active.locked && (
                     <>
@@ -422,7 +430,7 @@ export default function Workbench({ mode, request, close }: Props) {
                       ) : (
                         <>
                           {active.kind === 'text' && (
-                            <textarea
+                            <Textarea
                               aria-label={t('文字')}
                               value={active.value}
                               onChange={(e) => adjust({ value: e.target.value }, 'text')}
@@ -502,25 +510,25 @@ export default function Workbench({ mode, request, close }: Props) {
             <>
               <div className="wb-options">
                 {finishes.map((name, i) => (
-                  <button key={name} aria-pressed={f.finish === i} onClick={() => face({ finish: i })}>
+                  <Button key={name} aria-pressed={f.finish === i} onClick={() => face({ finish: i })}>
                     <i className={'wb-sample finish-' + i} />
                     {t(name)}
                     {f.finish === i && <Check />}
-                  </button>
+                  </Button>
                 ))}
               </div>
-              {range(mode === 'spire' ? '工艺强度' : '材质强度', f.strength * 100, 0, 100, (v) => face({ strength: v / 100 }, 'finish'), '%')}
-              <label>
-                {t(mode === 'spire' ? '局部工艺' : '材质范围')}
-                <select value={f.mask ?? ''} onChange={(e) => face({ mask: e.target.value || undefined })}>
-                  <option value="">{t('整个表面')}</option>
+              {range('材质强度', f.strength * 100, 0, 100, (v) => face({ strength: v / 100 }, 'finish'), '%')}
+              <Label>
+                {t('材质范围')}
+                <Select value={f.mask ?? ''} onValueChange={(mask) => face({ mask: mask || undefined })}>
+                  <SelectItem value="">{t('整个表面')}</SelectItem>
                   {ls.map((l, i) => (
-                    <option key={l.id} value={l.id}>
+                    <SelectItem key={l.id} value={l.id}>
                       {i + 1} · {label(l)}
-                    </option>
+                    </SelectItem>
                   ))}
-                </select>
-              </label>
+                </Select>
+              </Label>
               <small>{t('选择图层后，效果仅作用于该图层的不透明区域。')}</small>
             </>
           )}
@@ -529,12 +537,12 @@ export default function Workbench({ mode, request, close }: Props) {
               <h3>
                 {t(products[mode])}　{p.width} × {p.height} × {p.depth} mm
               </h3>
-              <button disabled={!ready} onClick={() => save('front')}>
+              <Button disabled={!ready} onClick={() => save('front')}>
                 {t('正面')} PNG
-              </button>
-              <button disabled={!ready} onClick={() => save('back')}>
+              </Button>
+              <Button disabled={!ready} onClick={() => save('back')}>
                 {t('背面')} PNG
-              </button>
+              </Button>
               <small>{t('平面图保留轮廓和包边，不包含光照和材质效果。')}</small>
             </>
           )}

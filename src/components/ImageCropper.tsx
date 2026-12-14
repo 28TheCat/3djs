@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Slider as RangeSlider } from '@/components/ui/slider';
 import { loadImage } from '../utils/imageIO';
@@ -161,7 +163,7 @@ function CropSession({
         <h2>{title}</h2>
         <p>{t('拖动裁剪框调整位置，滚轮或滑块缩放。')}</p>
         {options.length > 1 && (
-          <label>
+          <Label>
             {t('比例')}
             <Select
               value={settings.aspect}
@@ -176,9 +178,9 @@ function CropSession({
                 </SelectItem>
               ))}
             </Select>
-          </label>
+          </Label>
         )}
-        <label>
+        <Label>
           {t('缩放')} {Math.round(settings.zoom * 100)}%
           <RangeSlider aria-label={t('缩放')}
             min={1}
@@ -187,8 +189,8 @@ function CropSession({
             value={settings.zoom}
             onValueChange={next => setSettings({ ...settings, zoom: next })}
           />
-        </label>
-        <label>
+        </Label>
+        <Label>
           {t('水平位置')}
           <RangeSlider aria-label={t('水平位置')}
             min={0}
@@ -196,8 +198,8 @@ function CropSession({
             value={settings.x}
             onValueChange={next => setSettings({ ...settings, x: next })}
           />
-        </label>
-        <label>
+        </Label>
+        <Label>
           {t('垂直位置')}
           <RangeSlider aria-label={t('垂直位置')}
             min={0}
@@ -205,25 +207,25 @@ function CropSession({
             value={settings.y}
             onValueChange={next => setSettings({ ...settings, y: next })}
           />
-        </label>
+        </Label>
         <div className="crop-meta">
           <output>{size && size + ' px'}</output>
-          <button type="button" onClick={() => setSettings({ ...defaults, aspect: settings.aspect })}>
+          <Button type="button" onClick={() => setSettings({ ...defaults, aspect: settings.aspect })}>
             {t('重置')}
-          </button>
+          </Button>
         </div>
         <div className="controls__row">
-          <button type="button" className="controls__btn controls__btn--ghost" onClick={onCancel}>
+          <Button variant="ghost" type="button" className="controls__btn" onClick={onCancel}>
             {t('取消')}
-          </button>
-          <button
+          </Button>
+          <Button variant="default"
             type="button"
-            className="controls__btn controls__btn--primary"
+            className="controls__btn"
             disabled={busy || !imageReady}
             onClick={apply}
           >
             {busy ? t('正在裁剪…') : (applyLabel ?? t('应用裁剪'))}
-          </button>
+          </Button>
         </div>
         {error && <p role="alert">{t(error)}</p>}
       </div>

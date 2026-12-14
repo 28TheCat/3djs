@@ -4,6 +4,7 @@ import { COMMON_CARD, ULTRARARE_CARD, type CardAssets } from './cardAssets';
 export type PresetId = 'normal' | 'holo' | 'maskedHolo' | 'ultimate' | 'starlight' | 'gilded' | 'tide';
 
 export type PresetUniforms = {
+  coating?: import('../shaders/surfaceFinish').Coating;
   /** Shader branch: 0=Normal, 1=Holo Foil (full), 2=Masked Holo, 3=Ultimate, 4–6=procedural finishes. */
   mode: number;
   /** Overall foil intensity (0..~1.4). */

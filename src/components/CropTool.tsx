@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { useObjectUrl } from '../hooks/useObjectUrl';
 import { downloadPng } from '../utils/download';
@@ -38,7 +40,7 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
       <header>
         <Crop size={19} />
         <strong>{t('图片裁剪')}</strong>
-        <input
+        <Input
           hidden
           type="file"
           accept="image/*"
@@ -48,10 +50,10 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
             event.target.value = '';
           }}
         />
-        {source && <button onClick={() => picker.current?.click()}>{t('更换图片')}</button>}
-        <button title={t('关闭裁剪工具')} onClick={onClose}>
+        {source && <Button onClick={() => picker.current?.click()}>{t('更换图片')}</Button>}
+        <Button size="icon" title={t('关闭裁剪工具')} onClick={onClose}>
           <X size={18} />
-        </button>
+        </Button>
       </header>
       {source ? (
         <ImageCropper
@@ -62,11 +64,11 @@ export default function CropTool({ onClose }: { onClose: () => void }) {
           onCancel={onClose}
         />
       ) : (
-        <button className="crop-drop" onClick={() => picker.current?.click()}>
+        <Button className="crop-drop" onClick={() => picker.current?.click()}>
           <ImagePlus size={40} />
           <strong>{t('选择图片')}</strong>
           <span>{t('拖入图片，或直接粘贴')}</span>
-        </button>
+        </Button>
       )}
     </DialogContent>
     </Dialog>

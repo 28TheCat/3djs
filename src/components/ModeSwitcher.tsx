@@ -1,8 +1,11 @@
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { useEffect, useRef } from 'react';
 import { LightingPicker } from './Lighting';
+import { DisplayMotionControls } from './DisplayMotion';
 import { Layers, ChevronRight, Image, Disc3, Images, Mountain, Globe, Settings, GalleryHorizontalEnd } from 'lucide-react';
 import { useLocale } from '../i18n';
-import * as Popover from '@radix-ui/react-popover';
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { TabsList, TabsTrigger } from './ui/tabs';
 import { Switch } from './ui/switch';
 import { Crop } from 'lucide-react';
@@ -51,7 +54,7 @@ export default function ModeSwitcher({ onMaterial, mode, grid, onGridChange, onC
         <GalleryHorizontalEnd />
         Card Studio
       </strong>
-      <button
+      <Button variant="ghost"
         type="button"
         className="mode-switcher__btn locale-toggle"
         lang={locale === 'en' ? 'zh-CN' : 'en'}
@@ -59,30 +62,28 @@ export default function ModeSwitcher({ onMaterial, mode, grid, onGridChange, onC
       >
         <Globe />
         {locale === 'en' ? '中文' : 'English'}
-      </button>
-      <button className="crop-launch" type="button" title={t('图片裁剪')} onClick={onCrop}
+      </Button>
+      <Button variant="ghost" size="icon" className="crop-launch" type="button" title={t('图片裁剪')} onClick={onCrop}
         onMouseEnter={() => intent('crop')} onMouseLeave={cancel} onFocus={() => intent('crop')} onBlur={cancel}>
         <Crop />
-      </button>
-      <Popover.Root>
-        <Popover.Trigger className="studio-settings" title={t('显示设置')}><Settings /></Popover.Trigger>
-        <Popover.Portal>
-          <Popover.Content align="end" sideOffset={5} collisionPadding={8} aria-label={t('显示设置')}
-            className="z-50 grid w-72 max-w-[calc(100vw-16px)] gap-3 rounded border border-solid border-studio-line bg-studio-panel p-3 text-xs text-studio-text shadow-lg">
-            <label className="flex cursor-pointer items-center justify-between gap-4">
-              {t('显示点阵')}<Switch checked={grid} onCheckedChange={onGridChange} />
-            </label>
-            <LightingPicker />
-            {onMaterial && (
-              <Popover.Close className="flex min-h-9 items-center gap-2 rounded hover:text-studio-accent" onClick={onMaterial}>
-                <Layers size={16} aria-hidden />
-                {t(mode === 'spire' ? '表面工艺' : '材质')}
-                <ChevronRight size={16} className="ml-auto" aria-hidden />
-              </Popover.Close>
-            )}
-          </Popover.Content>
-        </Popover.Portal>
-      </Popover.Root>
+      </Button>
+      <Popover>
+        <PopoverTrigger className="studio-settings" title={t('显示设置')}><Settings /></PopoverTrigger>
+        <PopoverContent align="end" aria-label={t('显示设置')} className="max-h-[var(--radix-popover-content-available-height)] box-border overflow-y-auto overscroll-contain">
+          <Label className="flex cursor-pointer items-center justify-between gap-4">
+            {t('显示点阵')}<Switch checked={grid} onCheckedChange={onGridChange} />
+          </Label>
+          <LightingPicker />
+          <DisplayMotionControls />
+          {onMaterial && (
+            <PopoverClose className="flex min-h-9 items-center gap-2 rounded hover:text-studio-accent" onClick={onMaterial}>
+              <Layers size={16} aria-hidden />
+              {t('材质')}
+              <ChevronRight size={16} className="ml-auto" aria-hidden />
+            </PopoverClose>
+          )}
+        </PopoverContent>
+      </Popover>
       <TabsList ref={tabs} className="mode-tabs flex border-0" aria-label={t('展示模式')}>
         {MODES.map((option) => {
           const Icon = icons[option.id];

@@ -1,3 +1,4 @@
+import type { MotionSettings } from '../components/DisplayMotion';
 import type { Object3D } from 'three';
 
 // Exact damped spring step, retaining velocity when the pointer changes direction.
@@ -22,42 +23,68 @@ export class Spring {
   }
 }
 
-// The lift starts before the turn and settles after it. Phase can run backwards.
-function pose(card: Object3D, height: number, phase: number, pitch: number,
-  yaw: number, hover: number, float: number) {
-  const lift = Math.sin(phase * Math.PI) ** 2;
-  const turn = Math.min(1, Math.max(0, (phase - .08) / .84));
-  const angle = Math.PI * turn * turn * (3 - 2 * turn);
-  const follow = 1 - lift;
-  card.rotation.set(pitch * follow - .065 * lift, angle + yaw * follow, -.025 * lift);
-  card.position.y = height * (float * follow + .014 * hover + .03 * lift);
-  card.position.z = height * (.045 * hover + .08 * lift);
-}
+const circle = 2 * Math.PI;
 
+// One pose for both WebGL objects and the CSS board. Distances are fractions of height.
 export class CardMotion {
   private pitch = new Spring();
   private yaw = new Spring();
   private hover = new Spring();
   private float = new Spring();
   private phase: number;
+  private clock = 0;
+  private spin = 0;
+  x = 0;
+  y = 0;
+  z = 0;
+  rise = 0;
+  depth = 0;
 
   constructor(flipped: boolean) {
     this.phase = Number(flipped);
   }
 
-  update(card: Object3D, height: number, dt: number, time: number, flipped: boolean,
-    active: boolean, x: number, y: number, idle: boolean, mouse: boolean) {
-    dt = Math.min(dt, .1);
-    this.phase = Math.max(0, Math.min(1, this.phase + (flipped ? dt : -dt) / .64));
-    const drift = idle && !active;
-    const pitch = active ? x : drift ? .023 * Math.sin(time * .79) + .009 * Math.sin(time * 1.33) : 0;
-    const yaw = active ? y : drift ? .04 * Math.sin(time * .6 + .7) + .014 * Math.sin(time * 1.07) : 0;
-    const decay = active ? 32 : 13;
-    const frequency = active ? 19 : 12;
-    pose(card, height, this.phase,
-      active && mouse ? this.pitch.followMouse(pitch, dt) : this.pitch.step(pitch, dt, decay, frequency),
-      active && mouse ? this.yaw.followMouse(yaw, dt) : this.yaw.step(yaw, dt, decay, frequency),
-      this.hover.step(Number(active), dt, 17, 11),
-      this.float.step(drift ? .009 * Math.sin(time * 1.21) : 0, dt, 10, 5));
+  step(dt: number, flipped: boolean, active: boolean, x: number, y: number, mouse: boolean,
+    settings: MotionSettings, time?: number) {
+    dt = Math.min(dt, .05);
+    const { speed, amount } = settings;
+    active = active && (!mouse || settings.follow);
+    const elapsed = dt * speed;
+    this.clock += elapsed;
+    const t = time ?? this.clock;
+    const drift = settings.float && !active;
+    const rotating = settings.spin && !active;
+    if (rotating) {
+      this.spin = (this.spin + elapsed * circle / 8) % circle;
+    } else {
+      // Return by the shortest arc when grabbing the rotating preview.
+      if (this.spin > Math.PI) this.spin -= circle;
+      this.spin *= Math.exp(-10 * dt);
+      if (Math.abs(this.spin) < .0001) this.spin = 0;
+    }
+    this.phase = settings.flip ? Math.max(0, Math.min(1, this.phase + (flipped ? elapsed : -elapsed) / .64)) : Number(flipped);
+    const pitch = amount * (active ? x : drift ? .023 * Math.sin(t * .79) + .009 * Math.sin(t * 1.33) : 0);
+    const yaw = amount * (active ? y : drift ? .04 * Math.sin(t * .6 + .7) + .014 * Math.sin(t * 1.07) : 0);
+    const follow = (axis: Spring, value: number) => active && mouse ? axis.followMouse(value, dt)
+      : axis.step(value, dt, active ? 32 : 13, active ? 19 : 12);
+    const hover = this.hover.step(Number(active), dt, 17, 11);
+    const bob = this.float.step(drift ? amount * .009 * Math.sin(t * 1.21) : 0, dt, 10, 5);
+    const lift = Math.sin(this.phase * Math.PI) ** 2;
+    const turn = Math.min(1, Math.max(0, (this.phase - .08) / .84));
+    this.x = follow(this.pitch, pitch) * (1 - lift) - .065 * lift;
+    this.y = this.spin + Math.PI * turn * turn * (3 - 2 * turn) + follow(this.yaw, yaw) * (1 - lift);
+    this.z = -.025 * lift;
+    this.rise = bob * (1 - lift) + .014 * hover + .03 * lift;
+    this.depth = .045 * hover + .08 * lift;
+    return rotating || drift || this.spin !== 0 || this.phase !== Number(flipped)
+      || Math.abs(this.pitch.value - pitch) + Math.abs(this.yaw.value - yaw)
+        + Math.abs(this.pitch.velocity) + Math.abs(this.yaw.velocity) + Math.abs(hover - Number(active))
+        + Math.abs(bob) + Math.abs(this.float.velocity) + Math.abs(this.hover.velocity) > .0001;
+  }
+
+  apply(card: Object3D, height: number) {
+    card.rotation.set(this.x, this.y, this.z);
+    card.position.y = height * this.rise;
+    card.position.z = height * this.depth;
   }
 }

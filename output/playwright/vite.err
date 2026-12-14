@@ -1,0 +1,273 @@
+15:58:02 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:01:21 [vite] (client) [Unhandled error] ReferenceError: apply is not defined
+ > CardView ../../../../3djs/src/components/CardView.tsx?t=1797148880745:470:6
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5873:628
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+ > performWorkOnRoot ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:7747:27
+
+16:01:21 [vite] (client) [console.warn] An error occurred in the <CardView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:02:45 [vite] (client) [Unhandled error] ReferenceError: apply is not defined
+ > CardView ../../../../3djs/src/components/CardView.tsx?t=1797148880745:470:6
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5873:628
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+ > performWorkOnRoot ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:7747:27
+
+16:02:45 [vite] (client) [console.warn] An error occurred in the <CardView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:03:07 [vite] (client) [console.error] [vite] Failed to reload /src/workbench/Preview.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+16:03:08 [vite] (client) [Unhandled error] ReferenceError: apply is not defined
+ > CardView ../../../../3djs/src/components/CardView.tsx?t=1797148880745:470:6
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5873:628
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+ > performWorkOnRoot ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:7747:27
+
+16:03:08 [vite] (client) [console.warn] An error occurred in the <CardView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:03:20 [vite] (client) [Unhandled error] ReferenceError: apply is not defined
+ > CardView ../../../../3djs/src/components/CardView.tsx?t=1797148880745:470:6
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5873:628
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+ > performWorkOnRoot ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:7747:27
+
+16:03:20 [vite] (client) [console.warn] An error occurred in the <CardView> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:03:30 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:03:32 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:04:24 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:04:33 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:04:34 [vite] (client) [console.warn] THREE.WebGLProgram: Program Info Log: (210,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+16:04:35 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:04:42 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:04:59 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:05:59 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149010267:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:05:59 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:06:07 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:06:17 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:06:46 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:09:59 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx?t=1797149158617:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149167662:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:09:59 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:09:59 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx?t=1797149158617:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149167662:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:09:59 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:09:59 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx?t=1797149158617:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149167662:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:09:59 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:09:59 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx?t=1797149158617:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149167662:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:09:59 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:10:13 [vite] (client) [Unhandled error] Error: Missing LocaleProvider
+ > useLocale ../../../../3djs/src/i18n.tsx?t=1797149158617:50:22
+ > App ../../../../3djs/src/App.tsx?t=1797149167662:134:21
+ > Object.react_stack_bottom_frame ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:12621:12
+ > renderWithHooks ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:3966:19
+ > updateFunctionComponent ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5322:16
+ > beginWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:5893:20
+ > runWithFiberInDEV ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:604:66
+ > performUnitOfWork ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8182:92
+ > workLoopSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8078:37
+ > renderRootSync ../../../../3djs/node_modules/.vite/deps/react-dom_client.js?v=5dc5ee10:8062:6
+
+16:10:13 [vite] (client) [console.warn] An error occurred in the <App> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+16:10:29 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:10:30 [vite] (client) [console.warn] THREE.WebGLProgram: Program Info Log: (210,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+16:11:09 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:11:10 [vite] (client) [console.warn] THREE.WebGLProgram: Program Info Log: (210,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+16:11:35 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:13:05 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:14:52 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:15:29 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:15:52 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:16:13 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:16:14 [vite] (client) [console.error] THREE.THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: ShaderMaterial
+
+Program Info Log: Fragment shader is not compiled.
+
+FRAGMENT
+
+ERROR: 0:209: 'flat' : syntax error
+
+  204:   varying vec3 eyeNormal;
+  205:   varying vec3 eyePosition;
+  206:   uniform sampler2D artwork;
+  207:   uniform vec4 crop;
+  208:   uniform bool reverse;
+> 209:   uniform bool flat;
+  210:   uniform vec3 keyDirection;
+  211:   uniform vec3 keyColor;
+  212:   uniform vec3 boardNormal;
+  213:   void main(){
+  214:     vec2 uv = filmUv * crop.xy + crop.zw;
+  215:     vec3 normal = flat ? boardNormal : normalize(eyeNormal);
+16:16:14 [vite] (client) [console.error] THREE.THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: ShaderMaterial
+
+Program Info Log: Fragment shader is not compiled.
+
+FRAGMENT
+
+ERROR: 0:209: 'flat' : syntax error
+
+  204:   varying vec3 eyeNormal;
+  205:   varying vec3 eyePosition;
+  206:   uniform sampler2D artwork;
+  207:   uniform vec4 crop;
+  208:   uniform bool reverse;
+> 209:   uniform bool flat;
+  210:   uniform vec3 keyDirection;
+  211:   uniform vec3 keyColor;
+  212:   uniform vec3 boardNormal;
+  213:   void main(){
+  214:     vec2 uv = filmUv * crop.xy + crop.zw;
+  215:     vec3 normal = flat ? boardNormal : normalize(eyeNormal);
+16:16:26 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:16:29 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:16:57 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:16:59 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:17:10 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:17:22 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:17:34 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:17:55 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:18:34 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:18:36 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:18:47 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:19:34 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:19:59 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:20:02 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:20:37 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+16:20:49 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+17:01:22 [vite] (client) [console.warn] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+17:01:24 [vite] (client) [console.warn] THREE.WebGLProgram: Program Info Log: (210,91-147): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(209,41-69): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision
+(210,92-120): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision

@@ -1,0 +1,1 @@
+async page=>{const b=name=>page.getByRole("button",{name,exact:true});page.setDefaultTimeout(4000);await page.goto("http://127.0.0.1:5389/3djs/?view=badge");await b("翻看背面").first().click();await b("显示设置").click();await b("材质").click();await b("背面").waitFor();return [await b("背面").getAttribute("aria-pressed"),await b('烫金').getAttribute('aria-pressed')]}

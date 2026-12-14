@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { createContext, useContext, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { BufferGeometry, Mesh, ShaderMaterial } from 'three';
 import { Download } from 'lucide-react';
@@ -35,15 +36,16 @@ export function GifProvider({ children }: { children: ReactNode }) {
   </GifMesh.Provider>;
 }
 
-export function GifButton({ className = 'controls__btn controls__btn--ghost', disabled = false, onPrepare }: {
+export function GifButton({ className = 'controls__btn', variant = 'ghost', disabled = false, onPrepare }: {
   className?: string;
+  variant?: 'default' | 'ghost';
   disabled?: boolean;
   onPrepare?: () => void;
 }) {
   const { t } = useLocale();
   const action = useContext(GifAction);
   if (!action) return null;
-  return <button type="button" className={className} onClick={() => {
+  return <Button variant={variant} type="button" className={className} onClick={() => {
     onPrepare?.();
     action.download();
   }}
@@ -51,5 +53,5 @@ export function GifButton({ className = 'controls__btn controls__btn--ghost', di
     <Download />
     {action.progress !== null ? `GIF ${action.progress}%`
       : action.failed ? t('重试导出 GIF') : t('导出 3D GIF')}
-  </button>;
+  </Button>;
 }

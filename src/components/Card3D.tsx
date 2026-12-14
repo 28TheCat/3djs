@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -10,8 +10,10 @@ import type { IntensitySettings } from './ControlsPanel';
 import { CARD_DEPTH, type CardSize } from '../data/cardSize';
 
 import { CardMotion } from '../utils/cardMotion';
+import { useDisplayMotion } from './DisplayMotion';
 
 type Card3DProps = {
+  onReady?: () => void;
   flipped: boolean;
   onRequestFlip: () => void;
   drag: DragRotationHandle;
@@ -26,6 +28,7 @@ type Card3DProps = {
 };
 
 export default function Card3D({
+  onReady,
   flipped,
   onRequestFlip,
   drag,
@@ -40,6 +43,9 @@ export default function Card3D({
 }: Card3DProps) {
   const groupRef = useRef<THREE.Group>(null);
   const [motion] = useState(() => new CardMotion(flipped));
+  const settings = useDisplayMotion();
+  const playback = wallpaperIdleMotion === undefined ? settings :
+    { ...settings, float: wallpaperIdleMotion, spin: false, speed: 1, amount: 1 };
   const [bounds] = useState(() => ({
     clip: new THREE.Matrix4(),
     frustum: new THREE.Frustum(),
@@ -50,10 +56,16 @@ export default function Card3D({
     point: new THREE.Vector3(),
   }));
 
+  const maskUrl = preset.uniforms.coating?.mask ?? COMMON_CARD.foilMask;
   const [back, foilMask, loadedFront] = useTexture(
-    typeof frontUrl === 'string' ? [backUrl, COMMON_CARD.foilMask, frontUrl] : [backUrl, COMMON_CARD.foilMask],
+    typeof frontUrl === 'string' ? [backUrl, maskUrl, frontUrl] : [backUrl, maskUrl],
   );
   const front = typeof frontUrl === 'string' ? loadedFront : frontUrl;
+  useEffect(() => {
+    if (!onReady) return;
+    const frame = requestAnimationFrame(onReady);
+    return () => cancelAnimationFrame(frame);
+  }, [onReady, front, back]);
 
   useFrame((state, dt) => {
     const group = groupRef.current;
@@ -73,8 +85,8 @@ export default function Card3D({
         yaw = x * .39;
       }
     }
-    motion.update(group, cardSize.height, dt, state.clock.elapsedTime, flipped,
-      active, pitch, yaw, wallpaperIdleMotion !== false, drag.isHovering.current);
+    motion.step(dt, flipped, active, pitch, yaw, drag.isHovering.current, playback);
+    motion.apply(group, cardSize.height);
 
     // Test the rotated card against the canvas in local space. Only shrink
     // when a corner would cross an edge, keeping the pivot fixed.

@@ -1,3 +1,7 @@
+import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { ChevronDown } from 'lucide-react';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Slider as RangeSlider } from '@/components/ui/slider';
@@ -86,16 +90,17 @@ export default function ControlsPanel({
 
   return (
     <div className="controls card-controls studio-panel">
+      <MobilePanelHeading title={t('卡片编辑')} />
       <div className="card-edit-heading">
-        <button type="button" className="controls__btn controls__btn--ghost" onClick={onBack}>
+        <Button variant="ghost" type="button" className="controls__btn" onClick={onBack}>
           {t('← 返回展示')}
-        </button>
+        </Button>
         <h1>{t('卡片编辑')}</h1>
       </div>
       <div className="stage-controls" ref={toolsRef} />
-      <button type="button" className="controls__btn controls__btn--primary" onClick={onOpenLayers}>
+      <Button variant="default" type="button" className="controls__btn" onClick={onOpenLayers}>
         {t('多图层制卡')}
-      </button>
+      </Button>
       <div className="card-controls__toolbar">
         <LightingControls value={intensity} onChange={patch => onIntensityChange({ ...intensity, ...patch })} />
         <Collapsible defaultOpen>
@@ -107,7 +112,7 @@ export default function ControlsPanel({
         </Collapsible>
 
         <div className="controls__row">
-          <label className="controls__btn controls__btn--ghost card-controls__select">
+          <Label className="controls__btn controls__btn--ghost card-controls__select">
             <Select
               value={cardChoice}
               onValueChange={next => onCardChoiceChange(next)}
@@ -119,10 +124,10 @@ export default function ControlsPanel({
               <SelectItem value="rare">{t('稀有卡')}</SelectItem>
               {hasCustomCard && <SelectItem value="custom">{t('自定义卡面')}</SelectItem>}
             </Select>
-          </label>
-          <label className="controls__btn controls__btn--ghost card-controls__upload">
+          </Label>
+          <Label className="controls__btn controls__btn--ghost card-controls__upload">
             {t('上传正面')}
-            <input
+            <Input
               type="file"
               accept="image/*"
               aria-label={t('上传自定义卡面')}
@@ -132,14 +137,14 @@ export default function ControlsPanel({
                 event.currentTarget.value = '';
               }}
             />
-          </label>
+          </Label>
           {frontSource && (
-            <button type="button" className="controls__btn controls__btn--ghost"
-              onClick={() => onOpenCrop('front')}>{t('裁剪正面')}</button>
+            <Button variant="ghost" type="button" className="controls__btn"
+              onClick={() => onOpenCrop('front')}>{t('裁剪正面')}</Button>
           )}
-          <label className="controls__btn controls__btn--ghost card-controls__upload">
+          <Label className="controls__btn controls__btn--ghost card-controls__upload">
             {t('上传背面')}
-            <input
+            <Input
               type="file"
               accept="image/*"
               aria-label={t('上传自定义背面')}
@@ -149,15 +154,15 @@ export default function ControlsPanel({
                 event.currentTarget.value = '';
               }}
             />
-          </label>
+          </Label>
           {backSource && (
-            <button type="button" className="controls__btn controls__btn--ghost"
-              onClick={() => onOpenCrop('back')}>{t('裁剪背面')}</button>
+            <Button variant="ghost" type="button" className="controls__btn"
+              onClick={() => onOpenCrop('back')}>{t('裁剪背面')}</Button>
           )}
           {hasCustomBack && (
-            <button type="button" className="controls__btn controls__btn--ghost" onClick={onResetBack}>
+            <Button variant="ghost" type="button" className="controls__btn" onClick={onResetBack}>
               {t('恢复默认背面')}
-            </button>
+            </Button>
           )}
         </div>
         <div className="card-controls__size">
@@ -181,13 +186,13 @@ export default function ControlsPanel({
           />
         </div>
         <div className="controls__row">
-          <button
+          <Button variant="ghost"
             type="button"
-            className="controls__btn controls__btn--ghost"
+            className="controls__btn"
             onClick={onOpenExport}
           >
             {t('导出壁纸 →')}
-          </button>
+          </Button>
         </div>
         <div className="controls__row">
           <GifButton />
@@ -233,7 +238,7 @@ export function Slider({
   onChange,
 }: SliderProps) {
   return (
-    <label className={`slider${disabled ? ' slider--disabled' : ''}`}>
+    <Label className={`slider${disabled ? ' slider--disabled' : ''}`}>
       <span className="slider__label">
         <span>{label}</span>
         <span className="slider__value">{displayValue ?? value.toFixed(2)}</span>
@@ -246,7 +251,7 @@ export function Slider({
         disabled={disabled}
         onValueChange={next => onChange(next)}
       />
-    </label>
+    </Label>
   );
 }
 

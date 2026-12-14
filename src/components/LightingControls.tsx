@@ -1,4 +1,6 @@
-import * as ToggleGroup from '@radix-ui/react-toggle-group';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Slider as RangeSlider } from '@/components/ui/slider';
 import { rigs, useLighting } from './Lighting';
 import { lightSwatches, type Lighting } from '../data/lighting';
@@ -15,22 +17,22 @@ export default function LightingControls({ value, onChange }: {
     <section className="card-lighting" aria-label={t('环境打光')}>
       <div className="card-lighting__title">
         <strong>{t('环境打光')}</strong>
-        <button type="button" onClick={() => { select(0); onChange({ exposure: 0 }); }}>{t('重置打光')}</button>
+        <Button type="button" onClick={() => { select(0); onChange({ exposure: 0 }); }}>{t('重置打光')}</Button>
       </div>
-      <ToggleGroup.Root type="single" aria-label={t('环境打光')} value={String(rig.id)}
+      <ToggleGroup type="single" aria-label={t('环境打光')} value={String(rig.id)}
         onValueChange={id => { if (id) select(Number(id)); }} className="card-lighting__choices">
         {rigs.map(({ name: label, id: mode }) => (
-          <ToggleGroup.Item key={label} value={String(mode)}>
+          <ToggleGroupItem key={label} value={String(mode)}>
             <span style={{ background: lightSwatches[mode] }} />{t(label)}
-          </ToggleGroup.Item>
+          </ToggleGroupItem>
         ))}
-      </ToggleGroup.Root>
-      <label>
+      </ToggleGroup>
+      <Label>
         {t('曝光')}
         <RangeSlider aria-label={t('曝光')} min={-1} max={1} step={0.05} value={ev}
           onValueChange={next => onChange({ exposure: next })} />
         <output>{ev > 0 ? '+' : ''}{ev.toFixed(2)} EV</output>
-      </label>
+      </Label>
     </section>
   );
 }

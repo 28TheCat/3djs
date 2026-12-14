@@ -1,9 +1,11 @@
 import { createContext, useContext, useLayoutEffect, useRef } from 'react';
+import type { Coating } from '../shaders/surfaceFinish';
 import type { Project } from './project';
 
-export type Print = { project: Project; front: string; back: string };
+export type Print = { coating: Coating; project: Project; front: string; back: string };
 export type EditRequest = {
   materials?: boolean;
+  reverse?: boolean;
   front?: string;
   back?: string;
   aspect?: number;

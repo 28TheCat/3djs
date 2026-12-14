@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CanvasTexture, SRGBColorSpace } from 'three';
 import CardViewer from '../components/CardViewer';
@@ -27,6 +28,7 @@ export function Preview({ source, design }: { source: HTMLCanvasElement; design:
     <>
       <div className="card-render-surface" ref={hostRef}>
         <CardViewer
+          wallpaperIdleMotion={false}
           flipped={flipped}
           onRequestFlip={flip}
           drag={drag}
@@ -39,9 +41,9 @@ export function Preview({ source, design }: { source: HTMLCanvasElement; design:
           exterior={false}
         />
       </div>
-      <button className="ds-flip" onClick={flip}>
+      <Button className="ds-flip" onClick={flip}>
         {t(flipped ? '显示正面' : '翻转卡片')}
-      </button>
+      </Button>
     </>
   );
 }
