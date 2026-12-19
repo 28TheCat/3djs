@@ -34,8 +34,8 @@ function wallpaperBundle(): Plugin {
 }
 
 export default defineConfig({
-  // Served from https://28thecat.github.io/3djs/ on GitHub Pages.
-  base: '/3djs/',
+  // Served from https://28thecat.github.io/card-studio/ on GitHub Pages.
+  base: '/card-studio/',
   define: { __SPIRE_LAYERS__: JSON.stringify(spireFiles.filter(path => !path.includes('/artworks/'))) },
   plugins: [react(), tailwindcss(), spireDecks(), wallpaperBundle()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
