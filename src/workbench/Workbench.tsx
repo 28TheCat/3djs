@@ -1,4 +1,7 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import { createPortal } from 'react-dom';
+import { useImperativeHandle, type Ref } from 'react';
+import type { Print } from './edit';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -50,7 +53,12 @@ import type { EditRequest } from './edit';
 import './workbench.css';
 
 const icons = [LayoutGrid, Layers, Box, Sparkles, Download];
-type Props = { mode: AppMode; request: EditRequest; close: () => void };
+type Props = { mode: AppMode; request: EditRequest; close: () => void;
+  materialJump?: number;
+  stage?: HTMLElement;
+  onReady?: (ready: boolean) => void;
+  snapshot?: Ref<() => Print | undefined>;
+};
 
 function Tile({ mode, index }: { mode: AppMode; index: number }) {
   const p = useMemo(() => createProject(mode, index), [mode, index]);
@@ -72,10 +80,13 @@ function Tile({ mode, index }: { mode: AppMode; index: number }) {
   return <canvas ref={ref} />;
 }
 
-export default function Workbench({ mode, request, close }: Props) {
+export default function Workbench({ mode, request, close, stage, snapshot, onReady, materialJump }: Props) {
   const { t } = useLocale();
   const { state, status, change, undo, end } = useProject(mode, request);
   const [step, setStep] = useState(request.materials ? 3 : 1);
+  useEffect(() => {
+    if (materialJump) setStep(3);
+  }, [materialJump]);
 
   const [side, setSide] = useState<Side>(request.reverse ? 'back' : 'front');
   const [selected, select] = useState('');
@@ -101,6 +112,18 @@ export default function Workbench({ mode, request, close }: Props) {
       c.getContext('2d')!.drawImage(print, 0, 0);
     }
   }, [print]);
+  useEffect(() => {
+    onReady?.(!!project && ready && !busy);
+    return () => onReady?.(false);
+  }, [onReady, !!project, ready, busy]);
+  useImperativeHandle(snapshot, () => () => {
+    if (!project || !ready || busy) return;
+    try {
+      return renderPrint(project);
+    } catch {
+      setError('导出失败');
+    }
+  });
   if (!project || !state) return <div className="wb-wait">{t('加载中…')}</div>;
   const p = project;
   const f = p[side],
@@ -143,19 +166,10 @@ export default function Workbench({ mode, request, close }: Props) {
   }
   function fileButton(replace = false) {
     return (
-      <Label className="wb-upload controls__btn">
+      <MediaUpload className="wb-upload controls__btn" onFiles={files => void upload(files[0], replace)}>
         <ImagePlus />
         {t(replace ? '替换图片' : '上传素材')}
-        <Input
-          type="file"
-          accept="image/*"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            e.target.value = '';
-            if (file) void upload(file, replace);
-          }}
-        />
-      </Label>
+      </MediaUpload>
     );
   }
   function range(
@@ -215,10 +229,13 @@ export default function Workbench({ mode, request, close }: Props) {
       : l.kind === 'text'
         ? l.value
         : t({ image: '图片', star: '星形', panel: '色块', frame: '边框' }[l.kind]);
+  function renderPrint(project: Project): Print {
+    const url = (s: Side) => paint(project, project[s], round, images).toDataURL();
+    return { project, coating: makeCoating(project, round, images), front: url('front'), back: url('back') };
+  }
   function finish() {
     try {
-      const url = (s: Side) => paint(p, p[s], round, images).toDataURL();
-      request.apply({ project: p, coating: makeCoating(p, round, images), front: url('front'), back: url('back') });
+      request.apply(renderPrint(p));
       close();
     } catch {
       setError('导出失败');
@@ -233,9 +250,7 @@ export default function Workbench({ mode, request, close }: Props) {
       setError('导出失败');
     }
   }
-  return (
-    <div className="studio-layout" onPointerUp={end}>
-      <StudioStage title={products[mode]} sidebar={sidebar}>
+  const canvas = (
         <div className="wb-space" data-edit={step === 1}>
           <canvas
             ref={editor}
@@ -286,9 +301,9 @@ export default function Workbench({ mode, request, close }: Props) {
           />
           {!ready && <span className="wb-wait">{t(failed ? '图片读取失败' : '加载中…')}</span>}
         </div>
-      </StudioStage>
-      <aside className="studio-panel wb">
-        <MobilePanelHeading title={t('编辑')} />
+  );
+  const controls = (
+    <>
         <div className="wb-row">
           <Button className="controls__btn" disabled={busy} onClick={close}>
             {t('← 返回展示')}
@@ -298,7 +313,7 @@ export default function Workbench({ mode, request, close }: Props) {
             {t('完成编辑')}
           </Button>
         </div>
-        <div className="stage-controls" ref={setSidebar} />
+        {!stage && <StageControls toolsRef={setSidebar} />}
         <div className="wb-row">
           <Button size="icon" title={t('撤销')} disabled={!state.past.length || busy} onClick={() => undo()}>
             <Undo2 />
@@ -548,7 +563,21 @@ export default function Workbench({ mode, request, close }: Props) {
           )}
           {error && <span role="alert">{t(error)}</span>}
         </fieldset>
-      </aside>
+    </>
+  );
+  if (stage) return (
+    <div className="wb flex flex-col gap-2.5" onPointerUp={end}>
+      {createPortal(canvas, stage)}
+      {controls}
+    </div>
+  );
+  return (
+    <div className="studio-layout" onPointerUp={end}>
+      <StudioStage title={products[mode]} sidebar={sidebar}>{canvas}</StudioStage>
+      <StudioSidebar as="aside" title={t('编辑')} className="wb">
+        {controls}
+      </StudioSidebar>
     </div>
   );
 }
+import MediaUpload from '@/components/MediaUpload';

@@ -1,11 +1,16 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import MaterialAction, { getMaterialName } from './MaterialAction';
+import { useFlip } from '../hooks/useFlip';
+import StudioSection from './StudioSection';
+import MediaUpload from './MediaUpload';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
 import { Select, SelectItem } from '@/components/ui/select';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+
 import { preload } from 'react-dom';
 import { LightingPicker } from './Lighting';
 import type { StandStyle } from '../data/standStyles';
@@ -47,9 +52,8 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
   const editor = useSpireCardEditor();
   const hostRef = useRef<HTMLDivElement>(null);
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
-  const [flipped, setFlipped] = useState(false);
+  const { flipped, setFlipped, toggleFlip } = useFlip();
   const [stand, setStand] = useState<StandStyle>('shadow');
-  const toggleFlip = useCallback(() => setFlipped(value => !value), []);
   const drag = useDragRotation({ hostRef, mouseHover: true, onTouchTap: toggleFlip });
   const {
     face,
@@ -138,8 +142,7 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
           </section>
         </StudioStage>
 
-        <section className="studio-panel">
-          <MobilePanelHeading title={t('卡牌编辑')} desktop>
+        <StudioSidebar as="section" title={t('卡牌编辑')} headingActions={
             <Button
               className="reset-editor"
               disabled={exporting}
@@ -150,15 +153,15 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
               <RotateCcw />
               {t('重置')}
             </Button>
-          </MobilePanelHeading>
-          <Button variant="default" className="controls__btn" disabled={loadingArt||loadingLayers} onClick={() => openEditor()}>{t('编辑')}</Button>
+          }>
+          <EditorAction action="edit" onClick={() => openEditor()} busy={loadingArt||loadingLayers}>{t('编辑')}</EditorAction>
+          <MaterialAction name={design ? getMaterialName(design.project, flipped ? 'back' : 'front') : undefined}
+            onOpen={openEditor} disabled={loadingArt || loadingLayers} />
           {design&&<Button className="controls__btn" onClick={()=>setDesign(undefined)}>{t('返回原卡')}</Button>}
           <LightingPicker />
-          <div className="stage-controls" ref={setSidebar} />
+          <StageControls toolsRef={setSidebar} />
 
-          <Collapsible defaultOpen className="studio-section">
-            <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">{t('基础设置')}</CollapsibleTrigger>
-      <CollapsibleContent>
+          <StudioSection defaultOpen heading={t('基础设置')}>
             <fieldset className="spire-editor__fields">
               <Label>
                 {t('版本')}
@@ -263,7 +266,7 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
                 />
               </Label>
             </fieldset>
-          </CollapsibleContent></Collapsible>
+          </StudioSection>
           <SpireLibrary
             artworks={editor.artworks}
             key={card.edition + card.character}
@@ -302,9 +305,7 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
                 {t('Wiki 素材页 ↗')}
               </a></Button>
             </div>
-            <Collapsible key={String(!!(missingLocal.length || imageError))} defaultOpen={!!(missingLocal.length || imageError)}>
-              <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">{t('查看图层 / 导入 PNG')}</CollapsibleTrigger>
-      <CollapsibleContent>
+            <StudioSection key={String(!!(missingLocal.length || imageError))} defaultOpen={!!(missingLocal.length || imageError)} heading={t('查看图层 / 导入 PNG')}>
               {missingLocal.length > 0 && (
                 <p>{t('在线图层可预览。导出时，请打开下方链接保存原图，再一次选中对应的 PNG 导入。')}</p>
               )}
@@ -325,20 +326,10 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
                   </li>
                 ))}
               </ul>
-              <Label className="spire-editor__upload">
+              <MediaUpload className="spire-editor__upload" format="png" multiple onFiles={files => void uploadParts(files)}>
                 {t('选择 PNG 文件')}
-                <Input
-                  type="file"
-                  accept="image/png,.png"
-                  multiple
-                  onChange={(event) => {
-                    const files = Array.from(event.target.files ?? []);
-                    if (files.length) void uploadParts(files);
-                    event.target.value = '';
-                  }}
-                />
-              </Label>
-            </CollapsibleContent></Collapsible>
+              </MediaUpload>
+            </StudioSection>
           </fieldset>
 
           <footer className="spire-footer">
@@ -359,7 +350,7 @@ function SpireWorkspace({reset}:{reset:()=>void}) {
               </p>
             )}
           </footer>
-        </section>
+        </StudioSidebar>
       </div>
     </main>
   );

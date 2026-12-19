@@ -7,7 +7,7 @@ import { DEFAULT_CARD_BACK } from '../data/cardAssets';
 import { getCardSize } from '../data/cardSize';
 import { PRESETS } from '../data/cardPresets';
 import { useLocale } from '../i18n';
-import { W, H, type Design } from './design';
+import { type Design } from './design';
 
 export function Preview({ source, design }: { source: HTMLCanvasElement; design: Design }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export function Preview({ source, design }: { source: HTMLCanvasElement; design:
           intensity={{ foilScale: design.strength, speedScale: 1, exposure: design.exposure }}
           frontUrl={texture}
           backUrl={design.back ?? DEFAULT_CARD_BACK}
-          cardSize={getCardSize(W / H, 1)}
+          cardSize={getCardSize(source.width / source.height, 1)}
           cornerRadius={0.04}
           exterior={false}
         />

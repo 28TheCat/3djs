@@ -13,6 +13,11 @@ export type EditRequest = {
 };
 export const EditContext = createContext<(request: EditRequest) => void>(() => {});
 export const useEdit = () => useContext(EditContext);
+export const WorkbenchSessionContext = createContext<{
+  request?: EditRequest;
+  close: () => void;
+}>({ close: () => {} });
+export const useWorkbenchSession = () => useContext(WorkbenchSessionContext);
 
 export type MaterialAction = { open: () => void };
 export const MaterialContext = createContext<(action?: MaterialAction) => void>(() => {});

@@ -1,7 +1,7 @@
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { playSfx } from './audio/sfx';
 import { Activity, lazy, Suspense, useState } from 'react';
-import { EditContext, MaterialContext, type MaterialAction, type EditRequest } from './workbench/edit';
+import { EditContext, WorkbenchSessionContext, MaterialContext, type MaterialAction, type EditRequest } from './workbench/edit';
 import { PreviewSession } from './previewSession';
 import { preload } from 'react-dom';
 import { useLocale } from './i18n';
@@ -39,12 +39,15 @@ const editors = {
 
 function Product({ mode, visit }: { mode: AppMode; visit: number | null }) {
   const [request, edit] = useState<EditRequest>();
+  const close = () => edit(undefined);
   return (
     <EditContext value={edit}>
-      <Activity mode={request ? 'hidden' : 'visible'}>
-        <PreviewSession value={request ? null : visit}>{editors[mode]}</PreviewSession>
-      </Activity>
-      {request && <Workbench mode={mode} request={request} close={() => edit(undefined)} />}
+      <WorkbenchSessionContext value={{ request, close }}>
+        <Activity mode={request && mode !== 'card' ? 'hidden' : 'visible'}>
+          <PreviewSession value={request ? null : visit}>{editors[mode]}</PreviewSession>
+        </Activity>
+        {request && mode !== 'card' && <Workbench mode={mode} request={request} close={close} />}
+      </WorkbenchSessionContext>
     </EditContext>
   );
 }

@@ -98,15 +98,10 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
                 </CollapsibleTrigger>
       <CollapsibleContent>
                 <div className="card-template__layer-actions">
-                  <Label className="controls__btn controls__btn--ghost card-controls__upload">
+                  <MediaUpload className="controls__btn controls__btn--ghost card-controls__upload" format="transparent"
+                    onFiles={files => updateLayer(id, { ...layer, hidden: false, source: files[0] })}>
                     {t('上传')}{t(label)}
-                    <Input type="file" accept="image/png,image/webp" aria-label={t('上传') + t(label)}
-                      onChange={(event) => {
-                        const selected = event.currentTarget.files?.[0];
-                        if (selected) updateLayer(id, { ...layer, hidden: false, source: selected });
-                        event.currentTarget.value = '';
-                      }} />
-                  </Label>
+                  </MediaUpload>
                   <Button variant="ghost" type="button" className="controls__btn"
                     onClick={() => updateLayer(id, DEFAULT_LAYER)}>{t('恢复默认')}</Button>
                   <Button variant="ghost" type="button" className="controls__btn"
@@ -131,15 +126,10 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
           })}
         </div>
       ) : <>
-        <Label className="controls__btn controls__btn--ghost card-controls__upload">
+        <MediaUpload className="controls__btn controls__btn--ghost card-controls__upload" format="transparent"
+          onFiles={files => onChange({ ...settings, frame: files[0] })}>
           {frame ? t('更换卡框') : t('上传透明卡框')}
-          <Input type="file" accept="image/png,image/webp" aria-label={t('上传透明卡框')}
-            onChange={(event) => {
-              const file = event.currentTarget.files?.[0];
-              if (file) onChange({ ...settings, frame: file });
-              event.currentTarget.value = '';
-            }} />
-        </Label>
+        </MediaUpload>
         {frame && (
           <Button variant="ghost" type="button" className="controls__btn" onClick={() => onChange({ ...settings, frame: undefined })}>
             {t('使用默认卡框')}
@@ -159,3 +149,4 @@ export default function CardTemplateControls({ applied, settings, onChange, onAp
     </form>
   );
 }
+import MediaUpload from './MediaUpload';

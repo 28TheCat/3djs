@@ -1,6 +1,7 @@
+import StudioSection from './StudioSection';
+import MediaUpload from './MediaUpload';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Check, Search, SlidersHorizontal, Upload } from 'lucide-react';
@@ -53,24 +54,11 @@ export default function SpireLibrary({
   );
 
   return (
-    <Collapsible defaultOpen className="studio-section">
-      <CollapsibleTrigger className="section-trigger flex w-full cursor-pointer items-center justify-start border-none bg-transparent px-0 text-left text-studio-text">
-        {t('插画素材')} <span title={group}>{matches.length}</span>
-      </CollapsibleTrigger>
-      <CollapsibleContent>
-      <Label className="badge-upload library-upload">
+    <StudioSection defaultOpen heading={<>{t('插画素材')} <span title={group}>{matches.length}</span></>}>
+      <MediaUpload className="badge-upload library-upload" onFiles={files => upload(files[0])}>
         <Upload />
         {t('上传')}
-        <Input
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) upload(file);
-            event.target.value = '';
-          }}
-        />
-      </Label>
+      </MediaUpload>
       <Collapsible open={filters} onOpenChange={setFilters} asChild>
       <fieldset className="spire-editor__fields" onChange={() => setLimit(24)}>
         <CollapsibleContent className="contents">
@@ -145,6 +133,6 @@ export default function SpireLibrary({
         </small>
       </fieldset>
       </Collapsible>
-    </CollapsibleContent></Collapsible>
+    </StudioSection>
   );
 }

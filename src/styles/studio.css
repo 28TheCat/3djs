@@ -496,3 +496,5 @@
   .studio-section + .studio-section, .spire-editor .studio-panel .spire-editor__assets { padding-top: 9px; }
   .preview-caption { top: 12px; left: 14px; font-size: 12px; }
 }
+
+.scene-host .wb-space canvas.wb-flat { height: auto; }

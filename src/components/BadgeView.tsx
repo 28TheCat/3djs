@@ -1,12 +1,13 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import { useFlip } from '../hooks/useFlip';
+import { Slider as StudioSlider } from './StudioSlider';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { finishes } from '../shaders/surfaceFinish';
+import MaterialAction, { getMaterialName } from './MaterialAction';
 import { PrintedSurface } from './PrintedSurface';
 import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
 import { Select, SelectItem } from '@/components/ui/select';
-import { Slider as RangeSlider } from '@/components/ui/slider';
 import { CropGuide, useCropGuide } from './CropGuide';
 import { loadImage } from '../utils/imageIO';
 import { useDisplayMotion } from './DisplayMotion';
@@ -22,7 +23,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as T from 'three';
 import { foilVertex, foilFragment, stampFragment, auroraFragment } from '../shaders/badgeFoil';
-import SurfaceFinishControls from './SurfaceFinishControls';
+import SurfaceFinishControls, { badgeFinishNames } from './SurfaceFinishControls';
 
 type Foil = 'aurora' | 'stars' | 'glitter' | 'stamp' | 'none';
 
@@ -199,7 +200,8 @@ export default function BadgeView() {
   const [loadingArt, setLoadingArt] = useState(true);
   const [error,setError] = useState('');
   const [foil, setFoil] = useState<Foil>(new URLSearchParams(location.search).get('finish') === 'stamp' ? 'stamp' : 'aurora');
-  const [matte,setMatte] = useState(false), [back,setBack] = useState(false);
+  const [matte,setMatte] = useState(false);
+  const { flipped: back, setFlipped: setBack, toggleFlip } = useFlip();
   const [finishStrength,setFinishStrength] = useState(1);
   const [zoom,setZoom] = useState(1), [offset,setOffset] = useState([.5,.5]);
   const guide = useCropGuide();
@@ -252,7 +254,6 @@ export default function BadgeView() {
     });
     return () => { active = false; };
   }, [artFile, defaultArt]);
-  const toggleFlip = () => setBack(value => !value);
 
   const openEditor = (materials = false)=>edit({materials, reverse: materials && back, front:art?.src,apply:result=>{
       setDesign(result);setArtFile(result.front);setFoil('none');setMatte(result.project.front.finish===0);
@@ -289,22 +290,20 @@ export default function BadgeView() {
     {art && guide.visible && <CropGuide image={art} circle
       settings={{ aspect: 1, zoom, x: offset[0] * 100, y: offset[1] * 100 }} />}
   </div>
-      </StudioStage><section className="badge-panel studio-panel">
-        <MobilePanelHeading title={t('吧唧工坊')} /><h1>{t('吧唧工坊')}</h1><p>{t('圆形马口铁徽章')}</p>
-    <div className="stage-controls" ref={setSidebar} />
-          <Button variant="default" className="controls__btn" onClick={() => openEditor()}>{t('编辑')}</Button>
+      </StudioStage>
+    <StudioSidebar as="section" title={t('吧唧工坊')} className="badge-panel">
+      <h1>{t('吧唧工坊')}</h1><p>{t('圆形马口铁徽章')}</p>
+    <StageControls toolsRef={setSidebar} />
+          <EditorAction action="edit" onClick={() => openEditor()}>{t('编辑')}</EditorAction>
           <LightingPicker />
-    <Label className="badge-upload"><Upload />{t('更换图案')}<Input type="file" accept="image/*" onChange={e=>{const f=e.target.files?.[0]; if(f){setDesign(undefined);setArtFile(f);} e.target.value='';}}/></Label>
+    <MediaUpload className="badge-upload" onFiles={files => { setDesign(undefined); setArtFile(files[0]); }}><Upload />{t('更换图案')}</MediaUpload>
     {art && error && <span role="alert">{t(error)}</span>}
-    {design ? <Button className="controls__btn" onClick={()=>openEditor(true)}>{t('材质')} · {t(finishes[design.project[back ? 'back' : 'front'].finish])}</Button> : <>
+    <MaterialAction name={design ? getMaterialName(design.project, back ? 'back' : 'front') : badgeFinishNames[foil]} onOpen={openEditor} />
+    {!design && <>
     <Label>{t('底材覆膜')}<Select disabled={isStamp} value={matte || isStamp?'matte':'gloss'} onValueChange={next =>setMatte(next==='matte')}><SelectItem value="gloss">{t('亮膜')}</SelectItem><SelectItem value="matte">{t('哑膜')}</SelectItem></Select></Label>
     <SurfaceFinishControls kind="badge" finish={foil} onFinishChange={value => setFoil(value as Foil)} strength={finishStrength} onStrengthChange={setFinishStrength} />
     {isStamp && <div className="badge-mask">
-      <Label className="badge-upload">{mask ? t('更换烫箔蒙版') : t('上传烫箔蒙版')}<Input type="file" accept="image/*" onChange={e => {
-        const file = e.target.files?.[0];
-        if (file) setMaskFile(file);
-        e.target.value = '';
-      }}/></Label>
+      <MediaUpload className="badge-upload" onFiles={files => setMaskFile(files[0])}>{mask ? t('更换烫箔蒙版') : t('上传烫箔蒙版')}</MediaUpload>
       <p>{t('默认双线边框。上传与底图对齐的蒙版，白色烫箔，黑色或透明处保留哑面。')}</p>
       {maskError && <span role="alert">{t(maskError)}</span>}
       {maskFile && <Button onClick={() => setMaskFile(null)}>{t('恢复双线边框')}</Button>}
@@ -312,13 +311,14 @@ export default function BadgeView() {
     </>}
     <div className="badge-placement" {...guide.controls}>
     <h2>{t('图案调整')}</h2>
-    <Label>{t('图案缩放')}<RangeSlider aria-label={t('图案缩放')} min={1} max={3} step={.01} value={zoom} onValueChange={next =>setZoom(next)}/></Label>
-    {[t('水平位置'),t('垂直位置')].map((s,i)=><Label key={s}>{s}<RangeSlider aria-label={s} min={0} max={1} step={.01} value={offset[i]} onValueChange={next =>setOffset(offset.map((n,j)=>j===i?next:n))}/></Label>)}
+    <StudioSlider label={t('图案缩放')}  min={1} max={3} step={.01} value={zoom} onChange={next =>setZoom(next)} />
+    {[t('水平位置'),t('垂直位置')].map((s,i)=><StudioSlider key={s} label={s} min={0} max={1} step={.01} value={offset[i]} displayValue={Math.round(offset[i]*100)+"%"} onChange={next =>setOffset(offset.map((n,j)=>j===i?next:n))} />)}
     </div>
-    <Button variant="default" onClick={toggleFlip}>{back?t('查看正面'):t('翻看背面')}</Button></section></main>;
+    <Button variant="default" onClick={toggleFlip}>{back?t('查看正面'):t('翻看背面')}</Button></StudioSidebar></main>;
 }
 
 
 
 
 
+import MediaUpload from './MediaUpload';

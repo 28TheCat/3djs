@@ -185,8 +185,7 @@
 }
 .ds-board {
   position: relative;
-  width: min(86cqw, 60cqh);
-  aspect-ratio: 5/7;
+
   touch-action: none;
   cursor: move;
   user-select: none;
@@ -195,7 +194,9 @@
   display: block;
   width: 100%;
   height: 100%;
-  box-shadow: 0 14px 44px #0009;
+  filter: drop-shadow(0 14px 22px #0009);
+}
+.ds-board[data-fixed="true"] canvas {
   border-radius: 3.6% / 2.57%;
 }
 .ds-selection {
@@ -428,3 +429,7 @@
 .ds-crop-box i { position: absolute; width: 16px; height: 16px; background: white; border: 1px solid #333; border-radius: 4px; transform: translate(-50%,-50%); }
 .ds-crop footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ds-crop output { margin-right: auto; font-variant-numeric: tabular-nums; }
+
+.ds .ds-upload { position: relative; }
+.ds .ds-upload input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ds .ds-upload:focus-within { outline: 2px solid var(--studio-accent); }

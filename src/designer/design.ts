@@ -119,7 +119,7 @@ function strikeDesign(): Design {
     return layer('text', { label, value, color, x: x(box.x), y: y(box.y), w: box.width * scale,
       h: size * scale * 1.4, size: Math.round(size * scale), bold: true, font: 'sans-serif' });
   }
-  return { background: '#211819', foil: 'normal', strength: 1, layers: [
+  return { background: 'transparent', foil: 'normal', strength: 1, layers: [
     part('底图', 'backgrounds/attack/ironclad/BgAttackRed.png', [106,47,299,419]),
     part('插画', 'artworks/normal/ironclad/Attack/Red-Strike-Art.png', undefined, false),
     part('外框', 'frames/attack/FrameAttackCommon.png', [125,108,262,185]),
@@ -220,18 +220,49 @@ function landscape(index: number) {
   }
   return canvas;
 }
+// Framed templates have a printed paper size. Image compositions use the
+// largest visible image, allowing locked trim to overhang the base.
+export function designBounds({ layers }: Design) {
+  const paper = { x: 0, y: 0, w: W, h: H, fixed: true };
+  if (layers.some(l => l.kind === 'frame')) return paper;
+  const pictures = layers.filter(l => l.kind === 'image' && !l.hidden && l.opacity > 0);
+  const area = (l: Layer) => l.w * l.h * l.scale ** 2;
+  if (!pictures.length) return { ...paper, fixed: false };
+  const base = pictures.reduce((a, b) => area(a) >= area(b) ? a : b);
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const l of pictures) {
+    if (l !== base && !l.locked) continue;
+    const angle = l.angle * Math.PI / 180;
+    const cos = Math.abs(Math.cos(angle)), sin = Math.abs(Math.sin(angle));
+    const dx = (l.w * cos + l.h * sin) * l.scale / 2;
+    const dy = (l.h * cos + l.w * sin) * l.scale / 2;
+    left = Math.min(left, l.x - dx);
+    top = Math.min(top, l.y - dy);
+    right = Math.max(right, l.x + dx);
+    bottom = Math.max(bottom, l.y + dy);
+  }
+  return { x: left, y: top, w: Math.ceil(right - left), h: Math.ceil(bottom - top), fixed: false };
+}
+
 const art = new Map<string, HTMLCanvasElement>();
 export function draw(canvas: HTMLCanvasElement, design: Design, images: Map<string, HTMLImageElement>) {
   const c = canvas.getContext('2d')!;
-  c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-  c.fillStyle = design.background;
-  c.fillRect(0, 0, W, H);
+  const { x, y, w, h, fixed } = designBounds(design);
+  c.resetTransform();
+  c.clearRect(0, 0, canvas.width, canvas.height);
+  c.scale(canvas.width / w, canvas.height / h);
+  c.translate(-x, -y);
+  if (fixed) {
+    c.fillStyle = design.background;
+    c.fillRect(x, y, w, h);
+  }
   for (const l of design.layers) drawLayer(c, l, images);
 }
 
 // The layer list shows the last painted layer first. Sample only on pointer down.
 export function pickLayer(design: Design, images: Map<string, HTMLImageElement>, x: number, y: number) {
-  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  const bounds = designBounds(design);
+  if (x < bounds.x || y < bounds.y || x >= bounds.x + bounds.w || y >= bounds.y + bounds.h) return;
   const pixel = document.createElement('canvas');
   pixel.width = pixel.height = 1;
   const c = pixel.getContext('2d', { willReadFrequently: true })!;
@@ -295,7 +326,8 @@ export function drawLayer(c: Context, l: Layer, images: Map<string, HTMLImageEle
 export function thumbnail(d: Design, images: Map<string, HTMLImageElement>) {
   const canvas = document.createElement('canvas');
   canvas.width = 150;
-  canvas.height = 210;
+  const { w, h } = designBounds(d);
+  canvas.height = Math.max(1, Math.round(canvas.width * h / w));
   draw(canvas, d, images);
   return canvas.toDataURL();
 }

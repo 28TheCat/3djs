@@ -1,4 +1,4 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -42,6 +42,7 @@ import { PRESETS } from '../data/cardPresets';
 import {
   W,
   H,
+  designBounds,
   draw,
   pickLayer,
   cropLayer,
@@ -61,7 +62,7 @@ const labels = { text: '文字', image: '插画', panel: '色块', frame: '卡�
 const symbols = { text: Type, image: Image, panel: Square, frame: LayoutTemplate, star: Star };
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(n, max));
 const percent = (n: number) => n * 100 + '%';
-type Gesture = { start: Design; target: Layer; mode: string; x: number; y: number };
+type Gesture = { start: Design; target: Layer; mode: string; x: number; y: number; rect: DOMRect };
 function numbered(d: Design): Design {
   return { ...d, layers: d.layers.map((l, i) => ({ ...l, number: l.number ?? i + 1 })) };
 }
@@ -96,6 +97,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
   const past = useRef<Design[]>([]),
     future = useRef<Design[]>([]);
   const gesture = useRef<Gesture | null>(null);
+  const bounds = designBounds(design);
   const group = useRef('');
   const index = design.layers.findIndex((l) => l.id === selected);
   const active = design.layers[index];
@@ -233,17 +235,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
   }
   function upload(label: string, mode: 'add' | 'replace' | 'back') {
     return (
-      <Label className="ds-upload">
-        <ImagePlus />
-        {t(label)}
-        <Input
-          hidden
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          onChange={async (e) => {
-            const file = e.target.files?.[0];
-            e.target.value = '';
-            if (!file) return;
+      <MediaUpload className="ds-upload" onFiles={async ([file]) => {
             setBusy(true);
             try {
               const url = await readDataUrl(file);
@@ -262,30 +254,35 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
             } finally {
               setBusy(false);
             }
-          }}
-        />
-      </Label>
+      }}>
+        <ImagePlus />
+        {t(label)}
+      </MediaUpload>
     );
   }
-  function point(e: PointerEvent) {
-    const rect = canvas.current!.getBoundingClientRect();
-    return { x: ((e.clientX - rect.left) * W) / rect.width, y: ((e.clientY - rect.top) * H) / rect.height };
+  function point(e: PointerEvent, rect: DOMRect, box: ReturnType<typeof designBounds>) {
+    return {
+      x: box.x + ((e.clientX - rect.left) * box.w) / rect.width,
+      y: box.y + ((e.clientY - rect.top) * box.h) / rect.height,
+    };
   }
   function begin(e: PointerEvent<HTMLDivElement>) {
     if (!ready || e.button !== 0 || gesture.current) return;
-    const { x, y } = point(e);
+    const rect = canvas.current!.getBoundingClientRect();
+    const { x, y } = point(e, rect, bounds);
     const mode = (e.target as HTMLElement).dataset.action || 'move';
     const target = mode === 'move' ? pickLayer(design, images.current, x, y) : active;
     select(target?.id);
     if (!target || target.locked) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    gesture.current = { start: design, target, mode, x, y };
+    gesture.current = { start: design, target, mode, x, y, rect };
   }
   function drag(e: PointerEvent<HTMLDivElement>) {
     const g = gesture.current;
     if (!g || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const box = designBounds(g.start);
     const l = g.target,
-      { x, y } = point(e);
+      { x, y } = point(e, g.rect, box);
     const dx = x - l.x,
       dy = y - l.y,
       u = g.x - l.x,
@@ -299,7 +296,8 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
                 ((l.angle + ((Math.atan2(dy, dx) - Math.atan2(v, u)) * 180) / Math.PI + 540) % 360) - 180,
               ),
             }
-          : { x: clamp(Math.round(l.x + x - g.x), 0, W), y: clamp(Math.round(l.y + y - g.y), 0, H) };
+          : { x: clamp(Math.round(l.x + x - g.x), box.x, box.x + box.w),
+              y: clamp(Math.round(l.y + y - g.y), box.y, box.y + box.h) };
     setDesign({ ...g.start, layers: g.start.layers.map((item) => (item === l ? { ...l, ...patch } : item)) });
   }
   function end() {
@@ -343,13 +341,12 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
     );
   }
   return (
-    <main
-      className="ds studio-panel"
+    <StudioSidebar
+      as="main" title={t('多图层制卡')} className="ds"
       inert={busy}
       onBlur={() => (group.current = '')}
       onPointerUp={() => (group.current = '')}
     >
-      <MobilePanelHeading title={t('多图层制卡')} />
       {cropping && source && (
         <LayerCrop image={source} initial={active.crop} onCancel={() => setCropping(false)}
           onApply={box => {
@@ -380,7 +377,7 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
           {t('导出 PNG')}
         </Button>
       </header>
-      <div className="stage-controls" ref={toolsRef} />
+      <StageControls toolsRef={toolsRef} />
       <aside>
         {design.layers.some(l => l.kind === 'text' && l.label) && (
           <div className="ds-fields">
@@ -529,19 +526,21 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
       {createPortal(<section className="ds-stage" inert={busy || !ready}>
         <div
           className="ds-board"
+          data-fixed={bounds.fixed}
+          style={{ aspectRatio: bounds.w / bounds.h, width: `min(86cqw, ${84 * bounds.w / bounds.h}cqh)` }}
           onPointerDown={begin}
           onPointerMove={drag}
           onLostPointerCapture={end}
         >
-          <canvas width={W} height={H} ref={canvas} />
+          <canvas width={bounds.w} height={bounds.h} ref={canvas} />
           {active && !active.hidden && active.opacity > 0 && !active.locked && (
             <div
               className="ds-selection"
               style={{
-                left: percent(active.x / W),
-                top: percent(active.y / H),
-                width: percent((active.w * active.scale) / W),
-                height: percent((active.h * active.scale) / H),
+                left: percent((active.x - bounds.x) / bounds.w),
+                top: percent((active.y - bounds.y) / bounds.h),
+                width: percent((active.w * active.scale) / bounds.w),
+                height: percent((active.h * active.scale) / bounds.h),
                 transform: 'translate(-50%,-50%) rotate(' + active.angle + 'deg)',
               }}
             >
@@ -670,20 +669,21 @@ export default function Designer({ toolsRef, stage, draft, onDone, onCancel }: P
         <LightingControls value={design} onChange={patch => change({ ...design, ...patch })} />
         <small>{t('动态效果仅在 3D 预览中显示')}</small>
         <h3>{t('卡片设置')}</h3>
-          <Label>
+          {bounds.fixed && <Label>
             {t('背景色')}
             <Input
               type="color"
               value={design.background}
               onChange={(e) => change({ ...design, background: e.target.value }, 'bg')}
             />
-          </Label>
+          </Label>}
         {upload('上传背面', 'back')}
         {design.back && (
           <Button onClick={() => change({ ...design, back: undefined })}>{t('恢复默认背面')}</Button>
         )}
       </aside>
       {message && <div role="status">{message}</div>}
-    </main>
+    </StudioSidebar>
   );
 }
+import MediaUpload from '@/components/MediaUpload';

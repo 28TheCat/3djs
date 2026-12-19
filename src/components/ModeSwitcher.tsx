@@ -73,7 +73,7 @@ export default function ModeSwitcher({ onMaterial, mode, grid, onGridChange, onC
           <Label className="flex cursor-pointer items-center justify-between gap-4">
             {t('显示点阵')}<Switch checked={grid} onCheckedChange={onGridChange} />
           </Label>
-          <LightingPicker />
+          {mode !== 'card' && <LightingPicker />}
           <DisplayMotionControls />
           {onMaterial && (
             <PopoverClose className="flex min-h-9 items-center gap-2 rounded hover:text-studio-accent" onClick={onMaterial}>

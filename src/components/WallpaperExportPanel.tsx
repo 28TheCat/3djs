@@ -1,4 +1,5 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectItem } from '@/components/ui/select';
@@ -34,13 +35,12 @@ type WallpaperExportPanelProps = {
 export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
   const { t } = useLocale();
   return (
-    <aside className="wallpaper-export studio-panel" aria-labelledby="wallpaper-export-title">
-      <MobilePanelHeading title={t('导出 Windows 壁纸')} />
-      <Button variant="ghost" type="button" className="controls__btn" onClick={props.onBack}>
+    <StudioSidebar as="aside" title={t('导出 Windows 壁纸')} className="wallpaper-export" aria-labelledby="wallpaper-export-title">
+      <EditorAction action="back" onClick={props.onBack}>
         {t('← 返回编辑')}
-      </Button>
+      </EditorAction>
       <h1 id="wallpaper-export-title">{t('导出 Windows 壁纸')}</h1>
-      <div className="stage-controls" ref={props.toolsRef} />
+      <StageControls toolsRef={props.toolsRef} />
       <Slider
         label={t('卡片大小')}
         min={0.4}
@@ -86,6 +86,6 @@ export default function WallpaperExportPanel(props: WallpaperExportPanelProps) {
       </Button>
       <GifButton />
       <p className="controls__hint" role="status">{t(props.status) || t('解压后，将 index.html 导入壁纸软件。')}</p>
-    </aside>
+    </StudioSidebar>
   );
 }

@@ -1,16 +1,19 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import MaterialAction, { getMaterialName } from './MaterialAction';
+import { useFlip } from '../hooks/useFlip';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
-import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
+import { useMaterialShortcut, useEdit, useWorkbenchSession, type Print } from '../workbench/edit';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import type { StandStyle } from '../data/standStyles';
 import { loadImage, readDataUrl } from '../utils/imageIO';
-import { LightingPicker, useLighting } from './Lighting';
+import { useLighting } from './Lighting';
 import { GifButton } from './CardGif';
-import { Layers, Pencil, Download } from 'lucide-react';
+import { Layers, Pencil, Download, Box } from 'lucide-react';
 import StudioStage from './StudioStage';
 import { useLocale } from '../i18n';
-import { starter, W, H, type Design } from '../designer/design';
-import { lazy, Suspense, useCallback, useRef, useState } from 'react';
+import { starter, designBounds, type Design } from '../designer/design';
+import { Activity, lazy, Suspense, useCallback, useRef, useState } from 'react';
 import CardViewer from './CardViewer';
 import SceneLoader from './SceneLoader';
 import { createPortal } from 'react-dom';
@@ -23,7 +26,9 @@ import { CARD_W, CARD_H, getCardSize } from '../data/cardSize';
 import { composeCardFront } from '../data/composeCardFront';
 import { DEFAULT_TEMPLATE, type TemplateSettings } from '../data/cardTemplate';
 import CardCropControls from './CardCropControls';
+import LightingControls from './LightingControls';
 
+const Workbench = lazy(() => import('../workbench/Workbench'));
 const Designer = lazy(() => import('../designer/Designer'));
 
 const DEFAULT_INTENSITY: IntensitySettings = {
@@ -38,11 +43,33 @@ const DEFAULT_INTENSITY: IntensitySettings = {
  */
 export default function CardView() {
   const edit = useEdit();
+  const { request, close } = useWorkbenchSession();
+  const [proof, setProof] = useState<Print>();
+  const [materialJump, setMaterialJump] = useState(0);
+  const [canvasHost, setCanvasHost] = useState<HTMLDivElement | null>(null);
+  const attachCanvasHost = useCallback((node: HTMLDivElement | null) => {
+    if (node) setCanvasHost(node);
+  }, []);
+  const [canPreview, setCanPreview] = useState(false);
+  const snapshot = useRef<() => Print | undefined>(null);
+  const drawing = !!request && !proof;
+  function closeWorkbench() {
+    close();
+    setProof(undefined);
+    setMaterialJump(0);
+  }
+  function previewDraft() {
+    if (request) {
+      const result = snapshot.current?.();
+      if (!result) return;
+      setProof(result);
+    }
+  }
   const [print, setPrint] = useState<Print>();
   const { rig } = useLighting();
   const { t, locale } = useLocale();
   const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
-  const [flipped, setFlipped] = useState(false);
+  const { flipped, setFlipped, toggleFlip } = useFlip();
   const [presetId, setPresetId] = useState<PresetId>('normal');
   const [intensity, setIntensity] =
     useState<IntensitySettings>(DEFAULT_INTENSITY);
@@ -75,7 +102,6 @@ export default function CardView() {
   const [idleMotion, setIdleMotion] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
   const [status, setStatus] = useState('');
-  const toggleFlip = useCallback(() => setFlipped((prev) => !prev), []);
 
   const sceneHostRef = useRef<HTMLDivElement | null>(null);
   const drag = useDragRotation({ hostRef: sceneHostRef, mouseHover: true, onTouchTap: toggleFlip });
@@ -135,7 +161,8 @@ export default function CardView() {
     setCustomCardUrl(url);
     setFrontSource(url);
     setCardChoice('custom');
-    setCustomAspect(W / H);
+    const { w, h } = designBounds(next);
+    setCustomAspect(w / h);
     if (next.back !== customBack) {
       setCustomBack(next.back);
       setBackSource(next.back);
@@ -239,29 +266,41 @@ export default function CardView() {
               setCornerRadius(p.radius/Math.min(p.width,p.height));
               setPresetId('normal'); setFlipped(false);
             }});
-  useMaterialShortcut(() => openEditor(true), !editing);
+  function showEditor(materials = false) {
+    setProof(undefined);
+    setPage('preview');
+    if (!request) openEditor(materials);
+    else if (materials) setMaterialJump(value => value + 1);
+  }
+  useMaterialShortcut(() => showEditor(true), !editing && !drawing);
+  const previewSize = proof ? {
+    ...getCardSize(proof.project.width / proof.project.height, cardScale),
+    depth: proof.project.depth / proof.project.width,
+    edge: proof.project.edge,
+  } : cardSize;
 
   return (
     <div className={`studio-layout card-workspace--${page}`}>
-      <StudioStage sidebar={sidebar} title="卡牌预览" stand={editing ? 'none' : stand} onStandChange={editing ? undefined : setStand}
-        flipped={flipped} onFlip={editing ? undefined : toggleFlip}>
+      <StudioStage sidebar={sidebar} title="卡牌预览" stand={editing || drawing ? 'none' : stand} onStandChange={editing || drawing ? undefined : setStand}
+        flipped={flipped} onFlip={editing || drawing ? undefined : toggleFlip}>
       <div className="scene-host studio-stage" ref={attachStage}>
         <div className="card-render-surface" ref={sceneHostRef}>
-          {!editing && <CardViewer
+          {!editing && !drawing && <CardViewer
             flipped={flipped}
             onRequestFlip={toggleFlip}
             drag={drag}
-            preset={preset}
+            preset={proof ? { ...PRESETS.normal, uniforms: { ...PRESETS.normal.uniforms, coating: proof.coating } } : preset}
             intensity={intensity}
-            frontUrl={front}
-            backUrl={back}
-            cardSize={cardSize}
-            cornerRadius={cornerRadius}
+            frontUrl={proof?.front ?? front}
+            backUrl={proof?.back ?? back}
+            cardSize={previewSize}
+            cornerRadius={proof ? proof.project.radius / Math.min(proof.project.width, proof.project.height) : cornerRadius}
             exterior={page === 'preview' && exterior}
             stand={stand}
             wallpaperIdleMotion={page === 'export' ? idleMotion : page === 'edit' ? false : undefined}
           />}
         </div>
+        <div ref={attachCanvasHost} hidden={!drawing} className="absolute inset-0" />
         {page === 'edit' && cropSide && (cropSide === 'front' ? frontSource : backSource) && (
           <div className="card-crop-overlay">
             <CardCropControls
@@ -299,27 +338,48 @@ export default function CardView() {
         </Suspense>
       )}
       {!editing && page === 'preview' && (
-        <nav className="card-preview-actions studio-panel" aria-label={t('卡牌操作')}>
-          <MobilePanelHeading title={t('卡牌展示')} />
+        <StudioSidebar as="nav" title={t('卡牌展示')} className="card-preview-actions" aria-label={t('卡牌操作')}>
           <h1>{t('卡牌展示')}</h1>
+          {drawing ? (
+            <Button className="controls__btn" disabled={!canPreview} onClick={previewDraft}>
+              <Box />{t('3D 预览')}
+            </Button>
+          ) : (
+            <EditorAction action="edit" onClick={() => showEditor()}>
+              <Pencil />{t(proof ? '← 返回编辑' : '卡牌编辑')}
+            </EditorAction>
+          )}
+          {!drawing && <MaterialAction
+            name={proof ? getMaterialName(proof.project, flipped ? 'back' : 'front')
+              : print && print.front === front && presetId === 'normal'
+                ? getMaterialName(print.project, flipped ? 'back' : 'front') : PRESETS[presetId].label}
+            onOpen={showEditor} />}
+          <StageControls toolsRef={setSidebar} />
+          {request && canvasHost && (
+            <Activity mode={drawing ? 'visible' : 'hidden'}>
+              <Suspense fallback={<span>{t('加载中…')}</span>}>
+                <Workbench mode="card" stage={canvasHost} request={request} materialJump={materialJump} snapshot={snapshot} onReady={setCanPreview} close={closeWorkbench} />
+              </Suspense>
+            </Activity>
+          )}
+          <LightingControls value={intensity} onChange={patch => setIntensity({ ...intensity, ...patch })} />
+          {!drawing && <>
           <h2>{t('展示场景')}</h2>
           <ToggleGroup type="single" className="card-preview-scenes flex gap-2" aria-label={t('展示场景')}
             value={exterior ? 'outside' : 'studio'} onValueChange={scene => { if (scene) setExterior(scene === 'outside'); }}>
             <ToggleGroupItem className="controls__btn flex-1" value="studio">{t('默认')}</ToggleGroupItem>
             <ToggleGroupItem className="controls__btn flex-1" value="outside">{t('外景')}</ToggleGroupItem>
           </ToggleGroup>
-          <LightingPicker />
-          <div className="stage-controls" ref={setSidebar} />
-          <Button variant="default" type="button" className="controls__btn" onClick={() => openEditor()}>
-            <Pencil />{t('卡片编辑')}
-          </Button>
+          </>}
+          {!request && <>
           <Button variant="ghost" type="button" className="controls__btn" onClick={() => setPage('edit')}>{t('快速套框与裁剪')}</Button>
           <Button variant="ghost" type="button" className="controls__btn" onClick={openLayers}><Layers />{t('多图层制卡')}</Button>
           <Button variant="ghost" type="button" className="controls__btn" onClick={() => setPage('export')}>
             <Download />{t('导出壁纸 →')}
           </Button>
           <GifButton />
-        </nav>
+          </>}
+        </StudioSidebar>
       )}
       {!editing && (page === 'export' ? (
         <WallpaperExportPanel

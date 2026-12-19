@@ -1,11 +1,11 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import { useFlip } from '../hooks/useFlip';
+import { Slider as StudioSlider } from './StudioSlider';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import PreviewCanvas from './PreviewCanvas';
 import { PrintedBoard, type BoardPose } from './PrintedSurface';
 import { useMaterialShortcut, useEdit, type Print } from '../workbench/edit';
-import { Slider as RangeSlider } from '@/components/ui/slider';
 import { watchPreview } from '../utils/previewResolution';
 import { CropGuide, useCropGuide } from './CropGuide';
 import { useDisplayMotion } from './DisplayMotion';
@@ -27,7 +27,7 @@ const REST: Pose = { x: 0, y: 0 };
 export default function ShikishiView() {
   const edit=useEdit();
   const [design,setDesign]=useState<Print>();
-  const [reverse,setReverse]=useState(false);
+  const { flipped: reverse, setFlipped: setReverse, toggleFlip } = useFlip();
   const settings = useDisplayMotion();
   const playback = useRef({ settings, reverse });
   const [showBack, setShowBack] = useState(false);
@@ -239,7 +239,7 @@ export default function ShikishiView() {
   return (
     <section className="shikishi-view" aria-labelledby="shikishi-heading">
       <div className="studio-layout">
-        <StudioStage sidebar={sidebar} title="色纸预览" flipped={reverse} onFlip={() => setReverse(!reverse)}>
+        <StudioStage sidebar={sidebar} title="色纸预览" flipped={reverse} onFlip={toggleFlip}>
       <div className="shikishi-stage studio-stage" onPointerEnter={guide.dismiss}>
           <SceneLoader active={!error && ((!!source && !artwork) || loadedSrc !== art)} label={t('正在加载插画')} />
           <div
@@ -271,33 +271,29 @@ export default function ShikishiView() {
         </div>
       </StudioStage>
 
-        <div className="studio-panel">
-          <MobilePanelHeading title={t('赛博色纸')} />
+        <StudioSidebar title={t('赛博色纸')}>
           <header className="shikishi-intro">
             <h1 id="shikishi-heading">{t('赛博色纸')}</h1>
             <p>{t('移动鼠标或在触屏上拖动，调整色纸角度。')}</p>
           </header>
-          <div className="stage-controls" ref={setSidebar} />
-          <Button variant="default" className="controls__btn" onClick={() => openEditor()}>{t('编辑')}</Button>
+          <StageControls toolsRef={setSidebar} />
+          <EditorAction action="edit" onClick={() => openEditor()}>{t('编辑')}</EditorAction>
+          <MaterialAction name={design ? getMaterialName(design.project, reverse ? 'back' : 'front') : undefined}
+            onOpen={openEditor} />
           <div className="shikishi-controls">
-            <Label className="badge-upload"><Upload />{t('上传插画')}<Input type="file" accept="image/*" onChange={event => {
-              const selected = event.currentTarget.files?.[0];
-              if (selected) {
+            <MediaUpload className="badge-upload" onFiles={files => {
                 setCrop({ x: 50, y: 50, zoom: 1 });
-                setDesign(undefined);setReverse(false);setFile(selected);
-              }
-              event.currentTarget.value = '';
-            }} /></Label>
+                setDesign(undefined);setReverse(false);setFile(files[0]);
+            }}><Upload />{t('上传插画')}</MediaUpload>
             {error && <p role="alert">{t(error)}</p>}
             {art !== ART && <>
               <div className="shikishi-placement" {...guide.controls}>
-              <Label>{t('裁剪缩放 ·')} {Math.round(crop.zoom * 100)}%
-                <RangeSlider aria-label={t('图案缩放')} min={1} max={3} step={0.05} value={crop.zoom}
-                  onValueChange={next => setCrop({ ...crop, zoom: next })} /></Label>
-              <Label>{t('水平位置')}<RangeSlider aria-label={t('水平位置')} min={0} max={100} value={crop.x}
-                onValueChange={next => setCrop({ ...crop, x: next })} /></Label>
-              <Label>{t('垂直位置')}<RangeSlider aria-label={t('垂直位置')} min={0} max={100} value={crop.y}
-                onValueChange={next => setCrop({ ...crop, y: next })} /></Label>
+              <StudioSlider label={t('图案缩放')}  min={1} max={3} step={0.05} value={crop.zoom}
+                  onChange={next => setCrop({ ...crop, zoom: next })}  />
+              <StudioSlider label={t('水平位置')}  min={0} max={100} value={crop.x}
+                onChange={next => setCrop({ ...crop, x: next })}  />
+              <StudioSlider label={t('垂直位置')}  min={0} max={100} value={crop.y}
+                onChange={next => setCrop({ ...crop, y: next })}  />
               </div>
               <Button type="button" onClick={() => {
                 setCrop({ x: 50, y: 50, zoom: 1 });
@@ -306,8 +302,10 @@ export default function ShikishiView() {
             </>}
             <Button variant="default" type="button" onClick={() => wake.current(true)}><Sparkles />{t('晃动色纸')}</Button>
           </div>
-        </div>
+        </StudioSidebar>
       </div>
     </section>
   );
 }
+import MediaUpload from './MediaUpload';
+import MaterialAction, { getMaterialName } from './MaterialAction';

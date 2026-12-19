@@ -1,11 +1,14 @@
-import MobilePanelHeading from '@/components/MobilePanelHeading';
+import EditorAction from './EditorAction';
+import { Slider } from './StudioSlider';
+import StudioSection from './StudioSection';
+import MediaUpload from './MediaUpload';
+import StudioSidebar, { StageControls } from '@/components/StudioSidebar';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ChevronDown } from 'lucide-react';
+
 import { Select, SelectItem } from '@/components/ui/select';
-import { Slider as RangeSlider } from '@/components/ui/slider';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+
+
 import type { Lighting } from '../data/lighting';
 import LightingControls from './LightingControls';
 import { GifButton } from './CardGif';
@@ -89,27 +92,20 @@ export default function ControlsPanel({
 
 
   return (
-    <div className="controls card-controls studio-panel">
-      <MobilePanelHeading title={t('卡片编辑')} />
+    <StudioSidebar title={t('卡片编辑')} className="controls card-controls">
       <div className="card-edit-heading">
-        <Button variant="ghost" type="button" className="controls__btn" onClick={onBack}>
+        <EditorAction action="back" onClick={onBack}>
           {t('← 返回展示')}
-        </Button>
+        </EditorAction>
         <h1>{t('卡片编辑')}</h1>
       </div>
-      <div className="stage-controls" ref={toolsRef} />
+      <StageControls toolsRef={toolsRef} />
       <Button variant="default" type="button" className="controls__btn" onClick={onOpenLayers}>
         {t('多图层制卡')}
       </Button>
       <div className="card-controls__toolbar">
         <LightingControls value={intensity} onChange={patch => onIntensityChange({ ...intensity, ...patch })} />
-        <Collapsible defaultOpen>
-          <CollapsibleTrigger className="controls__btn group w-full">
-            {t('材质')}
-            <ChevronDown aria-hidden size={16} className="group-data-[state=open]:rotate-180" />
-          </CollapsibleTrigger>
-          <CollapsibleContent className="pt-2"><SurfaceFinishControls kind="card"  presetId={presetId} onPresetChange={onPresetChange} intensity={intensity} onIntensityChange={onIntensityChange} /></CollapsibleContent>
-        </Collapsible>
+        <StudioSection defaultOpen heading={t('材质')}><SurfaceFinishControls kind="card"  presetId={presetId} onPresetChange={onPresetChange} intensity={intensity} onIntensityChange={onIntensityChange} /></StudioSection>
 
         <div className="controls__row">
           <Label className="controls__btn controls__btn--ghost card-controls__select">
@@ -125,36 +121,16 @@ export default function ControlsPanel({
               {hasCustomCard && <SelectItem value="custom">{t('自定义卡面')}</SelectItem>}
             </Select>
           </Label>
-          <Label className="controls__btn controls__btn--ghost card-controls__upload">
+          <MediaUpload className="controls__btn controls__btn--ghost card-controls__upload" onFiles={files => onCustomCard(files[0])}>
             {t('上传正面')}
-            <Input
-              type="file"
-              accept="image/*"
-              aria-label={t('上传自定义卡面')}
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                if (file) onCustomCard(file);
-                event.currentTarget.value = '';
-              }}
-            />
-          </Label>
+          </MediaUpload>
           {frontSource && (
             <Button variant="ghost" type="button" className="controls__btn"
               onClick={() => onOpenCrop('front')}>{t('裁剪正面')}</Button>
           )}
-          <Label className="controls__btn controls__btn--ghost card-controls__upload">
+          <MediaUpload className="controls__btn controls__btn--ghost card-controls__upload" onFiles={files => onCustomBack(files[0])}>
             {t('上传背面')}
-            <Input
-              type="file"
-              accept="image/*"
-              aria-label={t('上传自定义背面')}
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                if (file) onCustomBack(file);
-                event.currentTarget.value = '';
-              }}
-            />
-          </Label>
+          </MediaUpload>
           {backSource && (
             <Button variant="ghost" type="button" className="controls__btn"
               onClick={() => onOpenCrop('back')}>{t('裁剪背面')}</Button>
@@ -198,13 +174,10 @@ export default function ControlsPanel({
           <GifButton />
         </div>
       </div>
-      <Collapsible>
-        <CollapsibleTrigger className="controls__btn w-full">{t('快速套框')}</CollapsibleTrigger>
-        <CollapsibleContent className="pt-2">
+      <StudioSection heading={t('快速套框')}>
         <CardTemplateControls applied={templateApplied} settings={templateSettings}
           onChange={onTemplateChange} onApply={onApplyTemplate} onReset={onResetTemplate} />
-        </CollapsibleContent>
-      </Collapsible>
+        </StudioSection>
 
       {aspectWarning && (
         <p key={aspectWarning} className="controls__hint controls__hint--warning" role="status">
@@ -212,47 +185,8 @@ export default function ControlsPanel({
         </p>
       )}
       {status && <p className="controls__hint" role="status">{t(status)}</p>}
-    </div>
+    </StudioSidebar>
   );
 }
 
-type SliderProps = {
-  label: string;
-  min: number;
-  max: number;
-  step: number;
-  value: number;
-  displayValue?: string;
-  disabled?: boolean;
-  onChange: (v: number) => void;
-};
-
-export function Slider({
-  label,
-  min,
-  max,
-  step,
-  value,
-  displayValue,
-  disabled,
-  onChange,
-}: SliderProps) {
-  return (
-    <Label className={`slider${disabled ? ' slider--disabled' : ''}`}>
-      <span className="slider__label">
-        <span>{label}</span>
-        <span className="slider__value">{displayValue ?? value.toFixed(2)}</span>
-      </span>
-      <RangeSlider aria-label={label}
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        disabled={disabled}
-        onValueChange={next => onChange(next)}
-      />
-    </Label>
-  );
-}
-
-
+export { Slider } from './StudioSlider';
